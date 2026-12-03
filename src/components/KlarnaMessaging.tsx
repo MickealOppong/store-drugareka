@@ -1,6 +1,5 @@
 import {
   loadStripe,
-  type StripeElementLocale,
   type StripePaymentMethodMessagingElement,
 } from "@stripe/stripe-js";
 
@@ -24,10 +23,9 @@ const KlarnaMessaging = ({ price }: Props) => {
 
   const { i18n } = useTranslation();
 
-  const locale: StripeElementLocale =
-    i18n.language?.toLowerCase().startsWith("pl")
-      ? "pl"
-      : "en-GB";
+  const isPolish = i18n.language
+    ?.toLowerCase()
+    .startsWith("pl");
 
   useEffect(() => {
     let element: StripePaymentMethodMessagingElement | null = null;
@@ -44,26 +42,17 @@ const KlarnaMessaging = ({ price }: Props) => {
         }
 
         const elements = stripe.elements({
-          locale,
+          locale: "pl",
         });
 
         element = elements.create("paymentMethodMessaging", {
           amount: Math.round(price * 100),
           currency: "PLN",
-          countryCode: locale === "pl" ? "PL" : "GB",
+          countryCode: "PL",
           paymentMethodTypes: ["klarna"],
         });
 
-        element.on("ready", () => {
-          console.log("Klarna messaging ready", {
-            locale,
-            width: containerRef.current?.clientWidth,
-            height: containerRef.current?.clientHeight,
-          });
-        });
-
         element.mount(containerRef.current);
-
 
       } catch (error) {
         console.error("Klarna initialization failed:", error);
@@ -76,13 +65,25 @@ const KlarnaMessaging = ({ price }: Props) => {
       disposed = true;
       element?.destroy();
     };
-  }, [price, locale]);
+  }, [price]);
+
+  if (!Number.isFinite(price) || price <= 0) {
+    return null;
+  }
 
   return (
-    <div
-      className="product-details__klarna"
-      ref={containerRef}
-    />
+    <div className="product-details__klarna">
+      <div ref={containerRef} />
+
+      {!isPolish && (
+        <div className="product-details__klarna-translation">
+          <span>
+            Buy now, pay later with Klarna.
+            View available payment plans above.
+          </span>
+        </div>
+      )}
+    </div>
   );
 };
 

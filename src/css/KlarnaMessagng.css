@@ -6,18 +6,27 @@
   height: auto;
   min-height: 0 !important;
   flex: 0 0 auto;
-  align-self: stretch;
   box-sizing: border-box;
-  overflow: visible;
   margin: 8px 0;
   padding: 10px 12px;
   background-color: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 8px;
 }
+.product-details__klarna .StripeElement {
+  min-height: 0 !important;
+  height: auto;
+}
+.product-details__klarna-translation {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #555;
+}
 @media (max-width: 576px) {
   .product-details__klarna {
-    padding: 8px 4px;
-    margin: 6px 0;
+    padding: 8px;
   }
 }/*# sourceMappingURL=KlarnaMessagng.css.map */
