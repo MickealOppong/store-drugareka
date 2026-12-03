@@ -1,7 +1,6 @@
 {
   "landing": {
     "hero": {
-      
       "eyebrow": "USED, IN A COMPLETELY NEW EDITION",
       "title_line1": "Good things.",
       "title_line2": "A SECOND CHANCE.",
@@ -64,7 +63,7 @@
     },
     "footer": {
       "tagline": "A better way to buy and sell second-hand products.",
-      "secure_payment":"Payment options",
+      "secure_payment": "Payment options",
       "heading_shop": "Shop",
       "heading_sell": "Sell",
       "heading_help": "Help",
@@ -79,13 +78,13 @@
       "privacy": "Privacy policy"
     }
   },
-       "delivery_methods": {
-      "title": "Delivery methods",
-      "pickup_point": "Pickup point",
-      "home_delivery": "Home delivery",
-      "parcel_locker": "Parcel locker",
-      "personal_collection": "Personal collection"
-    },
+  "delivery_methods": {
+    "title": "Delivery methods",
+    "pickup_point": "Pickup point",
+    "home_delivery": "Home delivery",
+    "parcel_locker": "Parcel locker",
+    "personal_collection": "Personal collection"
+  },
   "categories": {
     "feed": {
       "title": "Popular categories",
@@ -99,18 +98,17 @@
       "message": "We couldn't find any items matching your active category profile. Try expanding your search queries or resetting the active parameters.",
       "clear_btn": "Clear Active filters"
     },
-      "collection":{
-         "collection_available":"Seller allows personal collection",
-      "placeholder_label":"Collection city",
-      "clear_location":"Clear",
-      "select_city":"Select city",
-      "collection_description":"Want to save on delivery costs? Discover products you can collect in person near you."
-      },
+    "collection": {
+      "collection_available": "Seller allows personal collection",
+      "placeholder_label": "Collection city",
+      "clear_location": "Clear",
+      "select_city": "Select city",
+      "collection_description": "Want to save on delivery costs? Discover products you can collect in person near you."
+    },
     "header": {
       "title": "Categories",
       "text_label": "Product category",
       "placeholder_text": "Select category"
-  
     },
     "electronics": {
       "name": "Electronics",
@@ -225,7 +223,6 @@
         "home_office": "Home Office"
       }
     },
-
     "tickets_events": {
       "name": "Tickets & Events",
       "subcategories": {
@@ -371,20 +368,20 @@
     }
   },
   "product_conditions": {
-    "title":"Product condition",
-    "clear":"Clear",
-   "conditions":{
-     "new": "New",
-    "almost_new": "Almost new",
-    "open_new": "Open but new",
-    "new_other": "New (Other / Long-term storage)",
-    "excellent_condition": "Excellent",
-    "very_good": "Very good",
-    "good": "Good",
-    "used_good": "Used — Good condition",
-    "used": "Used",
-    "acceptable": "Acceptable"
-   }
+    "title": "Product condition",
+    "clear": "Clear",
+    "conditions": {
+      "new": "New",
+      "almost_new": "Almost new",
+      "open_new": "Open but new",
+      "new_other": "New (Other / Long-term storage)",
+      "excellent_condition": "Excellent",
+      "very_good": "Very good",
+      "good": "Good",
+      "used_good": "Used — Good condition",
+      "used": "Used",
+      "acceptable": "Acceptable"
+    }
   },
   "shop": {
     "header": {
@@ -396,13 +393,13 @@
       "all": "All"
     },
     "banner": {
-  "eyebrow": "Discover Kasoa",
-  "title": "Grand Opening. Pay less.",
-  "description": "Discover unique products and great deals on Kasoa.",
-  "cta": "Explore products",
-  "note": "Unique finds. Great prices.",
-  "visual_tag": "Great finds"
-},
+      "eyebrow": "Discover Kasoa",
+      "title": "Grand Opening. Pay less.",
+      "description": "Discover unique products and great deals on Kasoa.",
+      "cta": "Explore products",
+      "note": "Unique finds. Great prices.",
+      "visual_tag": "Great finds"
+    },
     "toolbar": {
       "products_count": "products",
       "filters": "Filters",
@@ -425,10 +422,10 @@
       "buy_btn": "Buy product",
       "edit_btn": "Edit listing",
       "make_offer": "Make an offer",
-      "add_to_ cart":"Add to cart",
-     "service_charge_included": "Service charge included",
-  "delivery_cost_extra": "Delivery paid separately",
-        "make_request":"Request for missing information"
+      "add_to_ cart": "Add to cart",
+      "service_charge_included": "Service charge included",
+      "delivery_cost_extra": "Delivery paid separately",
+      "make_request": "Request for missing information"
     },
     "filter_drawer": {
       "title": "Filters",
@@ -575,7 +572,7 @@
           "draft": "Draft",
           "available": "Available",
           "reserved": "Reserved",
-          "rejected":"Rejected"
+          "rejected": "Rejected"
         }
       }
     },
@@ -585,7 +582,6 @@
       "btn": "Start selling"
     }
   },
-
   "user_products": {
     "header": {
       "eyebrow": "Products",
@@ -646,7 +642,7 @@
     }
   },
   "buyer_view": {
-    "private_person":"Private person",
+    "private_person": "Private person",
     "toolbar": {
       "search_placeholder": "Search purchases...",
       "count_singular": "purchase",
@@ -679,8 +675,8 @@
         "cancelled": "Cancelled",
         "processing": "Processing",
         "returned": "Returned",
-        "rejected":"Rejected",
-        "confirmed":"Confirmed"
+        "rejected": "Rejected",
+        "confirmed": "Confirmed"
       }
     },
     "actions": {
@@ -689,7 +685,7 @@
     }
   },
   "seller_view": {
-        "private_person":"Private person",
+    "private_person": "Private person",
     "toolbar": {
       "search_placeholder": "Search sales...",
       "count_singular": "sale",
@@ -724,12 +720,12 @@
       "delivered": "Delivered",
       "cancelled": "Cancelled",
       "processing": "Processing",
-          "confirmed":"Confirmed"
+      "confirmed": "Confirmed"
     }
   },
-"shipments": {
-  "confirmed":"Confirmed",
-  "private_person":"Private person",
+  "shipments": {
+    "confirmed": "Confirmed",
+    "private_person": "Private person",
     "header": {
       "eyebrow": "Logistics",
       "eyebrow_returns": "Returns",
@@ -817,7 +813,7 @@
       "headers": {
         "seller": "Seller",
         "order": "Order",
-        "payout_id":"ID",
+        "payout_id": "ID",
         "status": "Status",
         "transfer_id": "Transfer id",
         "currency": "Currency",
@@ -839,7 +835,7 @@
         "reversed": "Reversed",
         "transferred": "Transferred",
         "charge_back": "Charge back",
-        "recouped":"Recouped"
+        "recouped": "Recouped"
       }
     }
   },
@@ -942,16 +938,14 @@
         "continue_btn": "Continue shopping"
       }
     },
-
-  "private_seller": {
-    "title": "Private seller marketplace",
-    "description": "Products are sold by private individuals, not by KASAWA Sp. z o.o. Kasoa.pl provides the marketplace platform and facilitates transactions. Consumer protections that specifically apply to purchases from businesses may not apply to these sales.",
-    "delivery_title": "Delivery and seller responsibility",
-    "delivery_disclaimer": "Courier collection is arranged by Kasoa.pl on behalf of the buyer after the seller confirms the order. The buyer pays the courier charge at checkout, without any markup from Kasoa.pl. If the seller fails to hand over the item after courier collection has been booked, non-refundable courier charges may remain payable by the buyer, subject to applicable law. The buyer may seek compensation from the seller for losses caused by the seller's failure to fulfill the confirmed order.",
-    "pickup_disclaimer": "For personal pickup, the seller is responsible for making the item available at the agreed location and time. The seller may be liable for reasonable, documented losses caused by failing to do so.",
-    "terms_link": "Read our marketplace terms"
-  }
-,
+    "private_seller": {
+      "title": "Private seller marketplace",
+      "description": "Products are sold by private individuals, not by KASAWA Sp. z o.o. Kasoa.pl provides the marketplace platform and facilitates transactions. Consumer protections that specifically apply to purchases from businesses may not apply to these sales.",
+      "delivery_title": "Delivery and seller responsibility",
+      "delivery_disclaimer": "Courier collection is arranged by Kasoa.pl on behalf of the buyer after the seller confirms the order. The buyer pays the courier charge at checkout, without any markup from Kasoa.pl. If the seller fails to hand over the item after courier collection has been booked, non-refundable courier charges may remain payable by the buyer, subject to applicable law. The buyer may seek compensation from the seller for losses caused by the seller's failure to fulfill the confirmed order.",
+      "pickup_disclaimer": "For personal pickup, the seller is responsible for making the item available at the agreed location and time. The seller may be liable for reasonable, documented losses caused by failing to do so.",
+      "terms_link": "Read our marketplace terms"
+    },
     "header": {
       "title": "Cart",
       "shipping_cost": "Package shipping cost"
@@ -965,12 +959,12 @@
       "checkout_btn": "Secure payment",
       "add_cart": "Add to cart",
       "address_warning": "Please add a delivery address to unlock payment options.",
-      "shipping_message":"You can collect in person for free by using personal collection at checkout"
+      "shipping_message": "You can collect in person for free by using personal collection at checkout"
     },
     "item": {
       "remove_hint": "Remove item from cart",
       "item_price_label": "Item price",
-           "item_qty_label": "Quantity",
+      "item_qty_label": "Quantity",
       "shipping_cost_label": "Shipping cost"
     },
     "address": {
@@ -999,48 +993,48 @@
           "placeholder": "e.g. 90-001"
         }
       },
-    "shipping_selector": {
-  "title": "Delivery Method",
-  "description": "Choose how you want your package dispatched.",
-  "locker_title": "Parcel Locker",
-  "locker_desc": "InPost Paczkomat, DPD Pickup",
-  "home_title": "Home Delivery",
-  "home_desc": "Courier directly to your door",
-  "personal_collection_disclaimer_title": "Personal Collection — Important Notice",
-  "personal_collection_disclaimer": "By choosing personal collection, you acknowledge that collection is arranged and undertaken at your own risk. KASAWA sp. z o.o., the operator of Kasoa.pl, is not responsible for incidents, injury, loss, damage or disputes arising from or in connection with the personal collection process, to the extent permitted by applicable law."
-}
+      "shipping_selector": {
+        "title": "Delivery Method",
+        "description": "Choose how you want your package dispatched.",
+        "locker_title": "Parcel Locker",
+        "locker_desc": "InPost Paczkomat, DPD Pickup",
+        "home_title": "Home Delivery",
+        "home_desc": "Courier directly to your door",
+        "personal_collection_disclaimer_title": "Personal Collection — Important Notice",
+        "personal_collection_disclaimer": "By choosing personal collection, you acknowledge that collection is arranged and undertaken at your own risk. KASAWA sp. z o.o., the operator of Kasoa.pl, is not responsible for incidents, injury, loss, damage or disputes arising from or in connection with the personal collection process, to the extent permitted by applicable law."
+      }
     },
     "timer": {
       "expired": "Reservation time expired",
       "holding": "Reservation: {{time}}"
     },
-       "deliveryOptions": {
-        "DPD_PICKUP": "DPD Pickup",
-        "DPD_COURIER_PICKUP": "DPD Courier Pickup",
-        "DPD_PICKUP_TO_ADDRESS": "DPD Pickup to Address",
-        "DPD_CLASSIC_COURIER": "DPD Classic Courier",
-        "INPOST_LOCKER": "InPost Parcel Locker",
-        "INPOST_COURIER": "InPost Courier",
-        "OTHER":"Other"
+    "deliveryOptions": {
+      "DPD_PICKUP": "DPD Pickup",
+      "DPD_COURIER_PICKUP": "DPD Courier Pickup",
+      "DPD_PICKUP_TO_ADDRESS": "DPD Pickup to Address",
+      "DPD_CLASSIC_COURIER": "DPD Classic Courier",
+      "INPOST_LOCKER": "InPost Parcel Locker",
+      "INPOST_COURIER": "InPost Courier",
+      "OTHER": "Other"
+    },
+    "checkoutOptions": {
+      "PICKUP": {
+        "label": "Pickup Point",
+        "desc": "Collect your parcel from a designated pickup point."
       },
-      "checkoutOptions": {
-    "PICKUP": {
-      "label": "Pickup Point",
-      "desc": "Collect your parcel from a designated pickup point."
-    },
-    "HOME_COURIER": {
-      "label": "Home Courier",
-      "desc": "Home delivery by courier."
-    },
-    "PARCEL_LOCKER": {
-      "label": "Parcel Locker",
-      "desc": "Collect your parcel from a Parcel Locker."
-    },
-     "PERSONAL_PICKUP": {
-      "label": "Personal pickup",
-      "desc": "Collect your parcel from seller designated point of exchange."
+      "HOME_COURIER": {
+        "label": "Home Courier",
+        "desc": "Home delivery by courier."
+      },
+      "PARCEL_LOCKER": {
+        "label": "Parcel Locker",
+        "desc": "Collect your parcel from a Parcel Locker."
+      },
+      "PERSONAL_PICKUP": {
+        "label": "Personal pickup",
+        "desc": "Collect your parcel from seller designated point of exchange."
+      }
     }
-  }
   },
   "product_details": {
     "loading": "Loading product details...",
@@ -1050,15 +1044,14 @@
       "back": "Back",
       "shop_crumb": "Category"
     },
-  "bnpl": {
-  "title": "Buy now. Pay later.",
-  "description": "Take advantage of flexible payment options."
-}
-,
-"personal_collection": {
-  "title": "Personal collection available",
-  "message": "Want to save shipping cost? You can collect this item in:"
-},
+    "bnpl": {
+      "title": "Buy now. Pay later.",
+      "description": "Take advantage of flexible payment options."
+    },
+    "personal_collection": {
+      "title": "Personal collection available",
+      "message": "Want to save shipping cost? You can collect this item in:"
+    },
     "info": {
       "condition": "Condition",
       "availability": "Availability",
@@ -1080,7 +1073,6 @@
       "buy_now": "Buy now",
       "wishlist_add": "Add to watchlist",
       "wishlist_active": "Watching"
-
     },
     "trust": {
       "verified_sub": "All users go through an authorization process",
@@ -1146,14 +1138,14 @@
         "placeholder": "Describe the product, its condition, features and everything the buyer should know...",
         "hint": "Describe the product accurately and clearly.",
         "measurement_tips": {
-  "title": "How to measure clothing? (Measure laid flat in cm)",
-  "items": {
-    "tip_1":"Tops & Jackets: Chest width (armpit to armpit), total length (from shoulder), and sleeve length.",
-   "tip_2": "Pants & Skirts: Waist width, hip width, total length, and inseam length (for pants).",
-   "tip_3": "Dresses: Chest width, waist width, hip width, and total length.",
-    "tip_4":"Footwear: Insole length (measured inside from toe to heel)."
-  }
-}
+          "title": "How to measure clothing? (Measure laid flat in cm)",
+          "items": {
+            "tip_1": "Tops & Jackets: Chest width (armpit to armpit), total length (from shoulder), and sleeve length.",
+            "tip_2": "Pants & Skirts: Waist width, hip width, total length, and inseam length (for pants).",
+            "tip_3": "Dresses: Chest width, waist width, hip width, and total length.",
+            "tip_4": "Footwear: Insole length (measured inside from toe to heel)."
+          }
+        }
       },
       "price": {
         "price": "Price",
@@ -1168,7 +1160,6 @@
         "clear_hint": "Clear selection",
         "no_results": "We couldn't find matches for \"{{value}}\", Brand will be added to list"
       },
-
       "sku": {
         "label": "SKU (Inventory code)",
         "placeholder": "Optional"
@@ -1186,12 +1177,12 @@
       "shipping_info": {
         "label": "Shipping information",
         "placeholder": "Any information in connection with shipment and delivery?",
-        "personal_collection":{
-          "header":"Allow personal colelction",
-          "label":"Choose a city",
-         "sub_header":"Allow buyers collect this item instead of choosing courier delivery.",
-         "city":"Collection city",
-         "info":"Buyers will see the city before payment. The exact collection point will be requested from you and shared with the buyer after payment and your confirmation."
+        "personal_collection": {
+          "header": "Allow personal colelction",
+          "label": "Choose a city",
+          "sub_header": "Allow buyers collect this item instead of choosing courier delivery.",
+          "city": "Collection city",
+          "info": "Buyers will see the city before payment. The exact collection point will be requested from you and shared with the buyer after payment and your confirmation."
         }
       },
       "dimension": {
@@ -1216,7 +1207,6 @@
         }
       }
     },
-
     "sidebar": {
       "status": {
         "title": "Product status",
@@ -1271,7 +1261,7 @@
       "buttons": {
         "reject": "Reject Complaint",
         "approve_order": "Order courier",
-        "approve":"Approve"
+        "approve": "Approve"
       }
     }
   },
@@ -1297,7 +1287,7 @@
         "tracking_number": "Tracking Number",
         "delivery_status": "Delivery Status",
         "service_charge": "Service charge",
-        "product_name":"Product name"
+        "product_name": "Product name"
       }
     }
   },
@@ -1374,7 +1364,7 @@
       "analytics": "Analytics",
       "payouts": "Payouts",
       "courier": "Courier charges",
-      "sellers":"Sellers"
+      "sellers": "Sellers"
     }
   },
   "error_page": {
@@ -1448,10 +1438,8 @@
       },
       "seller": {
         "listing": {
-         
-  "question": "How do I add a product for sale?",
-  "answer": "Create an account or log in to Kasoa.pl. Go to 'My Products' in your account and select 'Add Product'. Complete the required information, provide an accurate description, select the item's condition and category, upload clear photographs and specify the price you want to receive from the sale. Make sure the description and photographs accurately represent the item's actual condition."
-
+          "question": "How do I add a product for sale?",
+          "answer": "Create an account or log in to Kasoa.pl. Go to 'My Products' in your account and select 'Add Product'. Complete the required information, provide an accurate description, select the item's condition and category, upload clear photographs and specify the price you want to receive from the sale. Make sure the description and photographs accurately represent the item's actual condition."
         },
         "pricing": {
           "question": "How does pricing and the Kasoa service charge work?",
@@ -1491,8 +1479,7 @@
       "seller_desc": "Give your pre-loved items a second life. List them for free and receive your chosen seller price when the sale is successfully fulfilled.",
       "seller_btn": "List an item for sale"
     }
-  }
-,
+  },
   "user_profile": {
     "header": {
       "badge": "Account",
@@ -1708,8 +1695,8 @@
       "delivered": "Delivered",
       "returned": "Returned",
       "created": "Created",
-      "rejected":"Rejected",
-      "confirmed":"Confirmed"
+      "rejected": "Rejected",
+      "confirmed": "Confirmed"
     },
     "validation": {
       "tracking_required": "A shipment tracking number (e.g., InPost) is strictly mandatory before marking a parcel as shipped.",
@@ -1723,8 +1710,6 @@
       "save": "Save Status"
     }
   },
-
-
   "confirm_shipment": {
     "title_step_1": "Shipment information",
     "title_step_2": "Confirm collection address",
@@ -1783,7 +1768,6 @@
       }
     }
   },
-
   "cookie_banner": {
     "title": "We Value Your Privacy",
     "description": "Kasoa.pl uses cookies to keep you safely logged in, maintain your shopping cart, and optimize marketplace performance. You can decline optional tracking or customize your preferences at any time.",
@@ -1871,7 +1855,6 @@
       "clear_btn": "Clear Active Filters"
     }
   },
-  
   "listing_confirmation": {
     "availability": {
       "success_title": "Listing confirmed, product is back to store",
@@ -1885,11 +1868,9 @@
       "error_title": "Failed to update product",
       "error_description": "Something went wrong. The link may have expired or already been used."
     }
-  
-},
-
+  },
   "enquiry_modal": {
- "invalid_token_or_link": "The link is invalid or the listing has been marked as sold.",
+    "invalid_token_or_link": "The link is invalid or the listing has been marked as sold.",
     "title": "Request missing information",
     "description": "Missing some information? Ask a question and we'll forward it to the seller.",
     "question_label": "Your question",
@@ -1905,7 +1886,6 @@
       "close": "Close"
     }
   },
-
   "adminDashboard": {
     "header": {
       "eyebrow": "Administration",
@@ -1965,13 +1945,12 @@
       "manageBrands": "Manage brands",
       "manageBrandsDescription": "Edit the brand dictionary"
     }
-
   },
   "brand_filter": {
-  "view_more": "View more",
-  "view_less": "View less"
-}
-
-
-
+    "view_more": "View more",
+    "view_less": "View less"
+  },
+  "stripe_refresh": {
+    "retry": "Try again"
+  }
 }

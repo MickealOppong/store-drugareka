@@ -20,6 +20,7 @@ import {
   SharedLayout,
   Shipment,
   Shop,
+  StripeOnboardingRefresh,
   TermsAndConditions,
   UserProfile,
   WishList
@@ -79,7 +80,7 @@ function App() {
       errorElement: <ErrorPage />,
       children: [
         {
-          index:true,
+          index: true,
           element: <Shop />,
           loader: landingLoader(store),
         },
@@ -88,7 +89,7 @@ function App() {
           element: <Shop />,
         },
         {
-          path: "sell", 
+          path: "sell",
           element: <SellWithUs />,
         },
         {
@@ -97,58 +98,58 @@ function App() {
         },
         {
           path: "shop/categories",
-          element: <Categories/>,
+          element: <Categories />,
         },
         {
           path: "category/:slug",
           element: <Categories />,
         },
-           {
-        path:'checkout/success',
-        element:<PaymentConfirmation/>
-    },
-     {
-        path:'/delivery/confirm-receipt',
-        element:<DeliveryConfirmation/>
-    },
-     {
-        path:'/return/confirm-receipt',
-        element:<ReturnConfirmation/>
-    },
-    {
-      path: "/login",
-      element: <Login />,
-    },
-    {
-      path: "/contact",
-      element: <ContactForm />,
-    },
-     {
-      path: "/seller/shipment/create",
-      element: <ConfirmShipment />,
-    },
-     {
-      path: "/sold",
-      element: <MarkAsSoldConfirmation />,
-    },
-     {
-      path: "/confirm",
-      element: <ListingConfirmation />,
-    },
-   
-       {
-      path: "/seller/stripe/return",
-      element: <StripeReturnKYCHandler/>,
-    },
-    {
-      path: "/register",
-      element: <Register />,
-    },
-      {
-      path: "/help",
-      element: <Help/>,
-    },
-    
+        {
+          path: 'checkout/success',
+          element: <PaymentConfirmation />
+        },
+        {
+          path: '/delivery/confirm-receipt',
+          element: <DeliveryConfirmation />
+        },
+        {
+          path: '/return/confirm-receipt',
+          element: <ReturnConfirmation />
+        },
+        {
+          path: "/login",
+          element: <Login />,
+        },
+        {
+          path: "/contact",
+          element: <ContactForm />,
+        },
+        {
+          path: "/seller/shipment/create",
+          element: <ConfirmShipment />,
+        },
+        {
+          path: "/sold",
+          element: <MarkAsSoldConfirmation />,
+        },
+        {
+          path: "/confirm",
+          element: <ListingConfirmation />,
+        },
+
+        {
+          path: "/seller/stripe/return",
+          element: <StripeReturnKYCHandler />,
+        },
+        {
+          path: "/register",
+          element: <Register />,
+        },
+        {
+          path: "/help",
+          element: <Help />,
+        },
+
         {
           path: "cart",
           element: (
@@ -158,7 +159,7 @@ function App() {
           ),
         },
         {
-          path: "checkout", 
+          path: "checkout",
           element: (
             <ProtectedRoute>
               <CheckoutForm />
@@ -182,7 +183,7 @@ function App() {
           <AccountLayout />
         </ProtectedRoute>
       ),
-      loader:accountLoader(store),
+      loader: accountLoader(store),
       children: [
         {
           path: "user",
@@ -192,7 +193,7 @@ function App() {
           path: "listings/me",
           element: <UserProductView />,
         },
-           {
+        {
           path: "/account/payments/onboarding",
           element: <PayUAmlOnboarding />,
         },
@@ -200,10 +201,10 @@ function App() {
           path: "wishlist",
           element: <WishList />,
         },
-         
-          {
+
+        {
           path: "me",
-          element: <UserProfile/>,
+          element: <UserProfile />,
         },
         {
           path: "listings/new",
@@ -241,7 +242,7 @@ function App() {
           path: "admin/listings",
           element: <ProductView />,
         },
-         {
+        {
           path: "admin/listings/:listingId/edit",
           element: <EditListing />,
         },
@@ -261,14 +262,14 @@ function App() {
           path: "admin/user/new",
           element: <AddUser />,
         },
-  
+
         {
           path: "admin/brands",
           element: <BrandView />,
         },
-         {
+        {
           path: "admin/sellers",
-          element: <Sellers/>,
+          element: <Sellers />,
         },
         {
 
@@ -291,25 +292,25 @@ function App() {
           path: "admin/conditions",
           element: <ConditionView />,
         },
-          {
+        {
           path: "admin/courier",
-          element: <ShipmentPriceView/>,
+          element: <ShipmentPriceView />,
         },
-            {
+        {
           path: "admin/courier/:id/edit",
-          element: <EditShipmentPrice/>,
+          element: <EditShipmentPrice />,
         },
-           {
+        {
           path: "admin/courier/new",
-          element: <ShipmentPriceManager/>,
+          element: <ShipmentPriceManager />,
         },
         {
           path: "admin/condition/new",
           element: <AddCondition />,
         },
-          {
+        {
           path: "admin/condition/:id/edit",
-          element: <EditCondition/>,
+          element: <EditCondition />,
         },
         {
           path: "admin/categories/new",
@@ -322,36 +323,40 @@ function App() {
         {
           path: "admin/brand/:id/edit",
           element: <EditBrand />,
-        },  
+        },
 
       ],
-      
+
     },
-       {
+    {
       path: "/update-listing",
       element: <SellerListingUpdate />,
     },
     {
-          path: "update-listing/:listingId/edit",
-          element: <EditListingWithToken />,
-        },
-      {
+      path: "update-listing/:listingId/edit",
+      element: <EditListingWithToken />,
+    },
+    {
       path: "/terms",
-      element: <TermsAndConditions/>,
+      element: <TermsAndConditions />,
     },
-      {
+    {
       path: "/privacy",
-      element: <PrivacyPolicy/>,
+      element: <PrivacyPolicy />,
     },
-     {
-          path: "reset",
-          element: <ResetPassword/>,
-        },
- 
+    {
+      path: "/reset",
+      element: <ResetPassword />,
+    },
+    {
+      path: "/seller/stripe/refresh",
+      element: <StripeOnboardingRefresh />
+    }
+
   ]);
-  return<>
-  <VersionChecker/>
-   <RouterProvider router={router} />;
+  return <>
+    <VersionChecker />
+    <RouterProvider router={router} />;
   </>
 }
 

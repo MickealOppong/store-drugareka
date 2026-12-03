@@ -105,7 +105,6 @@
       "select_city": "Wybierz miasto",
       "collection_description": "Chcesz zaoszczędzić na dostawie? możesz odebrać osobiście w swojej okolicy."
     },
-
     "header": {
       "title": "Kategorie",
       "placeholder_text": "Wybierz kategorię",
@@ -368,22 +367,21 @@
       }
     }
   },
-
   "product_conditions": {
     "title": "Stan produktu",
     "clear": "Wyczyść",
- "conditions": {
-    "new": "Nowy",
-    "almost_new": "Jak nowy",
-    "open_new": "Nowy – otwarte opakowanie",
-    "new_other": "Nowy – inne / długo przechowywany",
-    "excellent_condition": "Stan doskonały",
-    "very_good": "Bardzo dobry",
-    "good": "Dobry",
-    "used_good": "Używany – stan dobry",
-    "used": "Używany",
-    "acceptable": "Zadowalający"
-}
+    "conditions": {
+      "new": "Nowy",
+      "almost_new": "Jak nowy",
+      "open_new": "Nowy – otwarte opakowanie",
+      "new_other": "Nowy – inne / długo przechowywany",
+      "excellent_condition": "Stan doskonały",
+      "very_good": "Bardzo dobry",
+      "good": "Dobry",
+      "used_good": "Używany – stan dobry",
+      "used": "Używany",
+      "acceptable": "Zadowalający"
+    }
   },
   "shop": {
     "header": {
@@ -461,7 +459,7 @@
       "step1_title": "Dodaj produkt",
       "step1_desc": "Opisz produkt, dodaj zdjęcia, wybierz kategorię i ustal kwotę, którą chcesz otrzymać.",
       "step2_title": "Zajmiemy się sprzedażą",
-   "step2_desc": "Produkt pojawi się w naszym sklepie w cenie ustalonej przez Ciebie, powiększonej o opłatę serwisową Kasoa.pl",
+      "step2_desc": "Produkt pojawi się w naszym sklepie w cenie ustalonej przez Ciebie, powiększonej o opłatę serwisową Kasoa.pl",
       "step3_title": "Wyślij produkt",
       "step3_desc": "Gdy ktoś kupi produkt, otrzymasz informacje i instrukcje dotyczące wysyłki.",
       "step4_title": "Otrzymaj wypłatę",
@@ -809,7 +807,7 @@
     "table": {
       "headers": {
         "seller": "Sprzedawca",
-        "payout_id":"Nr",
+        "payout_id": "Nr",
         "transfer_id": "Identyfikator przelewu",
         "order": "Zamówienie",
         "status": "Status",
@@ -935,16 +933,14 @@
         "continue_btn": "Kontynuuj zakupy"
       }
     },
-
-  "private_seller": {
-    "title": "Zakupy od sprzedawców prywatnych",
-    "description": "Produkty na Kasoa.pl są sprzedawane przez osoby prywatne, a nie przez KASAWA Sp. z o.o. Kasoa.pl udostępnia platformę handlową i pośredniczy w realizacji transakcji. Ochrona konsumencka przysługująca przy zakupach od przedsiębiorców może nie mieć zastosowania do sprzedaży między osobami prywatnymi.",
-    "delivery_title": "Dostawa i odpowiedzialność Sprzedającego",
-    "delivery_disclaimer": "Kasoa.pl organizuje odbiór kurierski w imieniu Kupującego po potwierdzeniu zamówienia przez Sprzedającego. Kupujący opłaca dostawę podczas składania zamówienia, a Kasoa.pl nie dolicza marży do kosztu usługi kurierskiej. Jeżeli Sprzedający nie przekaże Towaru kurierowi po zamówieniu odbioru, niezwrócone przez przewoźnika koszty mogą obciążać Kupującego, o ile pozwalają na to obowiązujące przepisy prawa. Kupujący może dochodzić od Sprzedającego naprawienia szkody wynikającej z niewykonania potwierdzonego zamówienia.",
-    "pickup_disclaimer": "W przypadku odbioru osobistego Sprzedający zobowiązuje się do udostępnienia Towaru w uzgodnionym miejscu i terminie. Jeżeli Sprzedający nie wywiąże się z tego obowiązku, może ponosić odpowiedzialność za uzasadnione i udokumentowane straty Kupującego.",
-    "terms_link": "Zapoznaj się z regulaminem Kasoa.pl"
-  }
-,
+    "private_seller": {
+      "title": "Zakupy od sprzedawców prywatnych",
+      "description": "Produkty na Kasoa.pl są sprzedawane przez osoby prywatne, a nie przez KASAWA Sp. z o.o. Kasoa.pl udostępnia platformę handlową i pośredniczy w realizacji transakcji. Ochrona konsumencka przysługująca przy zakupach od przedsiębiorców może nie mieć zastosowania do sprzedaży między osobami prywatnymi.",
+      "delivery_title": "Dostawa i odpowiedzialność Sprzedającego",
+      "delivery_disclaimer": "Kasoa.pl organizuje odbiór kurierski w imieniu Kupującego po potwierdzeniu zamówienia przez Sprzedającego. Kupujący opłaca dostawę podczas składania zamówienia, a Kasoa.pl nie dolicza marży do kosztu usługi kurierskiej. Jeżeli Sprzedający nie przekaże Towaru kurierowi po zamówieniu odbioru, niezwrócone przez przewoźnika koszty mogą obciążać Kupującego, o ile pozwalają na to obowiązujące przepisy prawa. Kupujący może dochodzić od Sprzedającego naprawienia szkody wynikającej z niewykonania potwierdzonego zamówienia.",
+      "pickup_disclaimer": "W przypadku odbioru osobistego Sprzedający zobowiązuje się do udostępnienia Towaru w uzgodnionym miejscu i terminie. Jeżeli Sprzedający nie wywiąże się z tego obowiązku, może ponosić odpowiedzialność za uzasadnione i udokumentowane straty Kupującego.",
+      "terms_link": "Zapoznaj się z regulaminem Kasoa.pl"
+    },
     "header": {
       "title": "Koszyk",
       "shipping_cost": "Koszt wysyłki paczki"
@@ -963,7 +959,7 @@
     "item": {
       "remove_hint": "Remove item from cart",
       "item_price_label": "Cena przedmiotu",
-        "item_qty_label": "Ilości",
+      "item_qty_label": "Ilości",
       "shipping_cost_label": "Koszt wysyłki"
     },
     "address": {
@@ -1047,7 +1043,6 @@
       "title": " Kup teraz. Zapłać później.",
       "description": "Skorzystaj z elastycznych opcji płatności."
     },
-
     "personal_collection": {
       "title": "Dostępny odbiór osobisty",
       "message": "Chcesz zaoszczędzić na dostawie? Możesz odebrać ten produkt w:"
@@ -1137,15 +1132,15 @@
         "label": "Opis",
         "placeholder": "Opisz produkt, jego stan, cechy i wszystko, co kupujący powinien wiedzieć...",
         "hint": "Opisz produkt dokładnie i jasno.",
-    "measurement_tips": {
-  "title": "Jak zmierzyć ubranie? (Mierz na płasko w cm)",
-  "items": {
-    "tip_1": "Góra (koszulki, kurtki): Szerokość pod pachami, długość całkowita (od ramienia) oraz długość rękawa.",
-    "tip_2": "Dół (spodnie, spódnice): Szerokość w pasie, szerokość w biodrach, długość całkowita oraz długość nogawki od kroku.",
-    "tip_3": "Sukienki: Szerokość pod pachami, szerokość w pasie, szerokość w biodrach oraz długość całkowita.",
-    "tip_4": "Obuwie: Długość wkładki (mierzona wewnątrz od czubka do pięty)."
-  }
-}
+        "measurement_tips": {
+          "title": "Jak zmierzyć ubranie? (Mierz na płasko w cm)",
+          "items": {
+            "tip_1": "Góra (koszulki, kurtki): Szerokość pod pachami, długość całkowita (od ramienia) oraz długość rękawa.",
+            "tip_2": "Dół (spodnie, spódnice): Szerokość w pasie, szerokość w biodrach, długość całkowita oraz długość nogawki od kroku.",
+            "tip_3": "Sukienki: Szerokość pod pachami, szerokość w pasie, szerokość w biodrach oraz długość całkowita.",
+            "tip_4": "Obuwie: Długość wkładki (mierzona wewnątrz od czubka do pięty)."
+          }
+        }
       },
       "price": {
         "price": "Cena",
@@ -1207,7 +1202,6 @@
         }
       }
     },
-
     "sidebar": {
       "status": {
         "title": "Status produktu",
@@ -1346,7 +1340,6 @@
       "go_back": "Wróć"
     }
   },
-
   "help": {
     "header": {
       "eyebrow": "Centrum pomocy",
@@ -1871,9 +1864,8 @@
       "error_description": "Coś poszło nie tak. Link mógł wygasnąć lub został już wykorzystany."
     }
   },
-
- "enquiry_modal": {
-   "invalid_token_or_link": "Link jest nieprawidłowy lub oferta została oznaczona jako sprzedana.",
+  "enquiry_modal": {
+    "invalid_token_or_link": "Link jest nieprawidłowy lub oferta została oznaczona jako sprzedana.",
     "title": "Poproś o brakujące informacje",
     "description": "Brakuje Ci jakiejś informacji? Zadaj pytanie, a przekażemy je sprzedającemu.",
     "question_label": "Twoje pytanie",
@@ -1889,7 +1881,6 @@
       "close": "Zamknij"
     }
   },
-    
   "adminDashboard": {
     "header": {
       "eyebrow": "Administracja",
@@ -1950,8 +1941,11 @@
       "manageBrandsDescription": "Modyfikuj słownik marek"
     }
   },
-      "brand_filter": {
-  "view_more": "Pokaż więcej",
-  "view_less": "Pokaż mniej"
-}
+  "brand_filter": {
+    "view_more": "Pokaż więcej",
+    "view_less": "Pokaż mniej"
+  },
+  "stripe_refresh": {
+    "retry": "Spróbuj ponownie"
+  }
 }
