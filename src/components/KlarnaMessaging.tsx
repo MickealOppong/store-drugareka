@@ -27,7 +27,7 @@ const KlarnaMessaging = ({ price }: Props) => {
   const locale: StripeElementLocale =
     i18n.language?.toLowerCase().startsWith("pl")
       ? "pl"
-      : "en-GB";
+      : "en";
 
   useEffect(() => {
     let element: StripePaymentMethodMessagingElement | null = null;
@@ -78,10 +78,11 @@ const KlarnaMessaging = ({ price }: Props) => {
 
         // console.log("Klarna element created");
 
+        /*
         element.on("ready", () => {
-          console.log("Klarna messaging ready:", locale);
+         console.log("Klarna messaging ready:", locale);
         });
-
+*/
         element.mount(containerRef.current);
 
         // console.log("Klarna mount called");
