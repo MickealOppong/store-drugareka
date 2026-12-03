@@ -243,6 +243,7 @@
 
 /* RIGHT COLUMN: CONTENT PANEL (44%) */
 .product-details__content-panel {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -281,17 +282,21 @@
 /* SPECIFICATION TAG BADGES */
 .product-details__condition-badge {
   display: inline-flex;
+  max-width: 100%;
   margin-bottom: 0.45rem;
   margin-right: 0.35rem;
+  box-sizing: border-box;
 
   span {
     font-size: 0.85rem;
+    line-height: 1.35;
     color: Variables.$color-text-muted;
     background-color: Variables.$color-bg-light;
     border: 1px solid Variables.$color-border;
     padding: 4px 10px;
     border-radius: 6px;
-    white-space: nowrap;
+    white-space: normal;
+    word-break: break-word;
 
     strong {
       color: Variables.$color-text-main;
@@ -398,6 +403,9 @@
   }
 }
 
+
+
+
 /* BUYER PROTECTION STRIP */
 .product-details__safety-strip {
   display: flex;
@@ -427,24 +435,25 @@
 }
 
 /* ==========================================================================
-   BUYER ACTION BUTTONS ROW (.product-details__action-row)
-   Horizontal row layout across mobile and desktop viewports
-   ========================================================================== */
+BUYER ACTION BUTTONS ROW (.product-details__action-row)
+========================================================================== */
 .product-details__action-row {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: 8px;
   width: 100%;
   margin-top: 0.75rem;
   box-sizing: border-box;
 
   @include Variables.media-up(Variables.$breakpoint-sm) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
   }
 
-  & > button {
+  &>button {
     height: Variables.$touch-target-min;
     display: inline-flex;
     align-items: center;
@@ -456,14 +465,14 @@
     font-size: 0.85rem;
     font-weight: 700;
     width: 100%;
-    cursor: pointer;
-    flex: 1 1 auto;
-    width: auto;
     min-width: 0;
+    cursor: pointer;
     box-sizing: border-box;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
     @include Variables.media-up(Variables.$breakpoint-sm) {
+      flex: 1 1 auto;
+      width: auto;
       padding: 0 1.15rem;
       font-size: 0.88rem;
       gap: 8px;
@@ -490,7 +499,10 @@
     color: Variables.$color-text-light;
     border: none;
     box-shadow: 0 4px 14px rgba(Variables.$color-primary, 0.16);
-    width: 100%;
+
+    @include Variables.media-up(Variables.$breakpoint-sm) {
+      flex: 1 1 100%;
+    }
 
     &:hover {
       background-color: Variables.$color-primary-hover;
@@ -503,7 +515,6 @@
     border: 2px solid Variables.$color-primary;
     color: Variables.$color-primary;
     box-shadow: 0 4px 12px rgba(104, 118, 75, 0.04);
-        width: 100%;
 
     svg {
       color: Variables.$color-primary;
@@ -526,7 +537,6 @@
     background-color: Variables.$background;
     border: 1px solid #cbd5e1;
     color: #475569;
-        width: 100%;
 
     &:hover {
       background-color: Variables.$color-bg-light;
@@ -571,9 +581,11 @@
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+
   &::-webkit-scrollbar {
     display: none;
   }
+
   .product-details__trust-item {
     scroll-snap-align: start;
     flex: 0 0 240px;
@@ -582,39 +594,46 @@
     gap: 12px;
     box-sizing: border-box;
   }
+
   @include Variables.media-up(Variables.$breakpoint-lg) {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 24px;
     overflow-x: visible;
     scroll-snap-type: none;
+
     .product-details__trust-item {
       flex: none;
       width: auto;
     }
   }
 }
+
 .product-details__trust-icon {
   font-size: 1.35rem;
   color: Variables.$color-primary;
   margin-top: 2px;
   flex-shrink: 0;
 }
+
 .product-details__trust-text-group {
   display: flex;
   flex-direction: column;
   gap: 2px;
+
   strong {
     font-size: 0.9rem;
     font-weight: 750;
     color: Variables.$color-text-main;
   }
+
   span {
     font-size: 0.82rem;
     line-height: 1.4;
     color: Variables.$color-text-muted;
   }
 }
+
 /* ==========================================================================
 3.a SAME PRODUCTS FROM SELLER CAROUSEL
 ========================================================================== */
@@ -624,12 +643,14 @@
   border-top: 1px solid Variables.$color-border;
   padding-top: 3rem;
   box-sizing: border-box;
+
   .section-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 1.75rem;
     text-align: left;
+
     h2 {
       margin: 0;
       font-size: 1.25rem;
@@ -638,21 +659,25 @@
       letter-spacing: -0.025em;
     }
   }
+
   .product-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     width: 100%;
     box-sizing: border-box;
+
     @include Variables.media-up(Variables.$breakpoint-sm) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.25rem;
     }
+
     @include Variables.media-up(Variables.$breakpoint-lg) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1.5rem;
     }
   }
+
   .product-card {
     display: flex;
     flex-direction: column;
@@ -665,6 +690,7 @@
     transition:
       border-color 0.15s ease,
       box-shadow 0.15s ease;
+
     &__media {
       display: flex;
       align-items: center;
@@ -675,6 +701,7 @@
       padding: 12px;
       box-sizing: border-box;
       overflow: hidden;
+
       img {
         max-width: 100%;
         max-height: 100%;
@@ -682,6 +709,7 @@
         transition: transform 0.22s ease;
       }
     }
+
     &__info {
       display: flex;
       flex-direction: column;
@@ -689,6 +717,7 @@
       padding: 0.85rem 1rem 1rem;
       text-align: left;
       box-sizing: border-box;
+
       h3 {
         margin: 0.25rem 0 0.5rem 0;
         font-size: 0.88rem;
@@ -702,12 +731,14 @@
         -webkit-box-orient: vertical;
         min-height: 2.8em;
       }
+
       strong {
         font-size: 0.95rem;
         font-weight: 800;
         color: Variables.$color-text-main;
       }
     }
+
     &__condition {
       display: inline-block;
       font-size: 0.68rem;
@@ -719,15 +750,18 @@
       text-transform: uppercase;
       letter-spacing: 0.02em;
     }
+
     &:hover {
       border-color: color.adjust(Variables.$color-border, $lightness: -8%);
       box-shadow: 0 8px 24px rgba(30, 38, 24, 0.05);
+
       .product-card__media img {
         transform: scale(1.035);
       }
     }
   }
 }
+
 /* ==========================================================================
 4. ERROR STATE CONTAINER
 ========================================================================== */
@@ -741,6 +775,7 @@
   background-color: #ffffff;
   box-sizing: border-box;
 }
+
 .product-details__error-message {
   display: flex;
   flex-direction: column;
@@ -762,34 +797,40 @@
   box-shadow: 0 10px 25px -5px rgba(Variables.$color-error, 0.05);
   box-sizing: border-box;
   animation: productDetailsErrorPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+
   .product-details__error-icon {
     font-size: 2.5rem;
     color: Variables.$color-error;
     flex-shrink: 0;
     filter: drop-shadow(0 4px 10px rgba(Variables.$color-error, 0.1));
   }
+
   span {
     display: block;
     max-width: 320px;
     letter-spacing: -0.01em;
   }
 }
+
 @keyframes productDetailsErrorPopIn {
   from {
     opacity: 0;
     transform: translateY(12px) scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
+
   .product-details__error-message,
   .product-details__thumb-trigger,
   .product-card__media img,
   .product-details__primary-share,
-  .product-details__action-row > button {
+  .product-details__action-row>button {
     animation: none !important;
     transition: none !important;
     transform: none !important;

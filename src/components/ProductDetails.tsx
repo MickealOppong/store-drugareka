@@ -41,9 +41,9 @@ import { formatPrice, sanitizeBackendKey } from "../util/util";
 import { useStripeBuyNowMutation } from "../features/api/checkoutApi";
 import EnquiryModal from "./EnquiryModal";
 import Footer from "./Footer";
+import KlarnaMessaging from "./KlarnaMessaging";
 import Loading from "./Loading";
 import MakeOfferModal from "./MakeOfferModal";
-import ProductBnpl from "./ProductBnpl";
 import SEO from "./SEO";
 
 // Safely translate backend condition values.
@@ -72,7 +72,7 @@ const ProductDetails = () => {
     (state) => state.userSlice,
   );
 
-  
+
 
   // Modal state.
   const [openModal, setOpenModal] = useState(false);
@@ -121,8 +121,8 @@ const ProductDetails = () => {
       return;
     }
 
-   await addToWish(listingId);
-     
+    await addToWish(listingId);
+
   };
 
   // Close offer modal.
@@ -149,26 +149,26 @@ const ProductDetails = () => {
 
   //share product
   const handleShare = async () => {
-  const shareData = {
-    title: product?.productSlug,
-    text: `Sprawdź ten produkt na Kasoa.pl`,
-    url: window.location.href,
-  };
+    const shareData = {
+      title: product?.productSlug,
+      text: `Sprawdź ten produkt na Kasoa.pl`,
+      url: window.location.href,
+    };
 
-  try {
-    if (navigator.share) {
-      await navigator.share(shareData);
-    } else {
-      await navigator.clipboard.writeText(shareData.url);
-      //toast.success("Link skopiowany");
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(shareData.url);
+        //toast.success("Link skopiowany");
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name !== "AbortError") {
+        await navigator.clipboard.writeText(shareData.url);
+        //toast.success("Link skopiowany");
+      }
     }
-  } catch (error) {
-    if (error instanceof Error && error.name !== "AbortError") {
-      await navigator.clipboard.writeText(shareData.url);
-      //toast.success("Link skopiowany");
-    }
-  }
-};
+  };
 
 
   // Buy at the displayed price.
@@ -194,7 +194,7 @@ const ProductDetails = () => {
       }
 
       window.location.assign(checkoutURL);
-        setIsCheckoutLoading(false);
+      setIsCheckoutLoading(false);
     } catch (err) {
       console.error("Failed to initiate checkout:", err);
 
@@ -203,7 +203,7 @@ const ProductDetails = () => {
           defaultValue: "Nie udało się rozpocząć płatności. Spróbuj ponownie.",
         }),
       );
-        setIsCheckoutLoading(false);
+      setIsCheckoutLoading(false);
     } finally {
       setIsCheckoutLoading(false);
     }
@@ -212,8 +212,8 @@ const ProductDetails = () => {
   const onCloseButton = () => {
     setOpenEnquiry(false);
   };
-  const handleEnquiry = ()=>{
-      if (!username) {
+  const handleEnquiry = () => {
+    if (!username) {
       navigate("/login");
       return;
     }
@@ -292,7 +292,7 @@ const ProductDetails = () => {
         <div className="product-details__media-showcase">
           <div className="product-details__primary-viewport">
             <button className="product-details__primary-share"
-             onClick={()=>handleShare()}><FiShare/></button>
+              onClick={() => handleShare()}><FiShare /></button>
             <img
               src={activeImage?.image || defImage}
               alt={`${product.productName} - View ${activeImageIdx + 1}`}
@@ -306,11 +306,10 @@ const ProductDetails = () => {
                 <button
                   key={idx}
                   type="button"
-                  className={`product-details__thumb-trigger ${
-                    idx === activeImageIdx
-                      ? "product-details__thumb-trigger--active"
-                      : ""
-                  }`}
+                  className={`product-details__thumb-trigger ${idx === activeImageIdx
+                    ? "product-details__thumb-trigger--active"
+                    : ""
+                    }`}
                   onClick={() => setActiveImageIdx(idx)}
                   aria-label={`View product image ${idx + 1}`}
                   aria-pressed={idx === activeImageIdx}
@@ -474,7 +473,8 @@ const ProductDetails = () => {
               </span>
             </div>
           </div>
-          <ProductBnpl />
+          {/* Klarna Messaging */}
+          <KlarnaMessaging price={buyerPrice} />
 
           {/* BUYER PROTECTION */}
           <div className="product-details__safety-strip">
@@ -514,7 +514,7 @@ const ProductDetails = () => {
                 </button>
               )}
               {/** ENQUIRY */}
-          <button
+              <button
                 type="button"
                 className="product-details__make-offer-btn"
                 onClick={() => handleEnquiry()}
@@ -530,9 +530,8 @@ const ProductDetails = () => {
               {/* WISHLIST */}
               <button
                 type="button"
-                className={`product-details__wishlist-btn ${
-                  isWishlisted ? "product-details__wishlist-btn--active" : ""
-                }`}
+                className={`product-details__wishlist-btn ${isWishlisted ? "product-details__wishlist-btn--active" : ""
+                  }`}
                 onClick={() => toggleWishlist(product.listingId)}
               >
                 <FiHeart />
