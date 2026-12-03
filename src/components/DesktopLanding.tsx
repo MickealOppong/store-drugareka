@@ -26,7 +26,7 @@ export default function DesktopLanding() {
   return (
     <main className="landing-page">
       <SEO
-        title="Kupuj i sprzedawaj na Kasoa"
+        title="Kasoa.pl – Kupuj i sprzedawaj z drugiej ręki. Kup teraz, zapłać później."
         description="Odkrywaj produkty z drugiej ręki na Kasoa.pl. Przeglądaj oferty, proponuj własną cenę i korzystaj z wygodnej obsługi transakcji."
         canonical="https://kasoa.pl/"
       />

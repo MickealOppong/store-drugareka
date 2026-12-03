@@ -57,19 +57,19 @@ export const Categories: React.FC = () => {
     error,
   } = useGetCategoryTreeQuery();
 
-    //default city and region from localStorage
-    /*
-  const default_city = localStorage.getItem('default-city') || ''
-  const default_region = localStorage.getItem('default-region')||""
-      const default_toggle= localStorage.getItem('isCollection-toggle') ||''
-    */
-      
+  //default city and region from localStorage
+  /*
+const default_city = localStorage.getItem('default-city') || ''
+const default_region = localStorage.getItem('default-region')||""
+    const default_toggle= localStorage.getItem('isCollection-toggle') ||''
+  */
+
 
   const page = parseInt(searchParams.get("page") || "1", 10);
   const selectedCategory = searchParams.get("category") || "all";
   const condition = searchParams.get("condition") || "";
   const brand = searchParams.get("brand") || "";
-    const region = searchParams.get("region") || ''
+  const region = searchParams.get("region") || ''
   const selectedCollectionCity = searchParams.get("collectionCity") || ''
   const isCollectionAvailable =
     searchParams.get("isCollectionAvailable") || ''
@@ -122,10 +122,10 @@ export const Categories: React.FC = () => {
     nextParams.delete("brand");
     nextParams.set("category", "all_0");
     localStorage.removeItem('isCollection-toggle')
-           localStorage.removeItem('default-city')
-        localStorage.removeItem('default-region')
+    localStorage.removeItem('default-city')
+    localStorage.removeItem('default-region')
     navigate(`${window.location.pathname}?${nextParams.toString()}`);
-    
+
   };
 
   const findCategory = () => {
@@ -176,7 +176,7 @@ export const Categories: React.FC = () => {
   const hanldeIsAvailableParam = (selected: boolean) => {
     const searchParams = new URLSearchParams(search);
     searchParams.set("isCollectionAvailable", String(selected));
-      localStorage.setItem('isCollection-toggle',String(selected))
+    localStorage.setItem('isCollection-toggle', String(selected))
     navigate(`${pathname}?${searchParams.toString()}`);
   };
 
@@ -226,14 +226,14 @@ export const Categories: React.FC = () => {
       <SEO
         title={
           parent
-            ? `${t(`categories.${parent}.name`)} na sprzedaż | Kasoa.pl`
+            ? `${t(`categories.${parent}.name`)} na sprzedaż | Kasoa.pl Zakupy z drugiej ręki. Kup teraz, zapłać później`
             : "Wszystkie produkty na sprzedaż | Kasoa.pl"
         }
         description={
           parent
             ? `Przeglądaj ${t(
-                `categories.${parent}.name`,
-              )} na Kasoa.pl. Odkrywaj oferty, porównuj ceny i znajdź produkty dopasowane do swoich potrzeb.`
+              `categories.${parent}.name`,
+            )} na Kasoa.pl. Odkrywaj oferty, porównuj ceny i znajdź produkty dopasowane do swoich potrzeb.`
             : "Przeglądaj produkty na Kasoa.pl. Odkrywaj oferty z różnych kategorii i znajdź produkty dopasowane do swoich potrzeb."
         }
         canonical={
@@ -305,8 +305,8 @@ export const Categories: React.FC = () => {
                 {parent
                   ? t(`categories.${parent as string}.name`)
                   : t("categories.feed.all_listing", {
-                      defaultValue: "All Available Listings",
-                    })}
+                    defaultValue: "All Available Listings",
+                  })}
               </h1>
               <h4>
                 {child &&
@@ -321,35 +321,35 @@ export const Categories: React.FC = () => {
             </header>
 
             {/** FILTER BY CITY FOR PRODUCTS WITH PERSONAL COLLECTION ENABLED */}
-                  <div className="collection-city-filter">
-                    <div className="collection-city-filter__toggle">
-                      <div className="collection-city-filter__info">
-                        <strong>{t("categories.collection.collection_available")}</strong>
-                        <span>
-                          {t("categories.collection.collection_description", {
-                            defaultValue:
-                              "Find products you can collect directly from the seller.",
-                          })}
-                        </span>
-                      </div>
-          
-                      <input
-                        type="checkbox"
-                        id="isCollectionAvailable"
-                        checked={isCollectionAvailable === "true"}
-                        onChange={(e) => hanldeIsAvailableParam(e.target.checked)}
-                      />
-                    </div>
-          
-                    {isCollectionAvailable === "true" && (
-                      <div className="collection-city-filter__locations">
-                        <CollectionCityFilter
-                          name={"collectionCity"}
-                          value={selectedCollectionCity.split("_")[0]}
-                        />
-                      </div>
-                    )}
-                  </div>
+            <div className="collection-city-filter">
+              <div className="collection-city-filter__toggle">
+                <div className="collection-city-filter__info">
+                  <strong>{t("categories.collection.collection_available")}</strong>
+                  <span>
+                    {t("categories.collection.collection_description", {
+                      defaultValue:
+                        "Find products you can collect directly from the seller.",
+                    })}
+                  </span>
+                </div>
+
+                <input
+                  type="checkbox"
+                  id="isCollectionAvailable"
+                  checked={isCollectionAvailable === "true"}
+                  onChange={(e) => hanldeIsAvailableParam(e.target.checked)}
+                />
+              </div>
+
+              {isCollectionAvailable === "true" && (
+                <div className="collection-city-filter__locations">
+                  <CollectionCityFilter
+                    name={"collectionCity"}
+                    value={selectedCollectionCity.split("_")[0]}
+                  />
+                </div>
+              )}
+            </div>
 
             {/** GENERIC SEARCH  */}
 
@@ -390,7 +390,7 @@ export const Categories: React.FC = () => {
               </div>
             )}
 
-         
+
 
             {isProductsLoading ? (
               <Loading />
@@ -429,50 +429,50 @@ export const Categories: React.FC = () => {
                 </button>
               </div>
             ) : /* PRODUCT GRID */
-            products.length === 0 ? (
-              <div className="catalog-browser__empty-feed">
-                <div className="catalog-browser__empty-icon-box">
-                  <FiSearch />
-                </div>
-                <h3 className="catalog-browser__empty-title">
-                  {t("categories.condition_search.no_results", {
-                    defaultValue: "No products match your search.",
-                  })}
-                </h3>
-                <button
-                  type="button"
-                  className="catalog-browser__empty-reset-btn"
-                  onClick={() => setSearchTerm("")}
-                >
-                  <FiX />
-                  <span>
-                    {t("categories.condition_search.clear", {
-                      defaultValue: "Clear search",
+              products.length === 0 ? (
+                <div className="catalog-browser__empty-feed">
+                  <div className="catalog-browser__empty-icon-box">
+                    <FiSearch />
+                  </div>
+                  <h3 className="catalog-browser__empty-title">
+                    {t("categories.condition_search.no_results", {
+                      defaultValue: "No products match your search.",
                     })}
-                  </span>
-                </button>
-              </div>
-            ) : (
-              <div
-                className="category-page__products"
-                id="category-products"
-              >
-                {products.map((product) => (
-                  <ProductListing
-                    key={product.listingId}
-                    product={product}
-                    isWishlisted={wishlists.includes(product.listingId)}
-                    isOwner={product.sellerId === sellerProfileId}
-                    variant="category"
-                    onToggleWishlist={toggleWishlist}
-                    onAddToCart={addItemToCart}
-                    onEdit={(listingId) =>
-                      navigate(`/account/listings/${listingId}/edit`)
-                    }
-                  />
-                ))}
-              </div>
-            )}
+                  </h3>
+                  <button
+                    type="button"
+                    className="catalog-browser__empty-reset-btn"
+                    onClick={() => setSearchTerm("")}
+                  >
+                    <FiX />
+                    <span>
+                      {t("categories.condition_search.clear", {
+                        defaultValue: "Clear search",
+                      })}
+                    </span>
+                  </button>
+                </div>
+              ) : (
+                <div
+                  className="category-page__products"
+                  id="category-products"
+                >
+                  {products.map((product) => (
+                    <ProductListing
+                      key={product.listingId}
+                      product={product}
+                      isWishlisted={wishlists.includes(product.listingId)}
+                      isOwner={product.sellerId === sellerProfileId}
+                      variant="category"
+                      onToggleWishlist={toggleWishlist}
+                      onAddToCart={addItemToCart}
+                      onEdit={(listingId) =>
+                        navigate(`/account/listings/${listingId}/edit`)
+                      }
+                    />
+                  ))}
+                </div>
+              )}
           </div>
         </div>
       </section>

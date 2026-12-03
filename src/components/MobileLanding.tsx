@@ -23,40 +23,40 @@ import defImage from '../assets/default.jpeg';
 import SEO from "./SEO";
 
 const MobileLanding = () => {
-  const {data:topCategories=[],isLoading:isCategoriesLoading} = useGetTop6ProductCategoriesQuery()
-    //user id
-  const {userId }= useAppSelector((state) => state.userSlice);
+  const { data: topCategories = [], isLoading: isCategoriesLoading } = useGetTop6ProductCategoriesQuery()
+  //user id
+  const { userId } = useAppSelector((state) => state.userSlice);
 
-//
-const {t}=useTranslation()
-
-
-
-/**
- *  selected products
- */
-const {data:listings=[]} = useGetLandingListingQuery()
-    
+  //
+  const { t } = useTranslation()
 
 
-    
 
-        if(isCategoriesLoading){
-            return <Loading/>
-          }
-          
+  /**
+   *  selected products
+   */
+  const { data: listings = [] } = useGetLandingListingQuery()
+
+
+
+
+
+  if (isCategoriesLoading) {
+    return <Loading />
+  }
+
 
   return (
     <main className="mobile-landing">
-    
+
 
       <SEO
-        title="Kupuj i sprzedawaj na Kasoa"
+        title="Kasoa.pl – Kupuj i sprzedawaj z drugiej ręki. Kup teraz, zapłać później."
         description="Odkrywaj wyjątkowe produkty na Kasoa.pl. Wystawiaj przedmioty na sprzedaż bez negocjacji i bez bezpośredniego kontaktu z kupującymi."
         canonical="https://kasoa.pl/"
       />
 
- <section className="mobile-hero">
+      <section className="mobile-hero">
         <div className="mobile-hero__content">
           <span className="mobile-hero__eyebrow">
             {t("landing.hero.eyebrow")}
@@ -73,7 +73,7 @@ const {data:listings=[]} = useGetLandingListingQuery()
           </p>
 
           <div className="mobile-hero__actions">
-            <Link  to="/shop?category=all_0" className="mobile-button mobile-button--primary">
+            <Link to="/shop?category=all_0" className="mobile-button mobile-button--primary">
               <span>{t("landing.hero.cta_shop")}</span>
               <FiArrowRight />
             </Link>
@@ -107,7 +107,7 @@ const {data:listings=[]} = useGetLandingListingQuery()
       {/* =====================================================
           TRUST
       ====================================================== */}
- <section className="mobile-trust">
+      <section className="mobile-trust">
         <div className="mobile-trust__item">
           <FiShield />
           <div>
@@ -145,7 +145,7 @@ const {data:listings=[]} = useGetLandingListingQuery()
           CATEGORIES
       ====================================================== */}
 
- <section className="mobile-categories">
+      <section className="mobile-categories">
         <div className="mobile-section-heading">
           <div>
             <span className="mobile-section-eyebrow">{t("landing.categories.eyebrow")}</span>
@@ -167,7 +167,7 @@ const {data:listings=[]} = useGetLandingListingQuery()
             >
               <img src={category.image} alt={category.name} />
               <div className="mobile-category-card__overlay">
-               <h3> {t(`categories.${sanitizeCategoryKey(category.name)}.name`)}</h3>
+                <h3> {t(`categories.${sanitizeCategoryKey(category.name)}.name`)}</h3>
                 <FiArrowRight />
               </div>
             </Link>
@@ -179,7 +179,7 @@ const {data:listings=[]} = useGetLandingListingQuery()
           NEW ARRIVALS
       ====================================================== */}
 
-  <section className="mobile-products" style={{display:'none'}}>
+      <section className="mobile-products" style={{ display: 'none' }}>
         <div className="mobile-section-heading">
           <div>
             <span className="mobile-section-eyebrow">{t("landing.new_arrivals.eyebrow")}</span>
@@ -192,14 +192,14 @@ const {data:listings=[]} = useGetLandingListingQuery()
           </Link>
         </div>
 
-        <div className="mobile-product-grid" style={{display:listings.length===0?'none':'grid'}}>
+        <div className="mobile-product-grid" style={{ display: listings.length === 0 ? 'none' : 'grid' }}>
           {listings.map((product) => (
             <article key={product.listingId} className="mobile-product-card">
               <Link to={`/shop/listing/${product.listingId}`} className="mobile-product-card__media">
-                <img src={product?.media[0]?.image ? product.media[0].image :defImage} alt={product.productName} />
+                <img src={product?.media[0]?.image ? product.media[0].image : defImage} alt={product.productName} />
               </Link>
 
-              {String(userId)!=='NaN' || userId!==product.sellerId?<button
+              {String(userId) !== 'NaN' || userId !== product.sellerId ? <button
                 type="button"
                 className="mobile-product-card__favorite"
                 aria-label={`Add ${product.productName} to wishlist`}
@@ -207,8 +207,8 @@ const {data:listings=[]} = useGetLandingListingQuery()
                   // Add wishlist logic here
                 }}
               >
-                  <FiShoppingBag />
-              </button>:<button
+                <FiShoppingBag />
+              </button> : <button
                 type="button"
                 className="mobile-product-card__favorite"
                 aria-label={`Add ${product.productName} to wishlist`}
@@ -216,7 +216,7 @@ const {data:listings=[]} = useGetLandingListingQuery()
                   // Add wishlist logic here
                 }}
               >
-                  <FiEdit />
+                <FiEdit />
               </button>
               }
 
@@ -296,33 +296,33 @@ const {data:listings=[]} = useGetLandingListingQuery()
           FINAL CTA
       ====================================================== */}
 
- <section className="mobile-final-cta">
-  <span className="mobile-section-eyebrow">
-    {t("landing.closing_cta.eyebrow", { defaultValue: "DRUGA RĘKA" })}
-  </span>
+      <section className="mobile-final-cta">
+        <span className="mobile-section-eyebrow">
+          {t("landing.closing_cta.eyebrow", { defaultValue: "DRUGA RĘKA" })}
+        </span>
 
-  <h2>
-    {t("landing.closing_cta.title_line1", { defaultValue: "Shop better." })}
-    <br />
-    {t("landing.closing_cta.title_line2", { defaultValue: "Give things another life." })}
-  </h2>
+        <h2>
+          {t("landing.closing_cta.title_line1", { defaultValue: "Shop better." })}
+          <br />
+          {t("landing.closing_cta.title_line2", { defaultValue: "Give things another life." })}
+        </h2>
 
-  <Link
-    to="/shop?category=all_0"
-    className="mobile-button mobile-button--primary"
-  >
-    <span>{t("landing.closing_cta.cta", { defaultValue: "Explore the store" })}</span>
-    <FiArrowRight />
-  </Link>
-</section>
+        <Link
+          to="/shop?category=all_0"
+          className="mobile-button mobile-button--primary"
+        >
+          <span>{t("landing.closing_cta.cta", { defaultValue: "Explore the store" })}</span>
+          <FiArrowRight />
+        </Link>
+      </section>
 
 
       {/* =====================================================
           FOOTER
       ====================================================== */}
 
-<Footer/>
-<CookieBanner/>
+      <Footer />
+      <CookieBanner />
     </main>
   );
 };

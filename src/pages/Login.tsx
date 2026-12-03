@@ -5,6 +5,7 @@ import { FiLock, FiMail } from "react-icons/fi";
 import { RiEyeOffFill } from "react-icons/ri";
 import { useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
+import SEO from "../components/SEO";
 import "../css/LoginPage.css";
 import { useLoginMutation } from "../features/api/authApi";
 import { useMergeCartMutation } from "../features/api/cartApi";
@@ -50,7 +51,7 @@ const Login = () => {
 
     try {
       const response = await login({ username, password }).unwrap();
-      
+
       const { httpStatus, data } = response as { httpStatus: number, data: TUserDto, message: string };
 
       if (httpStatus === 200) {
@@ -59,12 +60,12 @@ const Login = () => {
 
         // Wrap with a strict container guard to prevent JSON parsing crashes
         const rawGuestCart = localStorage.getItem('guest_cart');
-        
-        
+
+
         if (rawGuestCart) {
           try {
             const guestItemIds: number[] = JSON.parse(rawGuestCart);
-            
+
             if (Array.isArray(guestItemIds) && guestItemIds.length > 0) {
               // Lock with await so path navigation waits for database completion
               await mergeCart(guestItemIds).unwrap();
@@ -77,14 +78,14 @@ const Login = () => {
             dispatch(setGuestCartCount(0));
           }
         }
-        
+
         // Dynamic Role Guard Redirection Layout Mapping
         const userRolesList = data?.roles || [];
-        userRolesList.includes("ROLE_ADMIN") 
-          ? navigate("/account/admin") 
+        userRolesList.includes("ROLE_ADMIN")
+          ? navigate("/account/admin")
           : navigate('/shop');
-          
-        return; 
+
+        return;
       }
 
       if (httpStatus === 401) {
@@ -94,7 +95,7 @@ const Login = () => {
           setErrorPassword(response.message);
         }
       }
-        
+
     } catch (error: any) {
       console.error("Authentication lifecycle failure:", error);
       // Handle Redux Network Level Errors (FETCH_ERROR)
@@ -104,8 +105,13 @@ const Login = () => {
     }
   };
 
- return (
+  return (
     <>
+      <SEO
+        title="Kasoa.pl – Kupuj i sprzedawaj z drugiej ręki. Kup teraz, zapłać później."
+        description="Masz przedmioty, których już nie potrzebujesz — używane lub nowe, pozostające w dobrym stanie? Kupuj i sprzedawaj odzież damską i męską, elektronikę, części samochodowe,meble, produkty dla dzieci, dom i ogród oraz wiele więcej."
+        canonical="https://kasoa.pl/"
+      />
       {fetchError && (
         <div className="fetch_error">
           <h2>{t("DiscoverFeed.NETWORK_ERROR")}</h2>
@@ -115,7 +121,7 @@ const Login = () => {
       <div className="login-page">
         <div className="login-card">
           <div className="brand">
-            <img src={logoKasoa} alt="" style={{width:'30px',height:'30px'}}/>
+            <img src={logoKasoa} alt="" style={{ width: '30px', height: '30px' }} />
             <h1>{t("STORE.BRAND_NAME")}</h1>
           </div>
 

@@ -33,8 +33,8 @@ const SellWithUs = () => {
   return (
     <main className="sell-with-us-page sell-with-us-page">
       <SEO
-        title="Sprzedaj z nami na Kasoa"
-  description="Masz przedmioty, których już nie potrzebujesz — używane lub nowe, pozostające w dobrym stanie? Kupuj i sprzedawaj odzież damską i męską, elektronikę, części samochodowe,meble, produkty dla dzieci, dom i ogród oraz wiele więcej."
+        title="Sprzedaj z nami na Kasoa, zakupy z drugiej ręki. Kup teraz, zapłać później"
+        description="Masz przedmioty, których już nie potrzebujesz — używane lub nowe, pozostające w dobrym stanie? Kupuj i sprzedawaj odzież damską i męską, elektronikę, części samochodowe,meble, produkty dla dzieci, dom i ogród oraz wiele więcej."
         canonical="https://kasoa.pl/sell"
       />
 
@@ -395,7 +395,7 @@ const SellWithUs = () => {
           </Link>
         </section>
 
-      
+
       </div>
 
       <Footer />
