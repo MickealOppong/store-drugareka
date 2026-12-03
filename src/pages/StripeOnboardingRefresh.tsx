@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Loading } from "../components";
+import { useStripeConnectMutation } from "../features/api/userApi";
 
 const StripeOnboardingRefresh = () => {
   const { t } = useTranslation();
@@ -9,7 +10,8 @@ const StripeOnboardingRefresh = () => {
 
   const [stripeError, setStripeError] = useState<string | null>(null);
 
-  const [createMerchant] = useCreateMerchantMutation();
+  const [createMerchant] =
+    useStripeConnectMutation();
 
   const handleStartStripeVerification = async () => {
     setStripeError(null);
@@ -17,7 +19,7 @@ const StripeOnboardingRefresh = () => {
     try {
       const response = await createMerchant().unwrap();
 
-      const url = response?.data?.url ?? response?.url;
+      const url = response?.url ?? response?.url;
 
       if (!url) {
         throw new Error(
@@ -61,6 +63,3 @@ const StripeOnboardingRefresh = () => {
 
 export default StripeOnboardingRefresh;
 
-function useCreateMerchantMutation(): [any] {
-  throw new Error("Function not implemented.");
-}
