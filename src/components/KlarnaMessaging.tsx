@@ -50,7 +50,7 @@ const KlarnaMessaging = ({ price }: Props) => {
         element = elements.create("paymentMethodMessaging", {
           amount: Math.round(price * 100),
           currency: "PLN",
-          countryCode: "PL",
+          countryCode: locale === "pl" ? "PL" : "GB",
           paymentMethodTypes: ["klarna"],
         });
 
@@ -64,27 +64,6 @@ const KlarnaMessaging = ({ price }: Props) => {
 
         element.mount(containerRef.current);
 
-        setTimeout(() => {
-          const container = containerRef.current;
-          const iframe = container?.querySelector("iframe");
-
-          alert(
-            JSON.stringify(
-              {
-                locale,
-                screenWidth: window.innerWidth,
-                containerWidth: container?.clientWidth,
-                containerHeight: container?.clientHeight,
-                iframeExists: !!iframe,
-                iframeWidth: iframe?.getBoundingClientRect().width,
-                iframeHeight: iframe?.getBoundingClientRect().height,
-                browser: navigator.userAgent,
-              },
-              null,
-              2
-            )
-          );
-        }, 3000);
 
       } catch (error) {
         console.error("Klarna initialization failed:", error);
