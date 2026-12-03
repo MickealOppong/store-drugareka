@@ -27,7 +27,7 @@ const KlarnaMessaging = ({ price }: Props) => {
   const locale: StripeElementLocale =
     i18n.language?.toLowerCase().startsWith("pl")
       ? "pl"
-      : "en";
+      : "en-GB";
 
   useEffect(() => {
     let element: StripePaymentMethodMessagingElement | null = null;
@@ -35,35 +35,13 @@ const KlarnaMessaging = ({ price }: Props) => {
 
     const initialize = async () => {
       try {
-
-        /*
-        console.log("Klarna component initialized");
-        console.log("Product price:", price);
-        console.log("Stripe locale:", locale);
-        console.log("Stripe key configured:", !!publishableKey);
-
-        */
-
-        if (!Number.isFinite(price) || price <= 0) {
-          console.warn("Invalid product price");
-          return;
-        }
+        if (!Number.isFinite(price) || price <= 0) return;
 
         const stripe = await stripePromise;
 
-        if (disposed) return;
-
-        if (!stripe) {
-          console.error("Stripe failed to initialize");
+        if (disposed || !stripe || !containerRef.current) {
           return;
         }
-
-        if (!containerRef.current) {
-          console.error("Klarna container not found");
-          return;
-        }
-
-        //  console.log("Stripe initialized successfully");
 
         const elements = stripe.elements({
           locale,
@@ -76,16 +54,16 @@ const KlarnaMessaging = ({ price }: Props) => {
           paymentMethodTypes: ["klarna"],
         });
 
-        // console.log("Klarna element created");
-
-        /*
         element.on("ready", () => {
-         console.log("Klarna messaging ready:", locale);
+          console.log("Klarna messaging ready", {
+            locale,
+            width: containerRef.current?.clientWidth,
+            height: containerRef.current?.clientHeight,
+          });
         });
-*/
+
         element.mount(containerRef.current);
 
-        // console.log("Klarna mount called");
       } catch (error) {
         console.error("Klarna initialization failed:", error);
       }
