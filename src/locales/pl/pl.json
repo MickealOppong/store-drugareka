@@ -1727,9 +1727,10 @@
   },
   "cookie_banner": {
     "title": "Szanujemy Twoją Prywatność",
-    "description": "Kasoa.pl używa plików cookies, aby zapewnić bezpieczne logowanie, utrzymać koszyk zakupowy oraz zoptymalizować prędkość działania platformy. W każdej chwili możesz odrzucić opcjonalne śledzenie lub dostosować swoje preferencje.",
+    "description": "Kasoa.pl wykorzystuje niezbędne pliki cookie do obsługi logowania i koszyka. Za Twoją zgodą korzystamy również z Google Analytics do analizy ruchu oraz TikTok Pixel do pomiaru skuteczności reklam. Możesz zaakceptować wszystkie pliki cookie lub wybrać tylko niezbędne. Swoją decyzję możesz zmienić w ustawieniach plików cookie.",
     "btn_reject": "Tylko Niezbędne",
-    "btn_accept": "Zaakceptuj Wszystkie"
+    "btn_accept": "Zaakceptuj Wszystkie",
+    "settings": "Ustawienia plików cookie"
   },
   "address_modal": {
     "title": "Wymagany Adres Wysyłki",

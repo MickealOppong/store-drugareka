@@ -1770,9 +1770,10 @@
   },
   "cookie_banner": {
     "title": "We Value Your Privacy",
-    "description": "Kasoa.pl uses cookies to keep you safely logged in, maintain your shopping cart, and optimize marketplace performance. You can decline optional tracking or customize your preferences at any time.",
+    "description": "Kasoa.pl uses essential cookies to manage login sessions and shopping carts. With your consent, we also use Google Analytics to analyse website traffic and TikTok Pixel to measure advertising effectiveness. You can accept all cookies or choose essential cookies only. You can change your preferences at any time in the cookie settings.",
     "btn_reject": "Essential Only",
-    "btn_accept": "Accept All"
+    "btn_accept": "Accept All",
+    "settings": "Cookie settings"
   },
   "address_modal": {
     "title": "Shipping Address Required",

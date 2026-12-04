@@ -5,11 +5,12 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Loading } from "../components";
 import '../css/PaymentConfirmation.scss';
 import { useGetPaymentStatusQuery } from "../features/api/checkoutApi";
+import { trackEvent } from "../util/analytics";
 
 export const PaymentConfirmation: React.FC = () => {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
-  
+
   const orderNumber = searchParams.get("orderNumber") as string;
   const sessionId = searchParams.get('session_id') as string;
   const [shouldPoll, setShouldPoll] = useState(true);
@@ -17,7 +18,7 @@ export const PaymentConfirmation: React.FC = () => {
 
   // Unified lookup payload fallback: Resolves either the PayU tracking key or the Stripe Session ID token string
   const paymentId = orderNumber || sessionId;
-  
+
 
   // Poll every 5 seconds while shouldPoll is active
   const { data: status, isLoading, error } = useGetPaymentStatusQuery(paymentId, {
@@ -31,14 +32,13 @@ export const PaymentConfirmation: React.FC = () => {
     // ⏱ Hard timeout: Stop polling after 1 minute (60000 ms) to prevent infinite loops
     const timeoutTimer = setTimeout(() => {
       setShouldPoll(false);
-      
+
       // If the status isn't PAID, FAILED, or CANCELLED, trigger the timed out fallback layout view
       setIsTimedOut(() => {
         return status !== "PAID" && status !== "CANCELLED" && status !== "FAILED";
-       
-      });
-    }, 60000); 
 
+      });
+    }, 60000);
 
     return () => clearTimeout(timeoutTimer);
   }, [status]);
@@ -102,25 +102,25 @@ export const PaymentConfirmation: React.FC = () => {
             <FiClock />
           </div>
           <h1 className="payment-status__title">
-            {isTimedOut 
+            {isTimedOut
               ? t("payment_confirmation.timeout.title", { defaultValue: "Verification taking longer than usual" })
               : t("payment_confirmation.processing.title", { defaultValue: "Processing your payment..." })}
           </h1>
           <p className="payment-status__description">
             {isTimedOut
-              ? t("payment_confirmation.timeout.description", { 
-                  defaultValue: "We haven't received confirmation from your bank yet. Don't worry, we will notify you by email once it goes through." 
-                })
-              : t("payment_confirmation.processing.description", { 
-                  defaultValue: "Your transaction is currently being finalized with your bank. This can take a few moments. Please do not close or refresh this page." 
-                })}
+              ? t("payment_confirmation.timeout.description", {
+                defaultValue: "We haven't received confirmation from your bank yet. Don't worry, we will notify you by email once it goes through."
+              })
+              : t("payment_confirmation.processing.description", {
+                defaultValue: "Your transaction is currently being finalized with your bank. This can take a few moments. Please do not close or refresh this page."
+              })}
           </p>
-          <Link style={{display:'none'}} to="/shop" className="payment-status__cta-btn payment-status__cta-btn--secondary">
+          <Link style={{ display: 'none' }} to="/shop" className="payment-status__cta-btn payment-status__cta-btn--secondary">
             {t("payment_confirmation.processing.cta_shop", { defaultValue: "Return to shop" })}
           </Link>
-               <button type="button" className="payment-status__cta-btn" onClick={() => window.location.reload()}>
-          {t("payment_confirmation.unknown.cta_refresh", { defaultValue: "Refresh Page View" })}
-        </button>
+          <button type="button" className="payment-status__cta-btn" onClick={() => window.location.reload()}>
+            {t("payment_confirmation.unknown.cta_refresh", { defaultValue: "Refresh Page View" })}
+          </button>
         </section>
       </main>
     );
@@ -153,6 +153,7 @@ export const PaymentConfirmation: React.FC = () => {
 
   // STATE 5: SUCCESSFUL TRANSACTIONS VERIFIED (PAID / COMPLETED)
   if (status === "PAID") {
+    trackEvent("purchase_completed");
     return (
       <main className="payment-status payment-status--success">
         <section className="payment-status__card">
@@ -173,16 +174,16 @@ export const PaymentConfirmation: React.FC = () => {
           </p>
 
           {paymentId && (
-            <div className="payment-status__session-badge" style={{display:'none'}}>
+            <div className="payment-status__session-badge" style={{ display: 'none' }}>
               <span>{t("payment_confirmation.success.session_label")}: </span>
-              <code>#{paymentId.substring(0,30)}</code>
+              <code>#{paymentId.substring(0, 30)}</code>
             </div>
           )}
 
           <div className="payment-status__hint-box">
             <strong className="payment-status__hint-title">
               {t("payment_confirmation.success.next_steps_title")}
-            </strong> 
+            </strong>
             <p className="payment-status__hint-desc">
               {t("payment_confirmation.success.next_steps_desc")}
             </p>

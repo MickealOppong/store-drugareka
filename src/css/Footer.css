@@ -1,7 +1,3 @@
-@charset "UTF-8";
-/* ==========================================================================
-   MASTER LANDING FOOTER CANVAS WRAPPER (.landing-footer)
-   ========================================================================== */
 .landing-footer {
   width: 100%;
   background-color: #ffffff;
@@ -20,9 +16,6 @@
     gap: 3rem;
   }
 }
-.landing-footer {
-  /* Shared Context Typography Column Headers */
-}
 .landing-footer h4 {
   margin: 0 0 1rem 0;
   font-size: 0.85rem;
@@ -31,23 +24,35 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
-.landing-footer {
-  /* Internal anchor routing link specifications */
-}
-.landing-footer a {
+.landing-footer a,
+.landing-footer .landing-footer__links > div > button {
   color: #666666;
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
   transition: color 0.15s ease, transform 0.15s ease;
 }
-.landing-footer a:hover {
+.landing-footer a:hover,
+.landing-footer .landing-footer__links > div > button:hover {
   color: #66704A;
 }
-.landing-footer {
-  /* ==========================================================================
-     🚀 SECTION A: CORE BRAND & LINK GRID TRACK PANEL (First Master Child Div)
-     ========================================================================== */
+.landing-footer .landing-footer__links > div > button {
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.landing-footer .landing-footer__links > div > button:focus-visible {
+  outline: 2px solid #66704A;
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 .landing-footer > div:first-of-type {
   display: flex;
@@ -65,9 +70,6 @@
     gap: 4rem;
     align-items: start;
   }
-}
-.landing-footer {
-  /* BRAND IDENTITY COMPONENT SIGNATURE CONTAINER */
 }
 .landing-footer__brand {
   display: flex;
@@ -93,9 +95,6 @@
   line-height: 1.55;
   color: #666666;
 }
-.landing-footer {
-  /* INTERNAL LINK ROUTING NAVIGATION GROUPS */
-}
 .landing-footer__links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -116,16 +115,12 @@
   gap: 0.65rem;
   text-align: left;
 }
-.landing-footer {
-  /* PAYMENT TRUST BAR & SOCIAL CONTAINER CONNECTOR */
-}
 .landing-footer__info {
   grid-column: 1/-1;
   display: flex;
   align-items: center;
   width: 100%;
   justify-content: space-between;
-  align-items: center;
   flex-wrap: wrap;
   gap: 1.25rem;
   border-top: 1px solid #e5e5e5;
@@ -140,19 +135,11 @@
     gap: 1.5rem;
   }
 }
-.landing-footer__info {
-  /* Embedded Component Alignment Overrides */
-}
 .landing-footer__info .payment-trust-bar {
   margin: 0;
 }
 .landing-footer__info .social-links {
   flex-shrink: 0;
-}
-.landing-footer {
-  /* ==========================================================================
-     🚀 SECTION B: COMPACT DELIVERY METHODS STATUS TRACK PANEL (Second Master Child Div)
-     ========================================================================== */
 }
 .landing-footer > div:nth-of-type(2) {
   width: 100%;
@@ -161,11 +148,6 @@
   border-top: 1px dashed #e5e5e5;
   padding-top: 1.75rem;
   box-sizing: border-box;
-}
-.landing-footer {
-  /* ==========================================================================
-     🚀 SECTION C: LANGUAGE SWITCHER CAP CONSOLE OVERRIDE
-     ========================================================================== */
 }
 .landing-footer .language-switcher {
   align-self: flex-start;
@@ -179,9 +161,6 @@
   }
 }
 
-/* ==========================================================================
-   📱 COMPACT HANDSET DEVICES FLUID CALIBRATIONS (max-width: 480px)
-   ========================================================================== */
 @media (max-width: 480px) {
   .landing-footer {
     padding: 3rem 12px 2.5rem;
@@ -198,7 +177,8 @@
     font-size: 0.8rem;
     margin-bottom: 0.75rem;
   }
-  .landing-footer a {
+  .landing-footer a,
+  .landing-footer .landing-footer__links > div > button {
     font-size: 0.82rem;
   }
   .landing-footer__info {

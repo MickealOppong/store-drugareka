@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import "../css/ProductListing.css";
 
 import type { TListTrans } from "../types/TListTrans";
+import { trackEvent } from "../util/analytics";
 import { formatPrice, sanitizeBackendKey } from "../util/util";
 
 interface ProductListingProps {
@@ -34,8 +35,8 @@ const ProductListing = ({
   const discount =
     product.oldPrice > 0 && product.oldPrice > product.newPrice
       ? Math.round(
-          ((product.oldPrice - product.newPrice) / product.oldPrice) * 100,
-        )
+        ((product.oldPrice - product.newPrice) / product.oldPrice) * 100,
+      )
       : 0;
 
   const displayedPrice = product.newPrice + (product.serviceCharge ?? 0);
@@ -49,18 +50,22 @@ const ProductListing = ({
     <article className={cardClass}>
       <div className={`${cardClass}__media`}>
         <Link
-      to={`/shop/listing/${product.productSlug}?listing=${product.listingId}`}
+          to={`/shop/listing/${product.productSlug}?listing=${product.listingId}`}
           className={`${cardClass}__image-link`}
         >
           <img
             src={product.media?.[0]?.image}
             alt={product.productName}
             loading="lazy"
-            onClick={() => onView?.(product.listingId)}
+            onClick={() => {
+              onView?.(product.listingId)
+              trackEvent("sell_clicked")
+            }}
+
           />
         </Link>
 
-        {discount >0 && (
+        {discount > 0 && (
           <span className={`${cardClass}__discount`}>-{discount}%</span>
         )}
 
@@ -122,7 +127,10 @@ const ProductListing = ({
                 className={`${cardClass}__buy product-listing__action`}
                 aria-label={addToCartLabel}
                 title={addToCartLabel}
-                onClick={() => onAddToCart(product.listingId)}
+                onClick={() => {
+                  onAddToCart(product.listingId)
+                  trackEvent("added_to_cart");
+                }}
               >
                 <FiShoppingCart aria-hidden="true" />
               </button>

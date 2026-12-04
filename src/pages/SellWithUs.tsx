@@ -20,6 +20,7 @@ import hero from "../assets/hero-large.png";
 import heroSmall from "../assets/hero-small.png";
 import Footer from "../components/Footer";
 import SEO from "../components/SEO";
+import { trackEvent } from "../util/analytics";
 
 const SellWithUs = () => {
   const { t } = useTranslation();
@@ -182,6 +183,7 @@ const SellWithUs = () => {
               <Link
                 to={accountPath}
                 className="sell-with-us-page__button sell-with-us-page__button--primary"
+                onClick={() => trackEvent("sell_clicked")}
               >
                 {t("sell_page.hero.cta_primary")}
                 <FiArrowRight />
@@ -234,6 +236,7 @@ const SellWithUs = () => {
             <Link
               to={accountPath}
               className="sell-with-us-page__button sell-with-us-page__button--primary"
+              onClick={() => trackEvent("sell_clicked")}
             >
               {t("landing.seller_cta.cta")}
               <FiArrowRight />
@@ -389,6 +392,7 @@ const SellWithUs = () => {
           <Link
             to={accountPath}
             className="sell-with-us-page__button sell-with-us-page__button--primary"
+            onClick={() => trackEvent("sell_clicked")}
           >
             {t("sell_page.final_cta.cta")}
             <FiArrowRight />

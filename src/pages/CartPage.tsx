@@ -8,6 +8,7 @@ import { useGetBuyerCartQuery, useRemoveCartItemMutation } from "../features/api
 import { useCheckoutBuyerStripeMutation } from "../features/api/checkoutApi";
 import type { TCart } from "../types/TCart";
 import type { TResponseDto } from "../types/TResponseDto";
+import { trackEvent } from "../util/analytics";
 
 const CartPage = () => {
   const { data: cart, isLoading: cartLoading } = useGetBuyerCartQuery();
@@ -16,9 +17,9 @@ const CartPage = () => {
 
   const [deleteItem] = useRemoveCartItemMutation();
   //const [checkout] =useCheckoutBuyerPayUMutation()
-  const[checkout] = useCheckoutBuyerStripeMutation();
+  const [checkout] = useCheckoutBuyerStripeMutation();
   //error
-  const[error,setError]=useState<string>('')
+  const [error, setError] = useState<string>('')
 
   const handleRemoveItem = async (listingId: number) => {
     try {
@@ -31,21 +32,21 @@ const CartPage = () => {
   const handleCheckout = async () => {
     try {
       const response = await checkout().unwrap();
-      
-      
-      const{httpStatus,data,message} = response as TResponseDto
+
+
+      const { httpStatus, data, message } = response as TResponseDto
       //const checkoutUrl = response?.data; // Adjusted to match generic API wrappers safely
-     if(httpStatus===200){
-    
-       const url = data;
-      window.location.href=url;
-  
-     }
-     if(httpStatus===403|| httpStatus===500||httpStatus===400){
-         
-       setError(message)
-     }
-      
+      if (httpStatus === 200) {
+        trackEvent("checkout_started");
+        const url = data;
+        window.location.href = url;
+
+      }
+      if (httpStatus === 403 || httpStatus === 500 || httpStatus === 400) {
+
+        setError(message)
+      }
+
     } catch (error) {
       console.error("Checkout transaction initialization failure:", error);
     }
@@ -78,7 +79,7 @@ const CartPage = () => {
 
   return (
     <Cart
-    error={error}
+      error={error}
       cart={cart as TCart}
       onRemoveItem={handleRemoveItem}
       onCheckout={handleCheckout}

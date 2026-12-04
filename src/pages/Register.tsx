@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import SEO from "../components/SEO";
 import { useAddUserMutation } from "../features/api/authApi";
 import type { TValidationErrors } from "../types/TVallidationErrors";
+import { trackEvent } from "../util/analytics";
 
 const Register = () => {
   const [register] = useAddUserMutation();
@@ -103,6 +104,9 @@ const Register = () => {
 
         if (response.data === true) {
           // Redirect the user right away
+          trackEvent("registration_completed", {
+            method: "email",
+          });
           navigate(loginUrl, { replace: true });
         }
       } catch (error: any) {

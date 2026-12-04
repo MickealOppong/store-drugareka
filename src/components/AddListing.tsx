@@ -14,6 +14,7 @@ import {
 import { updateRoles } from "../features/slice/userSlice";
 import type { TbrandResponse } from "../types/TBrandResponse";
 import type { TProductData } from "../types/TProductData";
+import { trackEvent } from "../util/analytics";
 import { CookieService, sanitizeBackendKey } from "../util/util";
 import { CategoryDropdownSelect } from "./CategoryDropdownSelect";
 import CityDropdownSelect from "./CityDropdownSelect";
@@ -87,14 +88,14 @@ const AddListing = () => {
     imageSortOrder: [],
     shippingMethod: "",
     itemSize: "",
-    minPrice:'0',
+    minPrice: '0',
     yearMade: "",
     model: "",
     itemNumber: "",
     width: "",
     height: "",
     depth: "",
-    collectionCity:''
+    collectionCity: ''
   });
 
   /**
@@ -259,7 +260,7 @@ const AddListing = () => {
     dataToSend.append("shippingInfo", productData.shippingInfo);
     dataToSend.append("brand", productData.brand);
     dataToSend.append("status", productData.status);
-    dataToSend.append("quantity",String(productData.quantity));
+    dataToSend.append("quantity", String(productData.quantity));
     dataToSend.append("categoryPath", categoryPath);
     dataToSend.append("price", productData.price);
     dataToSend.append("minPrice", productData.minPrice);
@@ -285,19 +286,19 @@ const AddListing = () => {
       dataToSend.append("imageSortOrder", String(index));
     });
 
-  //  console.log(Object.fromEntries(dataToSend));
+    //  console.log(Object.fromEntries(dataToSend));
 
-    
+
     try {
       const response = await addItem(dataToSend);
- 
-      
+
+
       if (response.data?.httpStatus === 200) {
-         let roles :string[]= JSON.parse(CookieService.get("roles")as string);
-          roles.push("ROLE_SELLER")
-          CookieService.set('roles',JSON.stringify(roles))
-                 
-          disptach(updateRoles(roles))
+        let roles: string[] = JSON.parse(CookieService.get("roles") as string);
+        roles.push("ROLE_SELLER")
+        CookieService.set('roles', JSON.stringify(roles))
+        trackEvent("listing_published");
+        disptach(updateRoles(roles))
         navigate("/account/listings/me");
       }
 
@@ -326,7 +327,7 @@ const AddListing = () => {
               messages.push(error);
             });
           }
-    
+
           setError(errors.join("\n"));
         }
       }
@@ -337,7 +338,7 @@ const AddListing = () => {
           : "Unable to submit the listing. Please try again.",
       );
     }
-      
+
   };
 
   const handleCategoryChange = (category: string, path: string) => {
@@ -345,12 +346,12 @@ const AddListing = () => {
     setCategoryPath(path);
   };
 
-    const handleCityChange = (city:string,region:String) => {
+  const handleCityChange = (city: string, region: String) => {
     setCollectionCity(`${city},${region}`)
     setCityValue(city)
   };
 
-  
+
 
   return (
     <main className="add-product">
@@ -604,15 +605,15 @@ const AddListing = () => {
                       {t("add_listing.fields.description.hint")}
                     </span>
 
-                      <div className="description-guidance">
-                        <strong>{t("add_listing.fields.description.measurement_tips.title")}</strong>
-                        <ul>
-                          <li>{t("add_listing.fields.description.measurement_tips.items.tip_1")}</li>
-                          <li>{t("add_listing.fields.description.measurement_tips.items.tip_2")}</li>
-                          <li>{t("add_listing.fields.description.measurement_tips.items.tip_3")}</li>
-                          <li>{t("add_listing.fields.description.measurement_tips.items.tip_4")}</li>
-                        </ul>
-                      </div>
+                    <div className="description-guidance">
+                      <strong>{t("add_listing.fields.description.measurement_tips.title")}</strong>
+                      <ul>
+                        <li>{t("add_listing.fields.description.measurement_tips.items.tip_1")}</li>
+                        <li>{t("add_listing.fields.description.measurement_tips.items.tip_2")}</li>
+                        <li>{t("add_listing.fields.description.measurement_tips.items.tip_3")}</li>
+                        <li>{t("add_listing.fields.description.measurement_tips.items.tip_4")}</li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -650,7 +651,7 @@ const AddListing = () => {
                   </div>
                 </div>
 
-                  <div className="form-field">
+                <div className="form-field">
                   <label htmlFor="price">
                     {t("add_listing.fields.price.min_price")}
                   </label>
@@ -745,13 +746,13 @@ const AddListing = () => {
                     {t("add_listing.fields.shipping_info.personal_collection.sub_header")}
                   </small>
                 </div>
-               
-               {
-                personalCollectionAvailable && 
-                 <div className="form-field">
-                 <CityDropdownSelect name={"collectionCity"} value={cityValue}    onChange={handleCityChange}/>
-                 </div>
-               }
+
+                {
+                  personalCollectionAvailable &&
+                  <div className="form-field">
+                    <CityDropdownSelect name={"collectionCity"} value={cityValue} onChange={handleCityChange} />
+                  </div>
+                }
               </div>
 
               {/** ITEM SIZE */}
