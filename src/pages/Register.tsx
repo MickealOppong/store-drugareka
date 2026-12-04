@@ -7,7 +7,7 @@ import {
   FiUser,
 } from "react-icons/fi";
 
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "../css/Register.css";
 import logoKasoa from "./../assets/logo-kasoa.webp";
 
@@ -19,6 +19,24 @@ import type { TValidationErrors } from "../types/TVallidationErrors";
 const Register = () => {
   const [register] = useAddUserMutation();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const redirectTo =
+    location.state?.redirectTo ||
+    new URLSearchParams(location.search).get("redirectTo");
+
+  const safeRedirect =
+    typeof redirectTo === "string" &&
+      redirectTo.startsWith("/") &&
+      !redirectTo.startsWith("//") &&
+      !redirectTo.includes("\\") &&
+      !/[\u0000-\u001f\u007f]/.test(redirectTo)
+      ? redirectTo
+      : null;
+
+  const loginUrl = safeRedirect
+    ? `/login?redirectTo=${encodeURIComponent(safeRedirect)}`
+    : "/login";
 
   //translation hook
   const { t } = useTranslation();
@@ -66,7 +84,6 @@ const Register = () => {
     const password = formValues.password as string;
     const email = formValues.email as string;
 
-    console.log({ firstName, lastName, dob, password, email });
 
     if (isTermsAccepted) {
       try {
@@ -86,7 +103,7 @@ const Register = () => {
 
         if (response.data === true) {
           // Redirect the user right away
-          navigate("/login");
+          navigate(loginUrl, { replace: true });
         }
       } catch (error: any) {
         const { status } = error as {
@@ -363,7 +380,7 @@ const Register = () => {
           {/* LOGIN */}
           <div className="login-link">
             <span>{t("RegisterPage.fields.login_prompt.text")}</span>
-            <Link to={"/login"}>
+            <Link to={loginUrl}>
               {" "}
               {t("RegisterPage.fields.login_prompt.link")}
             </Link>

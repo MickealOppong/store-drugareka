@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
-import { Link, Outlet, redirect } from "react-router-dom";
+import { Link, Outlet, redirect, type LoaderFunctionArgs } from "react-router-dom";
 import "../css/AccountLayout.css"; // 🚀 Connect directly to compiled stylesheet asset outputs
 import { appName } from "../data/data";
 import { userApi } from "../features/api/userApi";
@@ -13,40 +13,48 @@ import type { TUserDto } from "../types/TUserDto";
 import Admin from "./Admin";
 import User from "./User";
 
-export const loader = (store: Store<RootState>) => async () => {
-  const { email } = store.getState().userSlice;
+export const loader =
+  (store: Store<RootState>) =>
+    async ({ request }: LoaderFunctionArgs) => {
 
-  // 1. Unauthenticated Gate
-  if (!email) {
-    return redirect("/login");
-  }
+      const { email } = store.getState().userSlice;
 
-  const dispatch = store.dispatch as AppDispatch;
+      const url = new URL(request.url);
 
-  try {
-    // 2. Initiate the RTK Query endpoint request
-    const apiQueryTrigger = dispatch(userApi.endpoints.getUser.initiate());
-    
-    // 3. Force the loader to wait until the network payload is FULLY resolved
-    const response = await apiQueryTrigger.unwrap(); 
-    
-    if (response) {
-      // 4. Update your slice once the data is guaranteed to exist
-      dispatch(updateUser(response.data));
-    //  console.log("Loader Synced: User data loaded successfully", response);
-    }
-    
-  } catch (error: any) {
-   // console.error("Loader Exception: User profile sync failed", error);
-    
-    // If the backend returns a 401 or 403 on this profiles sync, clear state and boot to login
-    if (error?.status === 401 || error?.status === 403) {
-       return redirect("/login");
-    }
-  }
+      const redirectTo = url.pathname + url.search;
 
-  return null;
-};
+      const loginUrl = `/login?redirectTo=${encodeURIComponent(redirectTo)}`;
+
+      // 1. Unauthenticated Gate
+      if (!email) {
+        return redirect(loginUrl);
+      }
+
+      const dispatch = store.dispatch as AppDispatch;
+
+      try {
+        // 2. Initiate the RTK Query endpoint request
+        const apiQueryTrigger = dispatch(
+          userApi.endpoints.getUser.initiate()
+        );
+
+        // 3. Wait until the network payload is resolved
+        const response = await apiQueryTrigger.unwrap();
+
+        if (response) {
+          // 4. Update user slice
+          dispatch(updateUser(response.data));
+        }
+
+      } catch (error: any) {
+
+        if (error?.status === 401 || error?.status === 403) {
+          return redirect(loginUrl);
+        }
+      }
+
+      return null;
+    };
 
 export default function SellerLayout() {
   const [openSidebar, setOpenSidebar] = useState<boolean>(false);

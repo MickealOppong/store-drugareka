@@ -4,7 +4,7 @@ import { FaEye } from "react-icons/fa";
 import { FiLock, FiMail } from "react-icons/fi";
 import { RiEyeOffFill } from "react-icons/ri";
 import { useDispatch } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import SEO from "../components/SEO";
 import "../css/LoginPage.css";
 import { useLoginMutation } from "../features/api/authApi";
@@ -19,6 +19,23 @@ const Login = () => {
   const [errorPassword, setErrorPassword] = useState<string>("");
   const [fetchError, setFetchError] = useState<string>("");
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const redirectTo =
+    location.state?.redirectTo ||
+    new URLSearchParams(location.search).get("redirectTo");
+  const safeRedirect =
+    typeof redirectTo === "string" &&
+      redirectTo.startsWith("/") &&
+      !redirectTo.startsWith("//") &&
+      !redirectTo.includes("\\") &&
+      !/[\u0000-\u001f\u007f]/.test(redirectTo)
+      ? redirectTo
+      : null;
+
+  const registerUrl = safeRedirect
+    ? `/register?redirectTo=${encodeURIComponent(safeRedirect)}`
+    : "/register";
   const { t } = useTranslation();
 
   // http request
@@ -81,9 +98,11 @@ const Login = () => {
 
         // Dynamic Role Guard Redirection Layout Mapping
         const userRolesList = data?.roles || [];
-        userRolesList.includes("ROLE_ADMIN")
-          ? navigate("/account/admin")
-          : navigate('/shop');
+        if (userRolesList.includes("ROLE_ADMIN")) {
+          navigate("/account/admin", { replace: true });
+        } else {
+          navigate(safeRedirect || "/shop", { replace: true });
+        }
 
         return;
       }
@@ -196,7 +215,7 @@ const Login = () => {
 
           <div className="signup-link">
             {t("LoginPage.signup_prompt.text")}{" "}
-            <Link to="/register">{t("LoginPage.signup_prompt.link")}</Link>
+            <Link to={registerUrl}>{t("LoginPage.signup_prompt.link")}</Link>
           </div>
         </div>
       </div>

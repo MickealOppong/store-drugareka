@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { FiArrowRight, FiTag } from "react-icons/fi";
 
+import { Link } from "react-router";
 import bannerImage from "../assets/Banner.png";
 import "../css/ShopBanner.scss";
 
@@ -18,10 +19,10 @@ const ShopBanner = () => {
         <h2 id="shop-banner-title">{t("shop.banner.title")}</h2>
         <p>{t("shop.banner.description")}</p>
 
-        <a className="shop-banner__cta" href="#shop-products">
+        <Link className="shop-banner__cta" to="/account/listings/me">
           {t("shop.banner.cta")}
           <FiArrowRight aria-hidden="true" />
-        </a>
+        </Link>
 
         <span className="shop-banner__note">{t("shop.banner.note")}</span>
       </div>
