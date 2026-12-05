@@ -393,12 +393,11 @@
       "all": "Wszystkie"
     },
     "banner": {
-      "eyebrow": "Odkryj Kasoa",
-      "title": "Wielkie otwarcie. Zapłać mniej.",
-      "description": "Odkrywaj wyjątkowe produkty i korzystaj z okazji na Kasoa.",
-      "cta": "Zacznij sprzedawać",
-      "note": "Ciekawe znaleziska. Atrakcyjne ceny.",
-      "visual_tag": "Wyjątkowe okazje"
+      "eyebrow": "Nowy sposób kupowania z drugiej ręki",
+      "title": "Zakupy z drugiej ręki nie muszą być skomplikowane.",
+      "description": "Dobre produkty. Atrakcyjne ceny. Kup teraz, zapłać później. Wybierz dostawę kurierską lub odbiór osobisty i oszczędzaj na dostawie.",
+      "cta": "Wystaw za 0 zł",
+      "note": "Kupujący może zapłacić później, a Ty otrzymujesz pełną cenę produktu po zakończeniu transakcji."
     },
     "toolbar": {
       "products_count": "produktów",
@@ -441,62 +440,100 @@
   },
   "sell_page": {
     "hero": {
-      "eyebrow": "SPRZEDAWAJ Z NAMI",
-      "title_line1": "Masz coś,",
-      "title_line2": "czego już nie potrzebujesz?",
-      "lead": "Dodaj produkt i pozwól nam zająć się jego sprzedażą.",
-      "cta_primary": "Zacznij sprzedawać",
-      "cta_secondary": "Jak to działa?",
-      "composition_label": "Twój produkt",
-      "composition_text": "Może dostać drugie życie.",
-      "badge_title": "Prosty proces",
-      "badge_sub": "Bez skomplikowanych formalności"
+      "eyebrow": "Nowy wymiar zakupów z drugiej ręki",
+      "title_line1": "Z drugiej ręki.",
+      "title_line2": "Kup teraz, zapłać później.",
+      "description": "Zakupy z drugiej ręki nie muszą być skomplikowane. Dobre produkty, atrakcyjne ceny, elastyczne płatności i możliwość odbioru osobistego. Odroczone płatności podlegają akceptacji dostawcy.",
+      "cta_shop": "Przeglądaj produkty",
+      "cta_sell": "Wystaw za 0 zł",
+      "image_alt": "Nowe i używane produkty z drugiej ręki",
+      "floating_badge": "Ochrona kupującego",
+      "floating_sub": "Zakupy od osób prywatnych"
+    },
+    "trust_bar": {
+      "verified_title": "Elastyczne płatności",
+      "verified_sub": "Kup teraz, zapłać później",
+      "delivery_title": "Wygodny odbiór",
+      "delivery_sub": "Kurier lub odbiór osobisty",
+      "prices_title": "Atrakcyjne ceny",
+      "prices_sub": "Nowe i używane produkty",
+      "protection_title": "Ochrona kupującego",
+      "protection_sub": "Zakupy od osób prywatnych"
+    },
+    "categories": {
+      "title": "Znajdź to, czego potrzebujesz z drugiej ręki",
+      "view_all": "Wszystkie kategorie"
+    },
+    "seller_cta": {
+      "eyebrow": "Sprzedawaj na kasoa.pl",
+      "title_line1": "Nie tylko niższa cena.",
+      "title_line2": "Więcej możliwości zakupu.",
+      "description": "Obniżka ceny nie zawsze rozwiązuje problem. Elastyczne płatności i odbiór osobisty mogą ułatwić kupującym zakup Twojego produktu.",
+      "cta": "Wystaw za 0 zł",
+      "step1_title": "Dodaj produkt",
+      "step1_desc": "Dodaj zdjęcia, opis i ustal cenę.",
+      "step2_title": "Poczekaj na zamówienie",
+      "step2_desc": "Kupujący wybiera dostępną metodę płatności i odbioru.",
+      "step3_title": "Otrzymaj pełną cenę",
+      "step3_desc": "Po zakończeniu transakcji otrzymujesz cenę sprzedaży bez prowizji."
     },
     "process": {
-      "eyebrow": "PROSTY PROCES",
-      "title": "Jak to działa?",
-      "description": "Od rzeczy, której już nie używasz, do sprzedaży w kilku prostych krokach.",
-      "step1_title": "Dodaj produkt",
-      "step1_desc": "Opisz produkt, dodaj zdjęcia, wybierz kategorię i ustal kwotę, którą chcesz otrzymać.",
-      "step2_title": "Zajmiemy się sprzedażą",
-      "step2_desc": "Produkt pojawi się w naszym sklepie w cenie ustalonej przez Ciebie, powiększonej o opłatę serwisową Kasoa.pl",
-      "step3_title": "Wyślij produkt",
-      "step3_desc": "Gdy ktoś kupi produkt, otrzymasz informacje i instrukcje dotyczące wysyłki.",
+      "eyebrow": "Prosta sprzedaż",
+      "title": "Od ogłoszenia do wypłaty",
+      "description": "Ty ustalasz cenę. Kasoa obsługuje płatność, a kupujący wybiera dostępną formę odbioru.",
+      "step1_title": "Wystaw produkt",
+      "step1_desc": "Dodaj zdjęcia i dokładny opis nowego lub używanego produktu.",
+      "step2_title": "Ustal cenę",
+      "step2_desc": "Poczekaj na zamówienie. Kupujący może skorzystać z odroczonej płatności po akceptacji dostawcy.",
+      "step3_title": "Przekaż produkt",
+      "step3_desc": "Wyślij produkt lub przekaż go kupującemu przy odbiorze osobistym.",
       "step4_title": "Otrzymaj wypłatę",
-      "step4_desc": "Po zakończeniu transakcji otrzymasz należną Ci kwotę."
+      "step4_desc": "Po zakończeniu transakcji otrzymujesz cenę sprzedaży bez prowizji."
     },
     "benefits": {
-      "eyebrow": "DLACZEGO kasoa.pl?",
-      "title": "Chcesz coś sprzedać, nie zostając pełnoetatowym sprzedawcą?",
-      "description": "Na większości platform wystawienie przedmiotu oznacza konieczność zaangażowania — sprawdzania wiadomości, odpowiadania na pytania, negocjowania cen i kontaktowania się z kupującymi.",
-      "sub_title-1": "Kasoa działa inaczej.",
-      "sub_title-2": "Po wystawieniu produktu nie musisz zajmować się sprzedażą. Skontaktujemy się z Tobą, gdy pojawi się coś, co wymaga Twojego działania.",
-      "bullet1": "Bez wiadomości od kupujących",
-      "bullet2": "Bez bezpośredniego kontaktu z nieznajomymi",
-      "bullet3": "Bez konieczności aktywnego korzystania z platformy",
-      "bullet4": "Wyślemy Ci e-mail, gdy Twój produkt zostanie sprzedany",
-      "bullet5": "Bez negocjowania ceny — możesz ją dowolnie podnosić lub obniżać",
-      "bullet6": "Proste instrukcje wysyłki, gdy nadejdzie czas",
-      "cta": "Dodaj swój pierwszy produkt",
-      "shield_title": "Twój produkt.",
-      "shield_bold": "Bezpieczna sprzedaż.",
-      "shield_desc": "Zajmujemy się całym procesem."
+      "eyebrow": "Korzyści dla sprzedających",
+      "title": "Elastyczne płatności. Więcej możliwości sprzedaży.",
+      "description": "Kupujący nie musi wybierać między zakupem z drugiej ręki a elastyczną płatnością. Na kasoa.pl może połączyć oba rozwiązania.",
+      "sub_title-1": "Sprzedawaj na własnych warunkach",
+      "sub_title-2": "Ustal cenę i wybierz dostępne sposoby przekazania produktu.",
+      "bullet1": "Wystawianie za 0 zł",
+      "bullet2": "Zero prowizji od sprzedaży",
+      "bullet3": "Odroczone płatności dla kupujących",
+      "bullet4": "Pełna cena sprzedaży po zakończeniu transakcji",
+      "bullet5": "Bez bezpośrednich wiadomości i ręcznych negocjacji",
+      "bullet6": "Kurier lub odbiór osobisty",
+      "cta": "Wystaw produkt",
+      "shield_title": "Ochrona kupującego",
+      "shield_bold": "Płatność przez kasoa.pl",
+      "shield_desc": "Płatność jest obsługiwana przez platformę, a wypłata następuje zgodnie z zasadami zakończenia transakcji."
     },
     "pricing": {
-      "eyebrow": "NASZ MODEL PROWIZJI",
-      "title": "Ty ustalasz swoją cenę.",
-      "description": "Otrzymujesz dokładnie tyle, ile oczekujesz. My obliczamy i wyświetlamy opłatę serwisową dla klienta końcowego podczas kasy.",
-      "seller_card_tag": "TWOJA CENA (ZYSK)",
-      "seller_card_desc": "Kwota netto, którą wpisujesz i chcesz otrzymać na swoje konto po sprzedaży produktu.",
-      "store_card_tag": "CENA W KATALOGU SKLEPU",
-      "store_card_price": "X",
-      "store_card_desc": "Ostateczna cena widoczna dla kupującego podczas kasy to Twoja cena powiększona o opłatę serwisową i logistyczną."
+      "eyebrow": "Przejrzyste zasady",
+      "title": "Kupujący może zapłacić później. Ty sprzedajesz bez prowizji.",
+      "description": "Samodzielnie ustalasz cenę produktu. Odroczona płatność kupującego nie zmienia ceny sprzedaży. Opłaty kupującego są przedstawiane przed zakupem.",
+      "seller_card_tag": "Twoja cena sprzedaży",
+      "seller_card_desc": "Cena ustalona przez sprzedającego",
+      "store_card_tag": "Prowizja od sprzedaży",
+      "store_card_price": "0 zł",
+      "store_card_desc": "Wypłata po zakończeniu transakcji, z uwzględnieniem ewentualnych należności."
     },
     "final_cta": {
-      "eyebrow": "GOTOWY?",
-      "title": "Daj swoim rzeczom drugie życie.",
-      "description": "Dodaj produkt i zacznij zarabiać",
-      "cta": "Zacznij sprzedawać"
+      "eyebrow": "kasoa.pl",
+      "title": "Z drugiej ręki. Kup teraz, zapłać później.",
+      "description": "Masz coś na sprzedaż? Wystaw za 0 zł i dotrzyj do kupujących, którzy cenią dobre produkty, atrakcyjne ceny, elastyczne płatności i odbiór osobisty.",
+      "cta": "Wystaw już dziś"
+    },
+    "seller_hero": {
+      "eyebrow": "Więcej możliwości sprzedaży",
+      "title_line1": "Kupujący może zapłacić później.",
+      "title_line2": "Ty otrzymujesz pełną cenę.",
+      "lead": "Masz nowe lub używane produkty na sprzedaż? Dotrzyj do kupujących, którzy cenią elastyczne płatności i możliwość odbioru osobistego. Nie musisz czekać na spłatę odroczonej płatności przez kupującego.",
+      "cta_primary": "Wystaw za 0 zł",
+      "cta_secondary": "Jak to działa?",
+      "composition_label": "Twoja cena",
+      "composition_text": "Zero prowizji",
+      "badge_title": "Pełna cena sprzedaży",
+      "badge_sub": "Po zakończeniu transakcji"
     }
   },
   "user_sidebar": {

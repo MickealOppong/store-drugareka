@@ -393,12 +393,11 @@
       "all": "All"
     },
     "banner": {
-      "eyebrow": "Discover Kasoa",
-      "title": "Grand Opening. Pay less.",
-      "description": "Discover unique products and great deals on Kasoa.",
-      "cta": "Start selling",
-      "note": "Unique finds. Great prices.",
-      "visual_tag": "Great finds"
+      "eyebrow": "A new way to shop second-hand",
+      "title": "Second-hand shopping doesn't have to be complicated.",
+      "description": "Quality products. Attractive prices. Buy now, pay later. Choose courier delivery or personal collection and save on delivery costs.",
+      "cta": "List for free",
+      "note": "Buyers can pay later while you receive the full product price after the transaction is completed."
     },
     "toolbar": {
       "products_count": "products",
@@ -441,62 +440,100 @@
   },
   "sell_page": {
     "hero": {
-      "eyebrow": "SELL WITH US",
-      "title_line1": "You have something,",
-      "title_line2": "you no longer need?",
-      "lead": "List your product and let us take care of selling it.",
-      "cta_primary": "Start selling",
-      "cta_secondary": "How does it work?",
-      "composition_label": "Your product",
-      "composition_text": "It can get a second life.",
-      "badge_title": "Simple process",
-      "badge_sub": "No complicated formalities"
+      "eyebrow": "A new way to shop second-hand",
+      "title_line1": "Second-hand.",
+      "title_line2": "Buy now, pay later.",
+      "description": "Second-hand shopping does not have to be complicated. Quality products, attractive prices, flexible payments and personal collection. Deferred payments are subject to provider approval.",
+      "cta_shop": "Browse products",
+      "cta_sell": "List for free",
+      "image_alt": "New and used second-hand products",
+      "floating_badge": "Buyer protection",
+      "floating_sub": "Shop from private sellers"
+    },
+    "trust_bar": {
+      "verified_title": "Flexible payments",
+      "verified_sub": "Buy now, pay later",
+      "delivery_title": "Convenient collection",
+      "delivery_sub": "Courier or personal collection",
+      "prices_title": "Attractive prices",
+      "prices_sub": "New and used products",
+      "protection_title": "Buyer protection",
+      "protection_sub": "Shop from private sellers"
+    },
+    "categories": {
+      "title": "Find what you need second-hand",
+      "view_all": "All categories"
+    },
+    "seller_cta": {
+      "eyebrow": "Sell on kasoa.pl",
+      "title_line1": "More than a lower price.",
+      "title_line2": "More ways to buy.",
+      "description": "A price reduction does not always solve the problem. Flexible payments and personal collection can make it easier for buyers to purchase your item.",
+      "cta": "List for free",
+      "step1_title": "List your item",
+      "step1_desc": "Add photos, a description and set your price.",
+      "step2_title": "Wait for an order",
+      "step2_desc": "The buyer chooses an available payment and delivery method.",
+      "step3_title": "Receive the full price",
+      "step3_desc": "Receive the sale price without commission after the transaction is completed."
     },
     "process": {
-      "eyebrow": "SIMPLE PROCESS",
-      "title": "How does it work?",
-      "description": "From an item you no longer use to a sale in a few simple steps.",
-      "step1_title": "Add product",
-      "step1_desc": "Describe the product, add photos, choose a category and set the price you want to receive.",
-      "step2_title": "We'll handle the sale",
-      "step2_desc": "The product will appear in our store at the price set by you and Kasoa.pl service charge",
-      "step3_title": "Ship the product",
-      "step3_desc": "When someone buys the product, you'll receive information and shipping instructions.",
+      "eyebrow": "Simple selling",
+      "title": "From listing to payout",
+      "description": "You set the price. Kasoa handles payment and the buyer chooses an available delivery method.",
+      "step1_title": "List your item",
+      "step1_desc": "Add photos and an accurate description of your new or used item.",
+      "step2_title": "Set your price",
+      "step2_desc": "Wait for an order. Buyers can use deferred payment subject to provider approval.",
+      "step3_title": "Hand over the item",
+      "step3_desc": "Ship the item or hand it over during personal collection.",
       "step4_title": "Receive your payout",
-      "step4_desc": "After the transaction is completed, you'll receive the amount due to you."
+      "step4_desc": "Receive the sale price without commission after transaction completion."
     },
     "benefits": {
-      "eyebrow": "WHY kasoa.pl?",
-      "title": "Want to sell something without becoming a full-time seller?",
-      "description": "On most marketplaces, listing an item means staying involved — checking messages, answering questions, negotiating prices and dealing with buyers.",
-      "sub_title-1": "Kasoa works differently.",
-      "sub_title-2": "Once your item is listed, you don't need to manage the sale. We'll contact you when there's something you need to do.",
-      "bullet1": "No buyer messages",
-      "bullet2": "No direct contact with strangers",
-      "bullet3": "No need to stay active on the marketplace",
-      "bullet4": "We'll email you when your item sells",
-      "bullet5": "No price negotiations, mark up or mark down as you wish",
-      "bullet6": "Simple shipping instructions when it's time to ship",
-      "cta": "Add your first product",
-      "shield_title": "Your product.",
-      "shield_bold": "Safe selling.",
-      "shield_desc": "We take care of the entire process."
+      "eyebrow": "Seller benefits",
+      "title": "Flexible payments. More selling opportunities.",
+      "description": "Buyers do not have to choose between second-hand shopping and flexible payments. On kasoa.pl they can combine both.",
+      "sub_title-1": "Sell on your terms",
+      "sub_title-2": "Set your price and choose available ways to hand over the item.",
+      "bullet1": "Free listings",
+      "bullet2": "Zero sales commission",
+      "bullet3": "Deferred payments for buyers",
+      "bullet4": "Full sale price after transaction completion",
+      "bullet5": "No direct messages or manual negotiations",
+      "bullet6": "Courier or personal collection",
+      "cta": "List an item",
+      "shield_title": "Buyer protection",
+      "shield_bold": "Payment through kasoa.pl",
+      "shield_desc": "Payment is handled through the platform and payout follows the transaction completion rules."
     },
     "pricing": {
-      "eyebrow": "OUR COMMISSION MODEL",
-      "title": "You set your price.",
-      "description": "You receive exactly what you expect. we calculate and display the service charge for the end customer at checkout.",
-      "seller_card_tag": "YOUR PRICE (PROFIT)",
-      "seller_card_desc": "The net amount you enter and want to receive in your account after the product is sold.",
-      "store_card_tag": "STORE CATALOG PRICE",
-      "store_card_price": "X",
-      "store_card_desc": "The final price shown to the buyer at checkout is your price plus service and logistics charge."
+      "eyebrow": "Transparent pricing",
+      "title": "Buyers can pay later. You sell without commission.",
+      "description": "Set your own product price. The buyer’s deferred payment does not change the sale price. Buyer fees are shown before purchase.",
+      "seller_card_tag": "Your sale price",
+      "seller_card_desc": "Price set by the seller",
+      "store_card_tag": "Sales commission",
+      "store_card_price": "PLN 0",
+      "store_card_desc": "Payout after transaction completion, subject to any outstanding amounts."
     },
     "final_cta": {
-      "eyebrow": "READY?",
-      "title": "Give your things a second life.",
-      "description": "Add a product and start earning",
-      "cta": "Start selling"
+      "eyebrow": "kasoa.pl",
+      "title": "Second-hand. Buy now, pay later.",
+      "description": "Have something to sell? List for free and reach buyers who value quality products, attractive prices, flexible payments and personal collection.",
+      "cta": "List today"
+    },
+    "seller_hero": {
+      "eyebrow": "More ways to sell",
+      "title_line1": "Buyers can pay later.",
+      "title_line2": "You receive the full price.",
+      "lead": "Have new or used items to sell? Reach buyers who value flexible payments and personal collection. You do not have to wait for the buyer to repay their deferred payment.",
+      "cta_primary": "List for free",
+      "cta_secondary": "How does it work?",
+      "composition_label": "Your price",
+      "composition_text": "Zero commission",
+      "badge_title": "Full sale price",
+      "badge_sub": "After transaction completion"
     }
   },
   "user_sidebar": {

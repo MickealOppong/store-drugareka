@@ -4,7 +4,6 @@ import {
   FiCheck,
   FiCreditCard,
   FiPackage,
-  FiRefreshCw,
   FiShield,
   FiTag,
   FiTruck,
@@ -34,8 +33,8 @@ const SellWithUs = () => {
   return (
     <main className="sell-with-us-page sell-with-us-page">
       <SEO
-        title="Sprzedaj z nami na Kasoa, zakupy z drugiej ręki. Kup teraz, zapłać później"
-        description="Masz przedmioty, których już nie potrzebujesz — używane lub nowe, pozostające w dobrym stanie? Kupuj i sprzedawaj odzież damską i męską, elektronikę, części samochodowe,meble, produkty dla dzieci, dom i ogród oraz wiele więcej."
+        title="Kasoa.pl — Z drugiej ręki. Kup teraz, zapłać później"
+        description="Zakupy z drugiej ręki nie muszą być skomplikowane. Kupuj i sprzedawaj meble, elektronikę, AGD i części samochodowe. Elastyczne płatności, kurier lub odbiór osobisty."
         canonical="https://kasoa.pl/sell"
       />
 
@@ -43,24 +42,24 @@ const SellWithUs = () => {
         {/* DESKTOP LANDING: MARKETPLACE HERO */}
         <section className="sell-with-us-page__marketplace-hero">
           <div className="sell-with-us-page__marketplace-hero__content">
-            <span className="sell-with-us-page__marketplace-hero__eyebrow">{t("landing.hero.eyebrow")}</span>
+            <span className="sell-with-us-page__marketplace-hero__eyebrow">{t("sell_page.hero.eyebrow")}</span>
 
             <h1>
-              {t("landing.hero.title_line1")}
+              {t("sell_page.hero.title_line1")}
               <br />
-              <em>{t("landing.hero.title_line2")}</em>
+              <em>{t("sell_page.hero.title_line2")}</em>
             </h1>
 
-            <p>{t("landing.hero.description")}</p>
+            <p>{t("sell_page.hero.description")}</p>
 
             <div className="sell-with-us-page__marketplace-hero__actions">
               <Link to="/shop?category=all_0" className="sell-with-us-page__button sell-with-us-page__button--primary">
-                {t("landing.hero.cta_shop")}
+                {t("sell_page.hero.cta_shop")}
                 <FiArrowRight />
               </Link>
 
               <a href="#sell-with-us-details" className="sell-with-us-page__button sell-with-us-page__button--secondary">
-                {t("landing.hero.cta_sell")}
+                {t("sell_page.hero.cta_sell")}
               </a>
             </div>
           </div>
@@ -69,7 +68,7 @@ const SellWithUs = () => {
             <div className="sell-with-us-page__hero-card sell-with-us-page__hero-card--large">
               <img
                 src={hero}
-                alt={t("landing.hero.image_alt", {
+                alt={t("sell_page.hero.image_alt", {
                   defaultValue: "Różnorodne produkty z drugiej ręki",
                 })}
               />
@@ -82,8 +81,8 @@ const SellWithUs = () => {
             <div className="sell-with-us-page__hero-floating-card">
               <FiShield />
               <div>
-                <strong>{t("landing.hero.floating_badge")}</strong>
-                <span>{t("landing.hero.floating_sub")}</span>
+                <strong>{t("sell_page.hero.floating_badge")}</strong>
+                <span>{t("sell_page.hero.floating_sub")}</span>
               </div>
             </div>
           </div>
@@ -92,34 +91,34 @@ const SellWithUs = () => {
         {/* DESKTOP LANDING: TRUST BAR */}
         <section className="sell-with-us-page__trust-bar">
           <div className="sell-with-us-page__trust-item">
-            <FiShield />
+            <FiCreditCard />
             <div>
-              <strong>{t("landing.trust_bar.verified_title")}</strong>
-              <span>{t("landing.trust_bar.verified_sub")}</span>
+              <strong>{t("sell_page.trust_bar.verified_title")}</strong>
+              <span>{t("sell_page.trust_bar.verified_sub")}</span>
             </div>
           </div>
 
           <div className="sell-with-us-page__trust-item">
             <FiTruck />
             <div>
-              <strong>{t("landing.trust_bar.delivery_title")}</strong>
-              <span>{t("landing.trust_bar.delivery_sub")}</span>
+              <strong>{t("sell_page.trust_bar.delivery_title")}</strong>
+              <span>{t("sell_page.trust_bar.delivery_sub")}</span>
             </div>
           </div>
 
           <div className="sell-with-us-page__trust-item">
             <FiTag />
             <div>
-              <strong>{t("landing.trust_bar.prices_title")}</strong>
-              <span>{t("landing.trust_bar.prices_sub")}</span>
+              <strong>{t("sell_page.trust_bar.prices_title")}</strong>
+              <span>{t("sell_page.trust_bar.prices_sub")}</span>
             </div>
           </div>
 
           <div className="sell-with-us-page__trust-item">
-            <FiRefreshCw />
+            <FiShield />
             <div>
-              <strong>{t("landing.trust_bar.protection_title")}</strong>
-              <span>{t("landing.trust_bar.protection_sub")}</span>
+              <strong>{t("sell_page.trust_bar.protection_title")}</strong>
+              <span>{t("sell_page.trust_bar.protection_sub")}</span>
             </div>
           </div>
         </section>
@@ -129,11 +128,11 @@ const SellWithUs = () => {
           <section className="sell-with-us-page__categories sell-with-us-page__section">
             <div className="sell-with-us-page__section-heading">
               <div>
-                <h2>{t("landing.categories.title")}</h2>
+                <h2>{t("sell_page.categories.title")}</h2>
               </div>
 
               <Link to="/shop/categories">
-                {t("landing.categories.view_all")}
+                {t("sell_page.categories.view_all")}
                 <FiArrowRight />
               </Link>
             </div>
@@ -168,16 +167,16 @@ const SellWithUs = () => {
         <section className="sell-with-us-page__hero" id="sell-with-us-details">
           <div className="sell-with-us-page__hero-content">
             <span className="sell-with-us-page__eyebrow">
-              {t("sell_page.hero.eyebrow")}
+              {t("sell_page.seller_hero.eyebrow")}
             </span>
 
             <h2 className="sell-with-us-page__hero-title">
-              {t("sell_page.hero.title_line1")}
+              {t("sell_page.seller_hero.title_line1")}
               <br />
-              {t("sell_page.hero.title_line2")}
+              {t("sell_page.seller_hero.title_line2")}
             </h2>
 
-            <p className="sell-with-us-page__lead">{t("sell_page.hero.lead")}</p>
+            <p className="sell-with-us-page__lead">{t("sell_page.seller_hero.lead")}</p>
 
             <div className="sell-with-us-page__actions">
               <Link
@@ -185,7 +184,7 @@ const SellWithUs = () => {
                 className="sell-with-us-page__button sell-with-us-page__button--primary"
                 onClick={() => trackEvent("sell_clicked")}
               >
-                {t("sell_page.hero.cta_primary")}
+                {t("sell_page.seller_hero.cta_primary")}
                 <FiArrowRight />
               </Link>
 
@@ -193,7 +192,7 @@ const SellWithUs = () => {
                 href="#sell-with-us-process"
                 className="sell-with-us-page__button sell-with-us-page__button--secondary"
               >
-                {t("sell_page.hero.cta_secondary")}
+                {t("sell_page.seller_hero.cta_secondary")}
               </a>
             </div>
           </div>
@@ -204,9 +203,9 @@ const SellWithUs = () => {
                 <FiPackage />
               </span>
               <span className="sell-with-us-page__visual-label">
-                {t("sell_page.hero.composition_label")}
+                {t("sell_page.seller_hero.composition_label")}
               </span>
-              <strong>{t("sell_page.hero.composition_text")}</strong>
+              <strong>{t("sell_page.seller_hero.composition_text")}</strong>
             </div>
 
             <div className="sell-with-us-page__floating-card">
@@ -214,8 +213,8 @@ const SellWithUs = () => {
                 <FiCheck />
               </span>
               <span>
-                <strong>{t("sell_page.hero.badge_title")}</strong>
-                <small>{t("sell_page.hero.badge_sub")}</small>
+                <strong>{t("sell_page.seller_hero.badge_title")}</strong>
+                <small>{t("sell_page.seller_hero.badge_sub")}</small>
               </span>
             </div>
           </div>
@@ -225,20 +224,20 @@ const SellWithUs = () => {
         <section className="sell-with-us-page__intro">
           <div className="sell-with-us-page__intro-copy">
             <span className="sell-with-us-page__eyebrow">
-              {t("landing.seller_cta.eyebrow")}
+              {t("sell_page.seller_cta.eyebrow")}
             </span>
             <h2>
-              {t("landing.seller_cta.title_line1")}
+              {t("sell_page.seller_cta.title_line1")}
               <br />
-              <em>{t("landing.seller_cta.title_line2")}</em>
+              <em>{t("sell_page.seller_cta.title_line2")}</em>
             </h2>
-            <p>{t("landing.seller_cta.description")}</p>
+            <p>{t("sell_page.seller_cta.description")}</p>
             <Link
               to={accountPath}
               className="sell-with-us-page__button sell-with-us-page__button--primary"
               onClick={() => trackEvent("sell_clicked")}
             >
-              {t("landing.seller_cta.cta")}
+              {t("sell_page.seller_cta.cta")}
               <FiArrowRight />
             </Link>
           </div>
@@ -248,8 +247,8 @@ const SellWithUs = () => {
               <article className="sell-with-us-page__intro-step" key={step}>
                 <span>{String(step).padStart(2, "0")}</span>
                 <div>
-                  <strong>{t(`landing.seller_cta.step${step}_title`)}</strong>
-                  <p>{t(`landing.seller_cta.step${step}_desc`)}</p>
+                  <strong>{t(`sell_page.seller_cta.step${step}_title`)}</strong>
+                  <p>{t(`sell_page.seller_cta.step${step}_desc`)}</p>
                 </div>
               </article>
             ))}
