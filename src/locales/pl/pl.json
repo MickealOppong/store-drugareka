@@ -1107,13 +1107,14 @@
       "wishlist_active": "Obserwujesz"
     },
     "trust": {
-      "verified_sub": "Wszyscy użytkownicy przechodzą proces weryfikacji",
-      "delivery_title": "Ubezpieczona dostawa",
-      "delivery_sub": "Pełne śledzenie przesyłki kurierskiej",
-      "prices_title": "Atrakcyjne ceny rynkowe",
-      "prices_sub": "Dobre produkty, mniej marnowania zasobów",
-      "protection_title": "Program Ochrony Kupującego",
-      "protection_sub": "Kupuj z pełnym spokojem"
+      "payment_title": "Kup teraz, zapłać później",
+      "payment_sub": "Elastyczne płatności po akceptacji dostawcy",
+      "delivery_title": "Wygodny odbiór",
+      "delivery_sub": "Kurier lub odbiór osobisty",
+      "prices_title": "Atrakcyjne ceny",
+      "prices_sub": "Nowe i używane produkty od osób prywatnych",
+      "protection_title": "Ochrona kupującego",
+      "protection_sub": "Płatność i ochrona transakcji na kasoa.pl"
     },
     "error": {
       "generic": "Coś poszło nie tak podczas ładowania tego produktu.",

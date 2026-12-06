@@ -4,15 +4,15 @@ import { AiOutlineSafety } from "react-icons/ai";
 import {
   FiAlertCircle,
   FiArrowLeft,
+  FiCreditCard,
   FiHeart,
   FiMapPin,
-  FiRefreshCw,
   FiShare,
   FiShield,
   FiShoppingBag,
   FiTag,
   FiTruck,
-  FiUser,
+  FiUser
 } from "react-icons/fi";
 import {
   Link,
@@ -550,11 +550,11 @@ const ProductDetails = () => {
       {/* TRUST BAR */}
       <section className="product-details__trust-bar">
         <div className="product-details__trust-item">
-          <FiShield className="product-details__trust-icon" />
+          <FiCreditCard className="product-details__trust-icon" />
 
           <div className="product-details__trust-text-group">
-            <strong>{t("landing.trust_bar.verified_title")}</strong>
-            <span>{t("product_details.trust.verified_sub")}</span>
+            <strong>{t("product_details.trust.payment_title")}</strong>
+            <span>{t("product_details.trust.payment_sub")}</span>
           </div>
         </div>
 
@@ -577,7 +577,7 @@ const ProductDetails = () => {
         </div>
 
         <div className="product-details__trust-item">
-          <FiRefreshCw className="product-details__trust-icon" />
+          <FiShield className="product-details__trust-icon" />
 
           <div className="product-details__trust-text-group">
             <strong>{t("product_details.trust.protection_title")}</strong>
@@ -585,7 +585,6 @@ const ProductDetails = () => {
           </div>
         </div>
       </section>
-
       {/* OTHER LISTINGS FROM SELLER */}
       {isProductsLoading ? (
         <Loading />

@@ -1112,13 +1112,14 @@
       "wishlist_active": "Watching"
     },
     "trust": {
-      "verified_sub": "All users go through an authorization process",
-      "delivery_title": "Insured delivery",
-      "delivery_sub": "Full courier shipment tracking",
-      "prices_title": "Great market prices",
-      "prices_sub": "Great products, fewer wasted resources",
-      "protection_title": "Buyer Protection Program",
-      "protection_sub": "Shop with complete peace of mind"
+      "payment_title": "Buy now, pay later",
+      "payment_sub": "Flexible payments subject to approval",
+      "delivery_title": "Convenient collection",
+      "delivery_sub": "Courier delivery or personal collection",
+      "prices_title": "Attractive prices",
+      "prices_sub": "New and used products from private sellers",
+      "protection_title": "Buyer protection",
+      "protection_sub": "Payments and transaction protection on kasoa.pl"
     },
     "error": {
       "generic": "Something went wrong while loading this product.",
