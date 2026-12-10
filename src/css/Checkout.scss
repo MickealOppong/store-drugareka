@@ -8,11 +8,11 @@
 
   margin: 2rem auto;
   padding: 1.5rem;
-  background-color: Variables.$background; 
+  background-color: Variables.$background;
   border-radius: 12px;
   box-sizing: border-box;
   font-family: Variables.$font-sans;
-  
+
   // Animation entrance trigger smoothing page loads
   animation: checkoutFadeUp 0.5s Variables.$transition-default forwards;
 
@@ -27,7 +27,7 @@
 // ==========================================================================
 
 // Targets the mounting platform container element injected by Stripe's SDK library wrapper
-.StripeElement, 
+.StripeElement,
 .stripe-embedded-checkout-container {
   width: 100% !important;
   box-sizing: border-box;
@@ -37,9 +37,12 @@
 }
 
 // Refreshes breathing space adjustments inside checkout row loops
-iframe {
-  display: block;
-  width: 100% !important;
+// Apply iframe sizing only inside checkout
+.checkout-page {
+  iframe {
+    display: block;
+    width: 100% !important;
+  }
 }
 
 // ==========================================================================
@@ -52,7 +55,7 @@ iframe {
   position: relative;
   background-color: Variables.$color-bg-light; // #F4F7F6 Cool Alabaster shimmer fallback Ground
   border-style: dashed;
-  
+
   &::before {
     content: "";
     position: absolute;
@@ -78,6 +81,7 @@ iframe {
     opacity: 0;
     transform: translateY(15px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

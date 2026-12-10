@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AUTHENTICATION LAYOUT CORE CANVAS WRAPPER (.login-page)
+   AUTHENTICATION PAGE
    ========================================================================== */
 .login-page {
   display: flex;
@@ -20,14 +20,14 @@
 }
 
 /* ==========================================================================
-   RESPONSIVE PROFILE INTERFACE CONTAINER CARD (.login-card)
+   LOGIN CARD
    ========================================================================== */
 .login-card {
   display: flex;
   flex-direction: column;
-  align-items: start;
+  align-items: flex-start;
   width: 100%;
-  max-width: 440px;
+  max-width: 400px;
   background-color: #FFFFFF;
   border: 1px solid #e5e5e5;
   border-radius: 20px;
@@ -41,11 +41,8 @@
     padding: 40px 32px;
   }
 }
-.login-card {
-  /* Marketplace Typography Headers */
-}
 .login-card h2 {
-  margin: 0 0 6px 0;
+  margin: 0 0 6px;
   font-size: 1.35rem;
   font-weight: 800;
   color: #111111;
@@ -56,8 +53,8 @@
     font-size: 1.6rem;
   }
 }
-.login-card p {
-  margin: 0 0 24px 0;
+.login-card > p:not(.google-consent-notice) {
+  margin: 0 0 24px;
   font-size: 0.88rem;
   line-height: 1.5;
   color: #666666;
@@ -70,7 +67,7 @@
 }
 
 /* ==========================================================================
-   THE BRAND SEGMENT HEADINGS (.brand)
+   BRAND
    ========================================================================== */
 .brand {
   display: inline-flex;
@@ -94,7 +91,7 @@
 }
 
 /* ==========================================================================
-   INPUT TRACK GROUPS WRAPPERS FOR FLOATING LAYOUTS
+   INPUT GROUPS
    ========================================================================== */
 .register-input-group {
   position: relative;
@@ -120,13 +117,11 @@
   pointer-events: none;
   flex-shrink: 0;
 }
-.register-input-group {
-  /* Nested Content Box Layouts */
-}
 .register-input-group .input-group_div {
   display: flex;
   flex-direction: column;
   width: 100%;
+  min-width: 0;
   padding: 6px 44px 4px 42px;
   box-sizing: border-box;
 }
@@ -142,9 +137,10 @@
 }
 .register-input-group .input-group_div input {
   width: 100%;
+  min-width: 0;
   border: none;
   background: transparent;
-  padding: 2px 0 0 0;
+  padding: 2px 0 0;
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 600;
@@ -155,7 +151,7 @@
   outline: none;
 }
 .register-input-group {
-  /* Password Hiding Eye Action Toggles Buttons */
+  /* Password visibility controls */
 }
 .register-input-group span {
   position: absolute;
@@ -163,6 +159,7 @@
   top: 4px;
   bottom: 4px;
   width: 40px;
+  display: flex;
   align-items: center;
   justify-content: center;
   color: #666666;
@@ -177,7 +174,32 @@
 }
 
 /* ==========================================================================
-   ERROR ATTRIBUTE TYPOGRAPHY TEXT STRINGS
+   GOOGLE REGISTRATION INPUT ALIGNMENT
+   ========================================================================== */
+.login-card .register-input-group:not(:has(.input-icon)) .input-group_div {
+  padding-left: 14px;
+}
+.login-card .register-input-group:not(:has(> span)) .input-group_div {
+  padding-right: 14px;
+}
+.login-card .register-input-group input[readonly] {
+  color: #666666;
+  cursor: default;
+}
+.login-card .register-input-group input[type=date] {
+  width: 100%;
+  min-width: 0;
+  min-height: 22px;
+  cursor: pointer;
+  color-scheme: light;
+}
+.login-card .register-input-group input[type=date]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.65;
+}
+
+/* ==========================================================================
+   ERROR MESSAGES
    ========================================================================== */
 .error-text {
   display: block;
@@ -187,11 +209,12 @@
   text-align: left;
   margin-top: 5px;
   padding-left: 4px;
+  overflow-wrap: anywhere;
   animation: logFieldErrorPop 0.2s ease-out;
 }
 
 /* ==========================================================================
-   PRIMARY INTERACTIVE SUBMIT ACTION TARGETS (.login-btn)
+   PRIMARY LOGIN AND REGISTRATION BUTTON
    ========================================================================== */
 .login-btn {
   display: inline-flex;
@@ -212,20 +235,26 @@
   transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
   margin-top: 6px;
 }
-.login-btn:hover {
+.login-btn:hover:not(:disabled) {
   background-color: rgb(85.2193548387, 93.5741935484, 61.8258064516);
   box-shadow: 0 6px 18px rgba(102, 112, 74, 0.22);
 }
-.login-btn:active {
+.login-btn:active:not(:disabled) {
   transform: scale(0.985);
 }
 .login-btn:focus-visible {
   outline: 2px solid #66704A;
   outline-offset: 2px;
 }
+.login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
 
 /* ==========================================================================
-   CONTEXTUAL LAYOUT DIVIDERS SEGMENTS
+   AUTHENTICATION DIVIDER
    ========================================================================== */
 .divider {
   display: flex;
@@ -249,10 +278,147 @@
 }
 
 /* ==========================================================================
-   NAVIGATION REDIRECTION ROUTING LINKS
+   GOOGLE LOGIN BUTTON & CONSENT NOTICE
    ========================================================================== */
+.google-login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0 0 12px;
+  overflow: visible;
+}
+.google-login-container.google-login-disabled {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+iframe:not([src*="accounts.google.com"]) {
+  width: 100% !important;
+}
+
+.google-consent-notice {
+  width: 100%;
+  margin: 0 0 16px;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #666666;
+  text-align: center;
+  box-sizing: border-box;
+}
+.google-consent-notice a {
+  color: #66704A;
+  font-weight: 700;
+  text-decoration: none;
+}
+.google-consent-notice a:hover {
+  text-decoration: underline;
+}
+.google-consent-notice a:focus-visible {
+  outline: 2px solid #66704A;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.google-consent-notice + .error-text {
+  width: 100%;
+  margin: -4px 0 16px;
+  padding: 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   GOOGLE REGISTRATION TERMS ACCEPTANCE
+   ========================================================================== */
+.google-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin: 4px 0;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #666666;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.google-terms input[type=checkbox] {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  flex-shrink: 0;
+  margin: 2px 0 0;
+  accent-color: #66704A;
+  cursor: pointer;
+}
+.google-terms input[type=checkbox]:focus-visible {
+  outline: 2px solid #66704A;
+  outline-offset: 3px;
+}
+.google-terms span {
+  flex: 1;
+  min-width: 0;
+}
+.google-terms a {
+  color: #66704A;
+  font-weight: 700;
+  text-decoration: none;
+}
+.google-terms a:hover {
+  text-decoration: underline;
+}
+.google-terms a:focus-visible {
+  outline: 2px solid #66704A;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   GOOGLE REGISTRATION CANCEL BUTTON
+     ==========================================================================*/
+.google-cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  background-color: transparent;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  color: #66704A;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+.google-cancel-btn:hover:not(:disabled) {
+  background-color: #f9f9f9;
+  border-color: #66704A;
+}
+.google-cancel-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.google-cancel-btn:focus-visible {
+  outline: 2px solid #66704A;
+  outline-offset: 2px;
+}
+.google-cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==========================================================================
+  PASSWORD RESET LINK
+  ========================================================================== */
 .reset-password-link {
   align-self: center;
+  margin-top: 16px;
   font-size: 0.88rem;
   font-weight: 600;
   color: #66704A;
@@ -265,11 +431,15 @@
 }
 .reset-password-link:focus-visible {
   outline: 2px solid #66704A;
+  outline-offset: 2px;
   border-radius: 4px;
-  padding: 2px;
 }
 
+/* ==========================================================================
+  SIGNUP LINK
+  ========================================================================== */
 .signup-link {
+  width: 100%;
   margin-top: 24px;
   font-size: 0.88rem;
   color: #666666;
@@ -283,10 +453,15 @@
 .signup-link a:hover {
   text-decoration: underline;
 }
+.signup-link a:focus-visible {
+  outline: 2px solid #66704A;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
 
 /* ==========================================================================
-   NETWORK LEVEL SYSTEM DISRUPTION ALERTS (.fetch_error)
-   ========================================================================== */
+  NETWORK ERROR BANNER
+  ========================================================================== */
 .fetch_error {
   width: 100%;
   background-color: #FDF2F2;
@@ -294,7 +469,7 @@
   padding: 12px 16px;
   text-align: center;
   box-sizing: border-box;
-  animation: logErrorBannerSlide down 0.25s ease-out;
+  animation: logErrorBannerSlide 0.25s ease-out;
 }
 .fetch_error h2 {
   margin: 0;
@@ -304,8 +479,8 @@
 }
 
 /* ==========================================================================
-   SYSTEM MOTION HARDWARE-ACCELERATED TIMING FRAMEWORK
-   ========================================================================== */
+  ANIMATIONS
+  ========================================================================== */
 @keyframes logCardSlideUp {
   from {
     opacity: 0;
@@ -326,17 +501,37 @@
     transform: translateY(0);
   }
 }
-/* REDUCED MOTION GATES ACCESSIBILITY OVERRIDES */
+@keyframes logErrorBannerSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ==========================================================================
+  REDUCED MOTION ACCESSIBILITY
+  ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   .login-card,
   .error-text,
   .fetch_error {
     animation: none !important;
   }
-  .login-btn {
+  .login-btn,
+  .google-cancel-btn,
+  .google-login-container,
+  .register-input-group,
+  .reset-password-link {
     transition: none !important;
   }
-  .login-btn:active {
+  .login-btn:active,
+  .google-cancel-btn:active,
+  .google-login-container:active,
+  .register-input-group:active,
+  .reset-password-link:active {
     transform: none !important;
   }
 }/*# sourceMappingURL=LoginPage.css.map */

@@ -1,4 +1,4 @@
-
+import { GoogleOAuthProvider } from '@react-oauth/google';
 import { createRoot } from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
 import { Provider } from 'react-redux';
@@ -13,11 +13,14 @@ window.addEventListener("vite:preloadError", (event) => {
   window.location.reload();
 });
 
-
 createRoot(document.getElementById('root')!).render(
   <HelmetProvider>
     <Provider store={store}>
-      <App />
+      <GoogleOAuthProvider
+        clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}
+      >
+        <App />
+      </GoogleOAuthProvider>
     </Provider>
   </HelmetProvider>
 );

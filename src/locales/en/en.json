@@ -905,6 +905,24 @@
     "signup_prompt": {
       "text": "Don't have an account yet?",
       "link": "Register here"
+    },
+    "google": {
+      "invalid_credential": "Invalid Google credentials.",
+      "login_error": "Google sign-in failed. Please try again.",
+      "registration_error": "Registration could not be completed.",
+      "account_link_required": "An account with this email address already exists.",
+      "complete_registration": "Complete registration",
+      "registration_description": "Please provide the remaining information.",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "date_of_birth": "Date of birth",
+      "terms_accepted": "I accept the kasoa.pl terms and conditions.",
+      "cancel": "Cancel",
+      "consent_notice": "By continuing with Google, you confirm that you are at least 18 years old and accept the <terms>Terms and Conditions</terms>. Please read our <privacy>Privacy Policy</privacy>.",
+      "link_title": "Connect your Google account",
+      "link_description": "You already have a Kasoa.pl account. Confirm your existing password to connect your Google account.",
+      "link_submit": "Connect and sign in",
+      "link_error": "Unable to connect your Google account. Check your password or try signing in with Google again."
     }
   },
   "RegisterPage": {

@@ -13,10 +13,13 @@ export default defineConfig({
     host: 'localhost',
     port: 5173,
     strictPort: true,
+    headers: {
+      "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+    },
   },
   define: {
     __APP_VERSION__: JSON.stringify(
-        process.env.RAILWAY_GIT_COMMIT_SHA || "local"
+      process.env.RAILWAY_GIT_COMMIT_SHA || "local"
     )
-}
+  }
 });

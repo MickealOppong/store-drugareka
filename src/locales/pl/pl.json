@@ -877,7 +877,7 @@
   "DiscoverFeed": {
     "NETWORK_ERROR": "Błąd połączenia z siecią. Spróbuj ponownie później.",
     "real_moments": "Prawdziwe produkty.",
-    "real_connections": "Real savings."
+    "real_connections": "Prawdziwe oszczędności."
   },
   "REGISTER_PAGE": {
     "TITLE": "Utwórz konto",
@@ -900,6 +900,24 @@
     "signup_prompt": {
       "text": "Nie masz jeszcze konta?",
       "link": "Zarejestruj się tutaj"
+    },
+    "google": {
+      "invalid_credential": "Nieprawidłowe dane uwierzytelniające Google.",
+      "login_error": "Nie udało się zalogować przez Google. Spróbuj ponownie.",
+      "registration_error": "Nie udało się zakończyć rejestracji.",
+      "account_link_required": "Konto z tym adresem e-mail już istnieje.",
+      "complete_registration": "Dokończ rejestrację",
+      "registration_description": "Uzupełnij brakujące dane.",
+      "first_name": "Imię",
+      "last_name": "Nazwisko",
+      "date_of_birth": "Data urodzenia",
+      "terms_accepted": "Akceptuję regulamin serwisu kasoa.pl.",
+      "cancel": "Anuluj",
+      "consent_notice": "Kontynuując za pomocą Google, potwierdzasz, że masz ukończone 18 lat i akceptujesz <terms>Regulamin</terms>. Zapoznaj się z naszą <privacy>Polityką prywatności</privacy>.",
+      "link_title": "Połącz konto Google",
+      "link_description": "Masz już konto na kasoa.pl. Potwierdź swoje dotychczasowe hasło, aby połączyć konto Google.",
+      "link_submit": "Połącz i zaloguj się",
+      "link_error": "Nie udało się połączyć konta Google. Sprawdź hasło lub spróbuj ponownie zalogować się przez Google."
     }
   },
   "RegisterPage": {
