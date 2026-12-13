@@ -248,41 +248,97 @@
   box-sizing: border-box;
 }
 .shop-page__empty svg {
-  font-size: 2.25rem;
-  color: #94a3b8;
-  margin-bottom: 1rem;
+  font-size: 2.5rem;
+  color: #66704A;
+  margin-bottom: 1.25rem;
 }
 .shop-page__empty h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.25rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
   font-weight: 800;
   color: #111111;
 }
 .shop-page__empty p {
   margin: 0 0 1.5rem;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: #666666;
-  max-width: 380px;
-  line-height: 1.55;
+  max-width: 440px;
+  line-height: 1.65;
+}
+.shop-page__empty-bnpl {
+  width: 100%;
+  max-width: 440px;
+  padding: 1.25rem 0;
+  margin-bottom: 1.5rem;
+  border-top: 1px solid #e5e5e5;
+  box-sizing: border-box;
+}
+.shop-page__empty-bnpl strong {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #66704A;
+  line-height: 1.4;
+}
+.shop-page__empty-bnpl br {
+  display: none;
 }
 .shop-page__empty button {
-  height: 40px;
-  padding: 0 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  width: 100%;
+  max-width: 260px;
+  padding: 0.65rem 1.35rem;
   background-color: #66704A;
   color: #ffffff;
-  border: none;
+  border: 1px solid #66704A;
   border-radius: 10px;
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
 .shop-page__empty button:hover {
   background-color: #525F3C;
+  border-color: #525F3C;
 }
 .shop-page__empty button:active {
   transform: scale(0.98);
+}
+.shop-page__empty button:focus-visible {
+  outline: 2px solid #66704A;
+  outline-offset: 3px;
+}
+.shop-page__empty button + button {
+  margin-top: 0.75rem;
+  background-color: transparent;
+  color: #66704A;
+}
+.shop-page__empty button + button:hover {
+  background-color: #66704A;
+  color: #ffffff;
+}
+@media (max-width: 576px) {
+  .shop-page__empty {
+    padding: 2.5rem 1rem;
+  }
+  .shop-page__empty h2 {
+    font-size: 1.15rem;
+  }
+  .shop-page__empty p {
+    font-size: 0.85rem;
+  }
+  .shop-page__empty-bnpl strong {
+    font-size: 1.1rem;
+  }
+  .shop-page__empty button {
+    max-width: 100%;
+  }
 }
 .shop-page {
   /* =========================================================

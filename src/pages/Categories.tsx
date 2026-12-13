@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FiArrowRight, FiSearch, FiX } from "react-icons/fi";
+import { FiArrowRight, FiPackage, FiSearch, FiX } from "react-icons/fi";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { ConditionFilter, Loading } from "../components";
 import BrandFilter from "../components/BrandFilter";
@@ -22,6 +22,7 @@ import {
 import { useAddToCart } from "../hooks/useAddTocart";
 import { useAppSelector } from "../store";
 import type { TQueryDto } from "../types/TQueryDto";
+import { trackEvent } from "../util/analytics";
 import { sanitizeCategoryKey } from "../util/util";
 
 export const Categories: React.FC = () => {
@@ -398,21 +399,22 @@ const default_region = localStorage.getItem('default-region')||""
               /* EMPTY RESULTS */
               <div className="catalog-browser__empty-feed">
                 <div className="catalog-browser__empty-icon-box">
-                  <FiSearch />
+                  <FiPackage />
                 </div>
 
                 <h3 className="catalog-browser__empty-title">
-                  {t("categories.empty_search.title", {
-                    defaultValue: "No Matching Listings Found",
-                  })}
+                  {t("categories.empty_search.title")}
                 </h3>
 
                 <p className="catalog-browser__empty-text">
-                  {t("categories.empty_search.message", {
-                    defaultValue:
-                      "We couldn't find any items matching your active category profile. Try expanding your search queries or resetting the active parameters.",
-                  })}
+                  {t("categories.empty_search.message")}
                 </p>
+
+                <div className="catalog-browser__empty-bnpl">
+                  <h4>{t("categories.empty_search.bnpl_title")}</h4>
+
+                  <p>{t("categories.empty_search.bnpl_description")}</p>
+                </div>
 
                 <button
                   type="button"
@@ -420,12 +422,18 @@ const default_region = localStorage.getItem('default-region')||""
                   onClick={handleClearFilters}
                 >
                   <FiX />
+                  <span>{t("categories.empty_search.clear_btn")}</span>
+                </button>
 
-                  <span>
-                    {t("categories.empty_search.clear_btn", {
-                      defaultValue: "Clear Active Filters",
-                    })}
-                  </span>
+                <button
+                  type="button"
+                  className="catalog-browser__empty-sell-btn"
+                  onClick={() => {
+                    navigate("/account/listings/me")
+                    trackEvent("sell_clicked")
+                  }}
+                >
+                  {t("categories.empty_search.sell_btn")}
                 </button>
               </div>
             ) : /* PRODUCT GRID */

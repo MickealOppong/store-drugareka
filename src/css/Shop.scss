@@ -259,45 +259,116 @@
     box-sizing: border-box;
 
     svg {
-      font-size: 2.25rem;
-      color: #94a3b8;
-      margin-bottom: 1rem;
+      font-size: 2.5rem;
+      color: Variables.$color-primary;
+      margin-bottom: 1.25rem;
     }
 
     h2 {
-      margin: 0 0 0.5rem;
-      font-size: 1.25rem;
+      margin: 0 0 0.75rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: Variables.$color-text-main;
     }
 
     p {
       margin: 0 0 1.5rem;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: Variables.$color-text-muted;
-      max-width: 380px;
-      line-height: 1.55;
+      max-width: 440px;
+      line-height: 1.65;
+    }
+
+    &-bnpl {
+      width: 100%;
+      max-width: 440px;
+      padding: 1.25rem 0;
+      margin-bottom: 1.5rem;
+      border-top: 1px solid Variables.$color-border;
+      box-sizing: border-box;
+
+      strong {
+        display: block;
+        margin-bottom: 0.65rem;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: Variables.$color-primary;
+        line-height: 1.4;
+      }
+
+      br {
+        display: none;
+      }
     }
 
     button {
-      height: 40px;
-      padding: 0 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      width: 100%;
+      max-width: 260px;
+      padding: 0.65rem 1.35rem;
       background-color: Variables.$color-primary;
       color: #ffffff;
-      border: none;
+      border: 1px solid Variables.$color-primary;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      box-sizing: border-box;
+      transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.1s ease;
 
       &:hover {
         background-color: Variables.$color-primary-hover;
+        border-color: Variables.$color-primary-hover;
       }
 
       &:active {
         transform: scale(0.98);
+      }
+
+      &:focus-visible {
+        outline: 2px solid Variables.$color-primary;
+        outline-offset: 3px;
+      }
+
+      &+button {
+        margin-top: 0.75rem;
+        background-color: transparent;
+        color: Variables.$color-primary;
+
+        &:hover {
+          background-color: Variables.$color-primary;
+          color: #ffffff;
+        }
+      }
+    }
+
+    @media (max-width: 576px) {
+      padding: 2.5rem 1rem;
+
+      h2 {
+        font-size: 1.15rem;
+      }
+
+      p {
+        font-size: 0.85rem;
+      }
+
+      &-bnpl {
+        strong {
+          font-size: 1.1rem;
+        }
+      }
+
+      button {
+        max-width: 100%;
       }
     }
   }
@@ -324,6 +395,7 @@
     }
   }
 }
+
 /* ==========================================================================
    PERSONAL COLLECTION FILTER PANEL (.collection-city-filter)
    ========================================================================== */
@@ -433,7 +505,7 @@
     border-top: 1px dashed Variables.$color-border;
     box-sizing: border-box;
     animation: collectionLocationsReveal 0.18s ease-out both;
- 
+
 
     @include Variables.media-up(Variables.$breakpoint-md) {
       max-width: 420px;
@@ -446,6 +518,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -455,55 +528,68 @@
 MOBILE VIEWPORT ADJUSTMENTS (max-width: 480px)
 ========================================================================== */
 @media (max-width: 480px) {
-.shop-page {
-padding: 0.85rem 0.65rem 3rem;
-&__header {
-margin-bottom: 1.15rem;
+  .shop-page {
+    padding: 0.85rem 0.65rem 3rem;
+
+    &__header {
+      margin-bottom: 1.15rem;
+    }
+
+    &__search {
+      margin-bottom: 1.15rem;
+
+      input[type="search"] {
+        height: 44px;
+        font-size: 0.9rem;
+      }
+    }
+
+    &__toolbar {
+      margin-bottom: 1rem;
+    }
+
+    &__sort span {
+      display: none; // Keeps sort select compact on narrow handsets
+    }
+
+    &__products {
+      gap: 8px;
+    }
+  }
+
+  .collection-city-filter {
+    padding: 1rem;
+    border-radius: 14px;
+
+    &__info strong {
+      font-size: 0.9rem;
+    }
+
+    &__info span {
+      font-size: 0.76rem;
+    }
+  }
 }
-&__search {
-margin-bottom: 1.15rem;
-input[type="search"] {
-height: 44px;
-font-size: 0.9rem;
-}
-}
-&__toolbar {
-margin-bottom: 1rem;
-}
-&__sort span {
-display: none; // Keeps sort select compact on narrow handsets
-}
-&__products {
-gap: 8px;
-}
-}
-.collection-city-filter {
-padding: 1rem;
-border-radius: 14px;
-&__info strong {
-font-size: 0.9rem;
-}
-&__info span {
-font-size: 0.76rem;
-}
-}
-}
+
 @keyframes collectionLocationsReveal {
-from {
-opacity: 0;
-transform: translateY(-4px);
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-to {
-opacity: 1;
-transform: translateY(0);
-}
-}
+
 @media (prefers-reduced-motion: reduce) {
-.collection-city-filter__locations {
-animation: none !important;
-}
-.collection-city-filter__toggle input[type="checkbox"],
-.collection-city-filter__toggle input[type="checkbox"]::before {
-transition: none !important;
-}
+  .collection-city-filter__locations {
+    animation: none !important;
+  }
+
+  .collection-city-filter__toggle input[type="checkbox"],
+  .collection-city-filter__toggle input[type="checkbox"]::before {
+    transition: none !important;
+  }
 }

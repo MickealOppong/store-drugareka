@@ -94,9 +94,12 @@
       "error": "Nie udało się załadować pól układu kategorii."
     },
     "empty_search": {
-      "title": "",
-      "message": "Nie mogliśmy znaleźć żadnych przedmiotów pasujących do Twojego aktywnego profilu kategorii. Spróbuj rozszerzyć zapytania lub zresetować aktywne parametry.",
-      "clear_btn": "Wyczyść aktywne filtry"
+      "title": "Obecnie brak dostępnych produktów",
+      "message": "Oferty na kasoa.pl stale się zmieniają. Zajrzyj ponownie, aby nie przegapić nowych okazji!",
+      "bnpl_title": "Kup teraz, zapłać później!",
+      "bnpl_description": "Kupuj z drugiej ręki i korzystaj z możliwości odroczonej płatności lub rat 0%. Sprzedający otrzymuje pełną cenę po zakończeniu transakcji.",
+      "clear_btn": "Wyczyść filtry",
+      "sell_btn": "Wystaw bez opłat"
     },
     "collection": {
       "collection_available": "Sprzedawca umożliwia odbiór osobisty",
@@ -412,9 +415,12 @@
       }
     },
     "empty": {
-      "title": "Nie znaleziono produktów",
-      "description": "Spróbuj zmienić wyszukiwanie lub wybrać inną kategorię.",
-      "clear_btn": "Wyczyść filtry"
+      "title": "Obecnie brak dostępnych produktów",
+      "description": "Oferty na kasoa.pl stale się zmieniają. Zajrzyj ponownie, aby nie przegapić nowych okazji!",
+      "bnpl_title": "Kup teraz, zapłać później!",
+      "bnpl_description": "Kupuj z drugiej ręki i korzystaj z możliwości odroczonej płatności lub rat 0%. Sprzedający otrzymuje pełną cenę po zakończeniu transakcji.",
+      "clear_btn": "Zobacz inne oferty",
+      "sell_btn": "Wystaw bez opłat"
     },
     "product": {
       "add_wishlist": "Dodaj do ulubionych",

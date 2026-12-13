@@ -94,9 +94,12 @@
       "error": "Failed to load category layout fields."
     },
     "empty_search": {
-      "title": "",
-      "message": "We couldn't find any items matching your active category profile. Try expanding your search queries or resetting the active parameters.",
-      "clear_btn": "Clear Active filters"
+      "title": "No products currently available",
+      "message": "Listings on kasoa.pl are constantly changing. Check back soon so you don't miss new deals!",
+      "bnpl_title": "Buy now, pay later!",
+      "bnpl_description": "Shop second-hand with the option to pay later or in interest-free instalments. Sellers receive the full selling price after the transaction is completed.",
+      "clear_btn": "Clear filters",
+      "sell_btn": "List for free"
     },
     "collection": {
       "collection_available": "Seller allows personal collection",
@@ -412,9 +415,12 @@
       }
     },
     "empty": {
-      "title": "No products found",
-      "description": "Try changing your search or choosing a different category.",
-      "clear_btn": "Clear filters"
+      "title": "No products currently available",
+      "description": "Listings on kasoa.pl are constantly changing. Check back soon so you don't miss new deals!",
+      "bnpl_title": "Buy now, pay later!",
+      "bnpl_description": "Shop second-hand with the option to pay later or in interest-free instalments. Sellers receive the full selling price after the transaction is completed.",
+      "clear_btn": "Explore other listings",
+      "sell_btn": "List for free"
     },
     "product": {
       "add_wishlist": "Add to favorites",

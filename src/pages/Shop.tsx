@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { FiChevronDown, FiSearch } from "react-icons/fi";
+import { FiChevronDown, FiPackage, FiSearch } from "react-icons/fi";
 
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
@@ -24,6 +24,7 @@ import { useAddToCart } from "../hooks/useAddTocart";
 import { useRecentViews } from "../hooks/useRecentViews";
 import { useAppSelector } from "../store";
 import type { TQueryDto } from "../types/TQueryDto";
+import { trackEvent } from "../util/analytics";
 import { sanitizeCategoryKey } from "../util/util";
 
 const Shop = () => {
@@ -146,12 +147,21 @@ const Shop = () => {
   // ACTION CONTROLLER HOOK HANDLERS
   // ==========================================================================
   const handleCategoryButtonClick = (categorySlug: string) => {
-    const nextParams = new URLSearchParams(location.search);
-    const category = categories.find((item) => item.slug === categorySlug);
-    nextParams.set("category", categorySlug);
-    // Navigating automatically shifts the reactive 'selectedCategory' token, re-firing the query
+    const nextParams = new URLSearchParams(search);
+
+    const category = categories.find(
+      (item) => item.slug === categorySlug
+    );
+
+    nextParams.set(
+      "category",
+      `${categorySlug}_${category?.id ?? 0}`
+    );
+
+    nextParams.set("page", "1");
+
     navigate(
-      `${location.pathname}?${nextParams.toString()}_${category ? category.id : "0"}#shop-products`,
+      `${pathname}?${nextParams.toString()}#shop-products`
     );
   };
 
@@ -374,15 +384,27 @@ const Shop = () => {
           <section>
             {filteredProducts.length === 0 ? (
               <div className="shop-page__empty">
-                <FiSearch />
+                <FiPackage />
+
                 <h2>{t("shop.empty.title")}</h2>
+
                 <p>{t("shop.empty.description")}</p>
-                <button
-                  onClick={() => {
-                    handleClearFilters();
-                  }}
-                >
+
+                <p className="shop-page__empty-bnpl">
+                  <strong>{t("shop.empty.bnpl_title")}</strong>
+                  <br />
+                  {t("shop.empty.bnpl_description")}
+                </p>
+
+                <button onClick={handleClearFilters}>
                   {t("shop.empty.clear_btn")}
+                </button>
+
+                <button onClick={() => {
+                  navigate("/account/listings/me")
+                  trackEvent("sell_clicked")
+                }}>
+                  {t("shop.empty.sell_btn")}
                 </button>
               </div>
             ) : (
