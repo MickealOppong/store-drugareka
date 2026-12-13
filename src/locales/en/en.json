@@ -1149,6 +1149,11 @@
       "generic": "Something went wrong while loading this product.",
       "return_btn": "Back",
       "add_btn": "Add address"
+    },
+    "seller": {
+      "title": "Private seller",
+      "subtitle": "Selling through kasoa.pl",
+      "other_listings": "View other listings from this seller"
     }
   },
   "add_listing": {

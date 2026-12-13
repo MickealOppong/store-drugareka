@@ -521,6 +521,79 @@ BUYER ACTION BUTTONS ROW (.product-details__action-row)
   border-color: #fda4af;
 }
 
+/* SELLER INFORMATION */
+.product-details__seller-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem;
+  margin: 1rem 0;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #ffffff;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.product-details__seller-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.product-details__seller-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f9f9f9;
+  color: #66704A;
+  font-size: 1.35rem;
+}
+
+.product-details__seller-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.product-details__seller-text strong {
+  color: #111111;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.product-details__seller-text span {
+  color: #666666;
+  font-size: 0.8rem;
+}
+
+.product-details__seller-listings-btn {
+  padding: 0.75rem 0 0;
+  border: none;
+  border-top: 1px solid #e5e5e5;
+  background: transparent;
+  color: #66704A;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.product-details__seller-listings-btn:hover {
+  text-decoration: underline;
+}
+.product-details__seller-listings-btn:focus-visible {
+  outline: 2px solid #66704A;
+  outline-offset: 3px;
+}
+
+#seller-listings {
+  scroll-margin-top: 100px;
+}
+
 /* ==========================================================================
 3. TRUST BAR
 ========================================================================== */

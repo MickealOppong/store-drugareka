@@ -1144,6 +1144,11 @@
       "generic": "Coś poszło nie tak podczas ładowania tego produktu.",
       "return_btn": "Wstecz",
       "add_btn": "Dodaj adres"
+    },
+    "seller": {
+      "title": "Sprzedawca prywatny",
+      "subtitle": "Sprzedaż za pośrednictwem kasoa.pl",
+      "other_listings": "Zobacz inne oferty sprzedającego"
     }
   },
   "add_listing": {

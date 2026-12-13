@@ -450,6 +450,36 @@ const ProductDetails = () => {
               </div>
             )}
 
+          {/* SELLER INFORMATION */}
+          <div className="product-details__seller-info">
+            <div className="product-details__seller-profile">
+              <div className="product-details__seller-avatar">
+                <FiUser aria-hidden="true" />
+              </div>
+
+              <div className="product-details__seller-text">
+                <strong>{t("product_details.seller.title")}</strong>
+                <span>{t("product_details.seller.subtitle")}</span>
+              </div>
+            </div>
+
+            {!isProductsLoading && sellerListings.some(
+              (item) => item.listingId !== product.listingId
+            ) && (
+                <button
+                  type="button"
+                  className="product-details__seller-listings-btn"
+                  onClick={() =>
+                    document
+                      .getElementById("seller-listings")
+                      ?.scrollIntoView({ behavior: "smooth" })
+                  }
+                >
+                  {t("product_details.seller.other_listings")}
+                </button>
+              )}
+          </div>
+
           {/* PRICE AND DELIVERY */}
           <div className="product-details__pricing-matrix">
             <div className="product-details__price-row">
@@ -589,7 +619,7 @@ const ProductDetails = () => {
       {isProductsLoading ? (
         <Loading />
       ) : (
-        <section className="products section">
+        <section className="products section" id="seller-listings">
           <div className="section-heading">
             <div>
               <span className="section-eyebrow">
