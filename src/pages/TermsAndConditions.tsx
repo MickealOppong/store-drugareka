@@ -1065,9 +1065,94 @@ const TermsAndConditions: React.FC = () => {
             inaczej.
           </p>
 
+
+        </section>
+
+
+        {/* 25 */}
+        <section className="terms-page__section" id="vip">
+          <h2 className="terms-page__section-title">
+            <FiUser />
+            25. Usługa Kasoa VIP
+          </h2>
+
+          <p className="terms-page__text">
+            Kasoa VIP jest usługą polegającą na przygotowaniu i opublikowaniu
+            Oferty w imieniu Sprzedającego, na podstawie przekazanych przez niego
+            zdjęć, informacji oraz uzgodnionych warunków sprzedaży. Usługa nie
+            obejmuje późniejszego zarządzania Ofertą ani realizacji obowiązków
+            Sprzedającego związanych ze sprzedażą Towaru.
+          </p>
+
+          <p className="terms-page__text">
+            Usługa jest przeznaczona dla osób dokonujących sprzedaży prywatnej
+            Towarów nowych lub używanych, których uzgodniona cena sprzedaży
+            wynosi co najmniej 1 000 zł. KASAWA może odmówić przygotowania Oferty
+            niespełniającej warunków usługi lub Regulaminu. W okresie pilotażowym
+            usługa Kasoa VIP jest bezpłatna. Ewentualne przyszłe opłaty wymagają
+            uprzedniego poinformowania Sprzedającego i jego akceptacji przed
+            zleceniem odpłatnej usługi.
+          </p>
+
+          <p className="terms-page__text">
+            Zlecając przygotowanie Oferty, Sprzedający oświadcza, że:
+          </p>
+
+          <ul className="terms-page__list">
+            <li>jest właścicielem Towaru i jest uprawniony do jego legalnej sprzedaży;</li>
+            <li>Towar jest dostępny do sprzedaży i może zostać wydany Kupującemu zgodnie z Regulaminem;</li>
+            <li>przekazane zdjęcia przedstawiają rzeczywisty oferowany Towar i jego aktualny stan, a Sprzedający posiada prawa niezbędne do ich udostępnienia i publikacji;</li>
+            <li>wszystkie przekazane informacje, w tym opis, marka, model, parametry, stan, kompletność oraz informacje o wadach, uszkodzeniach i autentyczności Towaru, są prawdziwe, aktualne, kompletne i nie wprowadzają w błąd;</li>
+            <li>ujawnił wszystkie znane mu okoliczności istotne dla decyzji Kupującego o zakupie Towaru.</li>
+          </ul>
+
+          <p className="terms-page__text">
+            Sprzedający upoważnia KASAWA do wykorzystania przekazanych materiałów
+            w zakresie niezbędnym do przygotowania i publikacji Oferty na jego
+            Koncie. KASAWA przygotowuje Ofertę zgodnie z przekazanymi informacjami
+            i uzgodnionymi warunkami sprzedaży. Sprzedający zobowiązany jest
+            sprawdzić opublikowaną Ofertę i niezwłocznie poprawić lub zgłosić
+            wszelkie niezgodności.
+          </p>
+
+          <p className="terms-page__text">
+            Od chwili publikacji Oferty jej bieżące zarządzanie należy do
+            Sprzedającego. W szczególności Sprzedający odpowiada za:
+          </p>
+
+          <ul className="terms-page__list">
+            <li>aktualizowanie opisu, zdjęć, ceny, stanu i dostępności Towaru;</li>
+            <li>niezwłoczne wycofanie Oferty w przypadku sprzedaży Towaru poza Serwisem lub utraty jego dostępności;</li>
+            <li>obsługę zapytań dotyczących Towaru poprzez funkcjonalności Serwisu oraz potwierdzanie aktualności Oferty;</li>
+            <li>potwierdzanie Zamówień w wymaganym terminie, przygotowanie i wydanie Towaru, w tym przy odbiorze osobistym lub kurierskim;</li>
+            <li>wykonywanie obowiązków Sprzedającego dotyczących zwrotów, reklamacji, sporów i rozliczeń zgodnie z Regulaminem.</li>
+          </ul>
+
+          <p className="terms-page__text">
+            Przygotowanie i opublikowanie Oferty przez KASAWA nie oznacza
+            nabycia Towaru, przyjęcia go do przechowania, przejęcia obowiązków
+            Sprzedającego ani potwierdzenia przez KASAWA jego własności,
+            autentyczności, stanu lub dostępności. Sprzedający pozostaje stroną
+            umowy sprzedaży zawieranej z Kupującym i odpowiada za przekazane
+            informacje oraz wykonanie swoich obowiązków. KASAWA odpowiada za
+            należyte wykonanie własnej usługi, w tym za błędy popełnione przy
+            przygotowaniu lub publikacji Oferty. Postanowienia te nie ograniczają
+            odpowiedzialności wynikającej z bezwzględnie obowiązujących przepisów prawa.
+          </p>
+
+          <p className="terms-page__text">
+            Do Ofert utworzonych w ramach Kasoa VIP stosuje się pozostałe
+            postanowienia Regulaminu, w szczególności dotyczące płatności,
+            dostawy, obowiązków Sprzedającego, zwrotów i rozliczeń. Sprzedający
+            może zrezygnować z korzystania z usługi Kasoa VIP, co nie zwalnia go
+            z obowiązków dotyczących już zawartych transakcji. Reklamacje
+            dotyczące usługi Kasoa VIP można składać zgodnie z pkt 8 Regulaminu.
+            Usługa nie ogranicza ustawowych praw Użytkownika, w tym prawa
+            odstąpienia od umowy o świadczenie usługi, jeżeli mu przysługuje.
+          </p>
           <p className="terms-page__text">
             Data ostatniej aktualizacji:{' '}
-            <strong>30 września 2026 r.</strong>
+            <strong>14 grudnia 2026 r.</strong>
           </p>
         </section>
 

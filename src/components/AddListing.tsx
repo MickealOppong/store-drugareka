@@ -6,7 +6,7 @@ import { useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import "../css/AddListing.css";
 import { ITEM_SIZE } from "../data/data";
-import { useAddListingMutation } from "../features/api/itemApi";
+import { useAddListingMutation, useAddVipListingMutation } from "../features/api/itemApi";
 import {
   useGetAllConditionsQuery,
   useGetBrandsQuery,
@@ -29,7 +29,7 @@ const MAX_IMAGES = 8;
 const MAX_TOTAL_IMAGE_BYTES = 5_000_000;
 const TARGET_IMAGE_MB = 4_800_000 / MAX_IMAGES / (1024 * 1024);
 
-const AddListing = () => {
+const AddListing = ({ vipUserId }: { vipUserId?: number }) => {
   const [images, setImages] = useState<TFile[]>([]);
   const [isCompressing, setIsCompressing] = useState(false);
   const compressionLock = useRef(false);
@@ -59,13 +59,14 @@ const AddListing = () => {
    */
 
   const navigate = useNavigate();
-  const disptach = useDispatch()
+  const dispatch = useDispatch()
 
   /**
    * * crud hooks
    */
   const { data: conditions = [] } = useGetAllConditionsQuery();
   const [addItem] = useAddListingMutation();
+  const [addVipItem] = useAddVipListingMutation();
   const [category, setCategory] = useState<string>("");
   const [categoryPath, setCategoryPath] = useState<string>("");
 
@@ -290,7 +291,16 @@ const AddListing = () => {
 
 
     try {
-      const response = await addItem(dataToSend);
+
+      let response;
+
+      if (vipUserId !== undefined) {
+        dataToSend.append("vipUserId", String(vipUserId));
+        response = await addVipItem(dataToSend);
+      } else {
+        response = await addItem(dataToSend);
+      }
+
 
 
       if (response.data?.httpStatus === 200) {
@@ -298,8 +308,12 @@ const AddListing = () => {
         roles.push("ROLE_SELLER")
         CookieService.set('roles', JSON.stringify(roles))
         trackEvent("listing_published");
-        disptach(updateRoles(roles))
-        navigate("/account/listings/me");
+        dispatch(updateRoles(roles))
+        if (vipUserId !== undefined) {
+          navigate("/account/admin/listings");
+        } else {
+          navigate("/account/listings/me");
+        }
       }
 
       if (response.error) {

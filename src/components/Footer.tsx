@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import "../css/Footer.css";
@@ -8,18 +9,17 @@ import DeliveryMethods from "./DeliveryMethod";
 import LanguageSwitcher from "./LanguageSwitcher";
 import PaymentMethods from "./PaymentMethods";
 import SocialLinks from "./SocialLinks";
+import VipRegistration from "./VipRegistration";
 
 const Footer = () => {
   const { t } = useTranslation();
+  const [vipOpen, setVipOpen] = useState(false);
 
   return (
     <footer className="landing-footer">
       <div>
         <div className="landing-footer__brand">
-          <Link
-            to="/"
-            className="brand-link"
-          >
+          <Link to="/" className="brand-link">
             {appName}
             <span>.pl</span>
           </Link>
@@ -47,37 +47,70 @@ const Footer = () => {
           <div>
             <h4>{t("landing.footer.heading_sell")}</h4>
 
-            <Link to="/sell">{t("landing.footer.link_how_it_works")}</Link>
+            <Link to="/sell">
+              {t("landing.footer.link_how_it_works")}
+            </Link>
 
             <Link to="/account/user">
               {t("landing.footer.link_start_selling")}
             </Link>
+
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => setVipOpen(true)}
+            >
+              {t("landing.footer.join_vip")}
+            </button>
           </div>
 
           <div>
             <h4>{t("landing.footer.heading_help")}</h4>
 
-            <Link to="/help">{t("landing.footer.link_help_centre")}</Link>
+            <Link to="/help">
+              {t("landing.footer.link_help_centre")}
+            </Link>
 
-            <Link to="/contact">{t("landing.footer.link_contact")}</Link>
-            <Link to="/terms">{t("landing.footer.terms")}</Link>
-            <Link to="/privacy">{t("landing.footer.privacy")}</Link>
-            <button type="button" onClick={openCookieSettings}>
+            <Link to="/contact">
+              {t("landing.footer.link_contact")}
+            </Link>
+
+            <Link to="/terms">
+              {t("landing.footer.terms")}
+            </Link>
+
+            <Link to="/privacy">
+              {t("landing.footer.privacy")}
+            </Link>
+
+            <button
+              type="button"
+              onClick={openCookieSettings}
+            >
               {t("cookie_banner.settings")}
             </button>
           </div>
         </div>
+
         <div className="landing-footer__info">
           <PaymentMethods />
           <SocialLinks />
         </div>
       </div>
+
       <div>
         <DeliveryMethods />
       </div>
+
       <CopyRight />
       <LanguageSwitcher />
+
+      <VipRegistration
+        open={vipOpen}
+        onClose={() => setVipOpen(false)}
+      />
     </footer>
   );
 };
+
 export default Footer;

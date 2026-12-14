@@ -73,6 +73,7 @@
       "link_how_it_works": "Jak to działa",
       "link_start_selling": "Zacznij sprzedawać",
       "link_help_centre": "Centrum pomocy",
+      "join_vip": "Dołącz do VIP",
       "link_contact": "Kontakt",
       "terms": "Regulamin",
       "privacy": "Polityka prywatności"
@@ -2015,5 +2016,23 @@
   },
   "stripe_refresh": {
     "retry": "Spróbuj ponownie"
+  },
+  "vip": {
+    "headline": "Twój czas jest cenny.",
+    "description": "Sprzedawaj wartościowe produkty bez samodzielnego tworzenia ogłoszeń. Przygotujemy i opublikujemy oferty za Ciebie.",
+    "eligibility": "Produkty od 1 000 zł. Usługa bezpłatna w okresie pilotażowym.",
+    "first_name": "Imię",
+    "last_name": "Nazwisko",
+    "email": "Adres e-mail",
+    "terms": "Akceptuję <terms>regulamin Kasoa.pl</terms>, w tym warunki usługi Kasoa VIP określone w pkt 25.",
+    "submit": "Dołącz do Kasoa VIP",
+    "submitting": "Wysyłanie...",
+    "note": "Po rejestracji skontaktujemy się z Tobą drogą mailową.",
+    "error": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.",
+    "close": "Zamknij",
+    "success": {
+      "title": "Dziękujemy za zgłoszenie!",
+      "description": "Sprawdź swoją skrzynkę e-mail, aby poznać kolejne kroki."
+    }
   }
 }

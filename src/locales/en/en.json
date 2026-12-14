@@ -73,6 +73,7 @@
       "link_how_it_works": "How it works",
       "link_start_selling": "Start selling",
       "link_help_centre": "Help centre",
+      "join_vip": "Join VIP",
       "link_contact": "Contact",
       "terms": "Terms of service",
       "privacy": "Privacy policy"
@@ -2020,5 +2021,23 @@
   },
   "stripe_refresh": {
     "retry": "Try again"
+  },
+  "vip": {
+    "headline": "Your time is valuable.",
+    "description": "Sell valuable products without creating listings yourself. We will prepare and publish your listings for you.",
+    "eligibility": "Products valued from PLN 1,000. Free service during the pilot period.",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "email": "Email address",
+    "terms": "I accept the <terms>Kasoa.pl Terms and Conditions</terms>, including the Kasoa VIP service terms set out in Section 25.",
+    "submit": "Join Kasoa VIP",
+    "submitting": "Submitting...",
+    "note": "After registration, we will contact you by email.",
+    "error": "Unable to submit your registration. Please try again.",
+    "close": "Close",
+    "success": {
+      "title": "Thank you for registering!",
+      "description": "Check your email inbox for the next steps."
+    }
   }
 }

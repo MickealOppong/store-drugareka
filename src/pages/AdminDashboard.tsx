@@ -284,11 +284,10 @@ const AdminDashboard = () => {
                         </td>
                         <td>
                           <span
-                            className={`admin-dashboard__status ${
-                              listing.status === "PUBLISHED"
-                                ? "admin-dashboard__status--success"
-                                : "admin-dashboard__status--pending"
-                            }`}
+                            className={`admin-dashboard__status ${listing.status === "PUBLISHED"
+                              ? "admin-dashboard__status--success"
+                              : "admin-dashboard__status--pending"
+                              }`}
                           >
                             {t(
                               `adminDashboard.listingStatus.${listing.status}`,
@@ -375,7 +374,7 @@ const AdminDashboard = () => {
             </h2>
             <div className="admin-dashboard__quick-grid">
               <Link
-                to="/account/listings/new"
+                to="/account/admin/listings/vip"
                 className="admin-dashboard__quick-item"
               >
                 <FiPackage />

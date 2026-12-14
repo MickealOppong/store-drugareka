@@ -4,6 +4,7 @@ import type { TListPageUsers } from "../../types/TListPageUsers";
 import type { TResponseDto } from "../../types/TResponseDto";
 import type { TListShipmentPage } from "../../types/TShipment";
 import type { TUserDto } from "../../types/TUserDto";
+import type { TVipMember } from "../../types/TVipMember";
 import { CookieService } from "../../util/util";
 import { baseUrl } from "./baseUrl";
 
@@ -24,7 +25,7 @@ export const userApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ["users", "user", "roles"],
+  tagTypes: ["users", "user", "roles", 'vip'],
   endpoints: (build) => ({
     getUser: build.query<TResponseDto, void>({
       query: () => ({
@@ -59,14 +60,20 @@ export const userApi = createApi({
       }),
       invalidatesTags: ["user"],
     }),
-    getAllUsers: build.query<TListPageUsers, {page:number,size:number}>({
-      query: ({page,size}) => ({
+    getAllUsers: build.query<TListPageUsers, { page: number, size: number }>({
+      query: ({ page, size }) => ({
         url: `/api/users/all`,
-        params:{
-          page,size
+        params: {
+          page, size
         }
       }),
       providesTags: ["users"],
+    }),
+    getVipMembers: build.query<TVipMember[], void>({
+      query: () => ({
+        url: `/api/users/vip`,
+      }),
+      providesTags: ["vip"],
     }),
     newUser: build.mutation<void, FormData>({
       query: (body) => ({
@@ -99,20 +106,20 @@ export const userApi = createApi({
         url: `/api/users/roles`,
       }),
     }),
-    getMyPayouts: build.query<TListPagePayout, { page: number; size: number ,query:string}>({
-      query: ({ page, size,query }) => ({
+    getMyPayouts: build.query<TListPagePayout, { page: number; size: number, query: string }>({
+      query: ({ page, size, query }) => ({
         url: "/api/users/payouts",
         params: {
           page,
-          size,query
+          size, query
         },
       }),
     }),
     getShipments: build.query<
       TListShipmentPage,
-      { page: number; size: number; type: string,query:string }
+      { page: number; size: number; type: string, query: string }
     >({
-      query: ({ page, size, type ,query}) => ({
+      query: ({ page, size, type, query }) => ({
         url: "/api/shipment/shipments",
         params: {
           page,
@@ -130,19 +137,21 @@ export const userApi = createApi({
         },
       }),
     }),
-          getPaymentStatus: build.query<String, string>({
-          query: (orderNumber) => ({
-            url: "/api/payment/stripe/status",
-           params:{
-           orderNumber
-           }
-          }),
-        }),
-     stripeConnectDashboard: build.query<TResponseDto,void>({
-          query: () => ({
-            url: "/api/users/stripe/dashboard",
-          }),
-        }),
+    getPaymentStatus: build.query<String, string>({
+      query: (orderNumber) => ({
+        url: "/api/payment/stripe/status",
+        params: {
+          orderNumber
+        }
+      }),
+    }),
+    stripeConnectDashboard: build.query<TResponseDto, void>({
+      query: () => ({
+        url: "/api/users/stripe/dashboard",
+      }),
+    }),
+
+
   }),
 });
 export const {
@@ -159,4 +168,6 @@ export const {
   useStripeConnectMutation,
   useGetAllUsersQuery,
   useLazyStripeConnectDashboardQuery,
+  useGetVipMembersQuery
+
 } = userApi;

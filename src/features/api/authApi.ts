@@ -25,7 +25,7 @@ export const authApi = createApi({
     },
   }),
 
-  tagTypes: ["wishlists", "shipment", "user"],
+  tagTypes: ["wishlists", "shipment", "user", "vip"],
 
   endpoints: (build) => ({
 
@@ -157,6 +157,14 @@ export const authApi = createApi({
         method: "PUT",
       }),
     }),
+    joinVip: build.mutation<boolean, FormData>({
+      query: (body) => ({
+        url: `/api/auth/joinVip`,
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: ["vip"],
+    }),
   }),
 });
 
@@ -169,6 +177,7 @@ export const {
   useResetPasswordRequestMutation,
   useGetSellerShipmentsQuery,
   useChangePasswordMutation,
+  useJoinVipMutation,
 
   // Google authentication
   useGoogleLoginMutation,

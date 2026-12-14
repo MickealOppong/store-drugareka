@@ -1,0 +1,364 @@
+/* ==========================================================================
+   VIP REGISTRATION DIALOG
+   ========================================================================== */
+.vip-registration {
+  position: fixed;
+  inset: 0;
+  width: calc(100% - 32px);
+  max-width: 440px;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  background-color: #FFFFFF;
+  color: #111111;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  overflow-y: auto;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 20px 48px -10px rgba(15, 23, 42, 0.12);
+}
+.vip-registration[open] {
+  animation: vipDialogSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.vip-registration::backdrop {
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+}
+.vip-registration {
+  /* ========================================================================
+     DIALOG CONTENT
+     ======================================================================== */
+}
+.vip-registration__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 28px 20px 24px;
+  box-sizing: border-box;
+}
+@media (min-width: 640px) {
+  .vip-registration__card {
+    padding: 32px;
+  }
+}
+.vip-registration__card h1 {
+  margin: 0 0 16px;
+  padding-right: 32px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #66704A;
+  letter-spacing: -0.04em;
+}
+.vip-registration__card h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #111111;
+  letter-spacing: -0.025em;
+}
+@media (min-width: 640px) {
+  .vip-registration__card h2 {
+    font-size: 1.6rem;
+  }
+}
+.vip-registration__card form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin-top: 24px;
+}
+.vip-registration__card {
+  /* ======================================================================
+     FORM INPUTS
+     ====================================================================== */
+}
+.vip-registration__card input:not([type=checkbox]) {
+  display: block;
+  width: 100%;
+  height: 56px;
+  padding: 0 14px;
+  background-color: #FFFFFF;
+  border: 1px solid rgb(223.9, 223.9, 223.9);
+  border-radius: 12px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111111;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.vip-registration__card input:not([type=checkbox])::-moz-placeholder {
+  color: #666666;
+  font-weight: 400;
+}
+.vip-registration__card input:not([type=checkbox])::placeholder {
+  color: #666666;
+  font-weight: 400;
+}
+.vip-registration__card input:not([type=checkbox]):focus {
+  outline: none;
+  border-color: #66704A;
+  box-shadow: 0 0 0 3px rgba(102, 112, 74, 0.12);
+}
+.vip-registration__card input:not([type=checkbox]):disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.vip-registration {
+  /* ========================================================================
+     CLOSE BUTTON
+     ======================================================================== */
+}
+.vip-registration__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background-color: transparent;
+  color: #666666;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.vip-registration__close svg {
+  font-size: 1.25rem;
+}
+.vip-registration__close:hover:not(:disabled) {
+  background-color: #f9f9f9;
+  color: #111111;
+}
+.vip-registration__close:focus-visible {
+  outline: 2px solid #66704A;
+  outline-offset: 2px;
+}
+.vip-registration__close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.vip-registration {
+  /* ========================================================================
+     SERVICE DESCRIPTION
+     ======================================================================== */
+}
+.vip-registration__description {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #666666;
+  text-align: left;
+}
+.vip-registration__eligibility {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #66704A;
+  text-align: left;
+}
+.vip-registration {
+  /* ========================================================================
+     TERMS AND CONDITIONS
+     ======================================================================== */
+}
+.vip-registration__terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+  cursor: pointer;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  box-sizing: border-box;
+}
+.vip-registration__terms input[type=checkbox] {
+  margin: 3px 0 0;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #66704A;
+  cursor: pointer;
+}
+.vip-registration__terms span {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #666666;
+  text-align: left;
+}
+.vip-registration__terms span a {
+  font-weight: 700;
+  color: #66704A;
+  text-decoration: none;
+}
+.vip-registration__terms span a:hover {
+  text-decoration: underline;
+}
+.vip-registration {
+  /* ========================================================================
+     PRIMARY SUBMIT BUTTON
+     ======================================================================== */
+}
+.vip-registration__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 16px;
+  margin-top: 8px;
+  background-color: #66704A;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(102, 112, 74, 0.15);
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+.vip-registration__submit svg {
+  font-size: 1.05rem;
+  transition: transform 0.2s ease;
+}
+.vip-registration__submit:hover:not(:disabled) {
+  background-color: rgb(85.2193548387, 93.5741935484, 61.8258064516);
+  box-shadow: 0 6px 18px rgba(102, 112, 74, 0.22);
+}
+.vip-registration__submit:hover:not(:disabled) svg {
+  transform: translateX(3px);
+}
+.vip-registration__submit:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.vip-registration__submit:focus-visible {
+  outline: 2px solid #66704A;
+  outline-offset: 2px;
+}
+.vip-registration__submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.vip-registration {
+  /* ========================================================================
+     FOOTER NOTE
+     ======================================================================== */
+}
+.vip-registration__note {
+  width: 100%;
+  margin: 16px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #666666;
+  text-align: center;
+}
+.vip-registration {
+  /* ========================================================================
+     REGISTRATION ERROR
+     ======================================================================== */
+}
+.vip-registration__error {
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  background-color: #FDF2F2;
+  border: 1px solid rgba(194, 75, 75, 0.15);
+  border-radius: 12px;
+  box-sizing: border-box;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #C24B4B;
+  text-align: left;
+  animation: vipFieldErrorPop 0.2s ease-out;
+}
+.vip-registration {
+  /* ========================================================================
+     SUCCESS CONFIRMATION
+     ======================================================================== */
+}
+.vip-registration__success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 16px 0 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+.vip-registration__success h2 {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #111111;
+  letter-spacing: -0.025em;
+}
+.vip-registration__success p {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #666666;
+}
+.vip-registration__success-icon {
+  margin-bottom: 20px;
+  font-size: 3rem;
+  color: #66704A;
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes vipDialogSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes vipFieldErrorPop {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ==========================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .vip-registration {
+    animation: none !important;
+  }
+  .vip-registration__error {
+    animation: none !important;
+  }
+  .vip-registration__close, .vip-registration__submit, .vip-registration__card input {
+    transition: none !important;
+  }
+  .vip-registration__submit:active {
+    transform: none !important;
+  }
+  .vip-registration__submit:hover svg {
+    transform: none !important;
+  }
+}/*# sourceMappingURL=VipRegistration.css.map */

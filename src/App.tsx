@@ -64,6 +64,7 @@ import ReturnConfirmation from "./pages/ReturnConfirmation";
 import StripeReturnKYCHandler from "./pages/StripeReturnKYCHandler";
 
 import { loader as accountLoader } from './../src/pages/AccountLayout';
+import AdminAddListing from "./components/AdminAddListing";
 import EditListingWithToken from "./components/EditListingWithToken";
 import EditShipmentPrice from "./components/EditShipmentPrice";
 import AdminShipments from "./pages/AdminShipments";
@@ -241,6 +242,10 @@ function App() {
         {
           path: "admin/listings",
           element: <ProductView />,
+        },
+        {
+          path: "admin/listings/vip",
+          element: <AdminAddListing />,
         },
         {
           path: "admin/listings/:listingId/edit",

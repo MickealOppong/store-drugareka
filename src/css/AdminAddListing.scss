@@ -1,0 +1,194 @@
+@use "Variables.scss" as Variables;
+
+.admin-add-listing {
+  width: 100%;
+  font-family: Variables.$font-sans;
+
+  &__header {
+    margin-bottom: 24px;
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: Variables.$color-text-main;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: Variables.$color-text-muted;
+    }
+  }
+
+  &__selector {
+    background: Variables.$background;
+    border: 1px solid Variables.$color-border;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: Variables.$color-text-main;
+    }
+  }
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    height: 48px;
+    border: 1px solid Variables.$color-border;
+    border-radius: 10px;
+
+    svg {
+      flex-shrink: 0;
+      color: Variables.$color-text-muted;
+    }
+
+    input {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      font: inherit;
+      font-size: 0.9rem;
+      color: Variables.$color-text-main;
+    }
+
+    &:focus-within {
+      border-color: Variables.$color-primary;
+    }
+  }
+
+  &__results {
+    max-height: 320px;
+    overflow-y: auto;
+    margin-top: 12px;
+  }
+
+  &__member,
+  &__selected {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 12px;
+    box-sizing: border-box;
+  }
+
+  &__member {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid Variables.$color-border;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+
+    &:hover {
+      background: Variables.$color-bg-light;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__selected {
+    border: 1px solid Variables.$color-primary;
+    border-radius: 10px;
+    background: Variables.$color-bg-light;
+  }
+
+  &__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(104, 118, 75, 0.1);
+    color: Variables.$color-primary;
+    font-size: 1.2rem;
+  }
+
+  &__member-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+
+    strong {
+      font-size: 0.9rem;
+      color: Variables.$color-text-main;
+    }
+
+    span,
+    small {
+      font-size: 0.8rem;
+      color: Variables.$color-text-muted;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(104, 118, 75, 0.12);
+    color: Variables.$color-primary;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  &__remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: Variables.$color-text-muted;
+    font-size: 1.2rem;
+
+    &:hover {
+      color: Variables.$color-error;
+    }
+  }
+
+  &__empty {
+    padding: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: Variables.$color-text-muted;
+  }
+
+  &__error {
+    padding: 12px;
+    color: Variables.$color-error;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: Variables.$breakpoint-sm) {
+    &__selector {
+      padding: 12px;
+    }
+
+    &__member,
+    &__selected {
+      gap: 8px;
+      padding: 12px 8px;
+    }
+  }
+}
