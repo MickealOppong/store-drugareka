@@ -40,6 +40,7 @@
     }
   }
 
+  // Footer buttons
   .landing-footer__links>div>button {
     appearance: none;
     background: transparent;
@@ -56,8 +57,48 @@
       outline-offset: 4px;
       border-radius: 2px;
     }
+
+    // Kasoa VIP registration button
+    &[aria-haspopup="dialog"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      box-sizing: border-box;
+      min-height: 40px;
+      padding: 10px 16px;
+      margin-top: 0.35rem;
+      background-color: Variables.$color-primary;
+      border: 1px solid Variables.$color-primary;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+      transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+
+      &:hover {
+        background-color: color.adjust(Variables.$color-primary,
+            $lightness: -8%);
+
+        border-color: color.adjust(Variables.$color-primary,
+            $lightness: -8%);
+
+        color: #ffffff;
+      }
+
+      &:focus-visible {
+        outline: 2px solid Variables.$color-primary;
+        outline-offset: 4px;
+        border-radius: 8px;
+      }
+    }
   }
 
+  // Main footer container
   &>div:first-of-type {
     display: flex;
     flex-direction: column;
@@ -75,6 +116,7 @@
     }
   }
 
+  // Brand
   &__brand {
     display: flex;
     flex-direction: column;
@@ -103,6 +145,7 @@
     }
   }
 
+  // Navigation columns
   &__links {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -121,9 +164,11 @@
       align-items: flex-start;
       gap: 0.65rem;
       text-align: left;
+      min-width: 0;
     }
   }
 
+  // Payment methods and social links
   &__info {
     grid-column: 1 / -1;
     display: flex;
@@ -152,6 +197,7 @@
     }
   }
 
+  // Delivery methods
   &>div:nth-of-type(2) {
     width: 100%;
     max-width: 1280px;
@@ -161,18 +207,38 @@
     box-sizing: border-box;
   }
 
-  .language-switcher {
-    align-self: flex-start;
-    margin: 0 auto 0 0;
-    max-width: 1280px;
+  // Copyright and language switcher
+  // No additional border to avoid duplicate separators
+  &>div:nth-of-type(3) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
     width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    box-sizing: border-box;
 
-    @include Variables.media-up(Variables.$breakpoint-lg) {
-      padding-left: calc((100% - 1280px) / 2);
+    .language-component-wrapper {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      width: auto;
+      margin: 0;
+      padding: 0;
+      z-index: auto;
+    }
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
     }
   }
 }
 
+// Mobile
 @media (max-width: 480px) {
   .landing-footer {
     padding: 3rem 12px 2.5rem;
@@ -197,6 +263,12 @@
       font-size: 0.82rem;
     }
 
+    .landing-footer__links>div>button[aria-haspopup="dialog"] {
+      min-height: 44px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+    }
+
     &__info {
       padding-top: 1.5rem;
 
@@ -204,6 +276,21 @@
         width: 100%;
         display: inline-flex;
       }
+    }
+
+    &>div:nth-of-type(3) {
+      gap: 1rem;
+    }
+  }
+}
+
+// Accessibility
+@media (prefers-reduced-motion: reduce) {
+  .landing-footer {
+
+    a,
+    .landing-footer__links>div>button {
+      transition: none;
     }
   }
 }

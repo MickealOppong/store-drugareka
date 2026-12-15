@@ -23,45 +23,57 @@ const Shipment = () => {
    * RETURN = return shipments
    */
 
-  // Extract existing parameters with safe fallback lookups from localStorage strings
-const activeTab = searchParams.get("type") || localStorage.getItem("tab") || "ACTUAL";
-const activePage = searchParams.get("page") || "1";
+  const activeTab =
+    searchParams.get("type") ||
+    localStorage.getItem("tab") ||
+    "ACTUAL";
 
-useEffect(() => {
-  if (!searchParams.has("type") || !searchParams.has("page")) {
-    setSearchParamsState({
-      type: activeTab,
-      page: activePage
-    }, { replace: true }); 
-  }
-}, [searchParams, setSearchParamsState, activeTab, activePage]);
+  const activePage = searchParams.get("page") || "1";
 
-
+  useEffect(() => {
+    if (!searchParams.has("type") || !searchParams.has("page")) {
+      setSearchParamsState(
+        {
+          type: activeTab,
+          page: activePage,
+        },
+        { replace: true }
+      );
+    }
+  }, [
+    searchParams,
+    setSearchParamsState,
+    activeTab,
+    activePage,
+  ]);
 
   /**
    * Status modal
    */
   const [modalOpen, setModalOpen] = useState(false);
+
   const [selectedShipment, setSelectedShipment] =
     useState<TShipment | null>(null);
 
   /**
    * Pagination
    */
-  const page = parseInt(searchParams.get("page") || "1", 10);
+  const page = parseInt(
+    searchParams.get("page") || "1",
+    10
+  );
 
   /**
    * Change between outgoing shipments and returns.
    */
   const handleTabChange = (type: "ACTUAL" | "RETURN") => {
-
     setSearchParamsState({
       type,
       page: "1",
     });
 
     setSearch("");
-        localStorage.setItem('tab',type)
+    localStorage.setItem("tab", type);
   };
 
   /**
@@ -72,26 +84,24 @@ useEffect(() => {
     isLoading,
     isError,
     refetch,
-  } = useGetShipmentsQuery({
-    page,
-    size: 5,
-    type: activeTab,
-    query:search
-  },{refetchOnMountOrArgChange:true});
-
-  
+  } = useGetShipmentsQuery(
+    {
+      page,
+      size: 5,
+      type: activeTab,
+      query: search,
+    },
+    {
+      refetchOnMountOrArgChange: true,
+    }
+  );
 
   /**
    * Shipment list.
    */
   const shipments = (data?.shipments as TShipment[]) || [];
 
-  
-  /**
-   * Search by delivery address.
-   */
   const filteredList = shipments;
-
 
   /**
    * Open shipment status modal.
@@ -111,9 +121,11 @@ useEffect(() => {
 
   return (
     <main className="panel-view">
+
       {/* =================================================
           HEADER
       ================================================== */}
+
       <header className="panel-view__header">
         <div>
           <span className="panel-view__eyebrow">
@@ -139,42 +151,45 @@ useEffect(() => {
       {/* =================================================
           TAB SWITCHER
       ================================================== */}
+
       <div className="panel-view__switcher-wrapper">
+
         {/* OUTGOING */}
+
         <button
           type="button"
-          className={`panel-view__switch-btn ${
-            activeTab === "ACTUAL"
-              ? "panel-view__switch-btn--active"
-              : ""
-          }`}
-
+          className={`panel-view__switch-btn ${activeTab === "ACTUAL"
+            ? "panel-view__switch-btn--active"
+            : ""
+            }`}
           onClick={() => handleTabChange("ACTUAL")}
         >
           <FiTruck />
-        {t('shipments.tabs.outgoing')}
+          {t("shipments.tabs.outgoing")}
         </button>
 
         {/* RETURNS */}
+
         <button
           type="button"
-          className={`panel-view__switch-btn ${
-            activeTab === "RETURN"
-              ? "panel-view__switch-btn--active"
-              : ""
-          }`}
-
+          className={`panel-view__switch-btn ${activeTab === "RETURN"
+            ? "panel-view__switch-btn--active"
+            : ""
+            }`}
           onClick={() => handleTabChange("RETURN")}
         >
           <FiCornerDownLeft />
-        {t('shipments.tabs.returns')}
+          {t("shipments.tabs.returns")}
         </button>
+
       </div>
 
       {/* =================================================
           SEARCH TOOLBAR
       ================================================== */}
+
       <div className="panel-view__toolbar">
+
         <div className="panel-view__search-wrapper">
           <FiSearch />
 
@@ -183,10 +198,14 @@ useEffect(() => {
             placeholder={
               activeTab === "ACTUAL"
                 ? t("shipments.toolbar.search_placeholder")
-                : t("shipments.toolbar.search_placeholder_returns")
+                : t(
+                  "shipments.toolbar.search_placeholder_returns"
+                )
             }
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) =>
+              setSearch(event.target.value)
+            }
           />
         </div>
 
@@ -196,11 +215,13 @@ useEffect(() => {
             ? t("shipments.toolbar.count_singular")
             : t("shipments.toolbar.count_plural")}
         </div>
+
       </div>
 
       {/* =================================================
           ERROR
       ================================================== */}
+
       {isError && (
         <div className="panel-view__error-box">
           {t("shipments.table.error")}
@@ -210,13 +231,19 @@ useEffect(() => {
       {/* =================================================
           SHIPMENT TABLE
       ================================================== */}
+
       <section className="panel-view__content-card">
+
         {isLoading ? (
+
           <div className="panel-view__loading-overlay">
             {t("shipments.table.loading")}
           </div>
+
         ) : filteredList.length === 0 ? (
+
           <div className="panel-view__empty-state">
+
             <div className="panel-view__empty-title">
               {activeTab === "ACTUAL"
                 ? t("shipments.empty.title")
@@ -227,15 +254,21 @@ useEffect(() => {
               {search
                 ? t("shipments.empty.search_desc")
                 : activeTab === "ACTUAL"
-                ? t("shipments.empty.default_desc")
-                : t("shipments.empty.default_desc_returns")}
+                  ? t("shipments.empty.default_desc")
+                  : t("shipments.empty.default_desc_returns")}
             </p>
+
           </div>
+
         ) : (
+
           <div className="panel-view__scroll-table-container">
+
             <table className="data-table">
+
               <thead>
                 <tr>
+
                   <th>
                     {t("shipments.table.headers.order")}
                   </th>
@@ -243,13 +276,33 @@ useEffect(() => {
                   <th>
                     {activeTab === "ACTUAL"
                       ? t("shipments.table.headers.seller")
-                      :  t("shipments.table.headers.buyer_returning")}
+                      : t(
+                        "shipments.table.headers.buyer_returning"
+                      )}
                   </th>
 
                   <th>
                     {activeTab === "ACTUAL"
                       ? t("shipments.table.headers.address")
-                      :t("shipments.table.headers.return_address")}
+                      : t(
+                        "shipments.table.headers.return_address"
+                      )}
+                  </th>
+
+                  {/* SHIPPING COST PAYER */}
+
+                  <th>
+                    {t(
+                      "shipments.table.headers.shipping_cost_payer"
+                    )}
+                  </th>
+
+                  {/* SHIPPING METHOD */}
+
+                  <th>
+                    {t(
+                      "shipments.table.headers.shipping_method"
+                    )}
                   </th>
 
                   <th>
@@ -265,23 +318,27 @@ useEffect(() => {
                   </th>
 
                   <th>
-                    {t(
-                      "shipments.table.headers.size"
-                    )}
+                    {t("shipments.table.headers.size")}
                   </th>
 
                   <th>
                     {activeTab === "ACTUAL"
-                      ? t("shipments.table.headers.shipped_at")
-                      : t("shipments.table.headers.shipped_at_return")
-                      }
+                      ? t(
+                        "shipments.table.headers.shipped_at"
+                      )
+                      : t(
+                        "shipments.table.headers.shipped_at_return"
+                      )}
                   </th>
 
                   <th>
                     {activeTab === "ACTUAL"
-                      ? t("shipments.table.headers.delivered_at")
-                      : t("shipments.table.headers.delivered_at_return")
-                      }
+                      ? t(
+                        "shipments.table.headers.delivered_at"
+                      )
+                      : t(
+                        "shipments.table.headers.delivered_at_return"
+                      )}
                   </th>
 
                   <th>
@@ -291,18 +348,43 @@ useEffect(() => {
                   <th className="data-table__actions-header">
                     {t("shipments.table.headers.action")}
                   </th>
+
                 </tr>
               </thead>
 
               <tbody>
+
                 {filteredList.map((item) => {
+
                   const normalizedStatusClass =
-                     item.status?.toLowerCase()
-                      .replace(/_/g, "-")|| "";
+                    item.status
+                      ?.toLowerCase()
+                      .replace(/_/g, "-") || "";
+
+                  const shippingCostPayer =
+                    item.shippingCostPayer
+                      ?.trim()
+                      .toUpperCase() || "";
+
+                  const shippingMethod =
+                    item.shippingMethod
+                      ?.trim()
+                      .toLowerCase() || "";
+
+                  const isPersonalPickup =
+                    shippingMethod === "personal_pickup";
+
+                  const isSellerManaged =
+                    activeTab === "ACTUAL" &&
+                    shippingCostPayer === "SELLER" &&
+                    !isPersonalPickup;
 
                   return (
+
                     <tr key={item.id}>
+
                       {/* ORDER */}
+
                       <td>
                         <span className="data-table__text font-semibold text-main">
                           #{item.orderNumber}
@@ -310,67 +392,127 @@ useEffect(() => {
                       </td>
 
                       {/* SELLER / BUYER */}
+
                       <td>
                         <span className="data-table__text text-muted">
-                          {t(`shipments.${item?.seller.replace(" ","_")?.toLowerCase()}`)}
+                          {item.seller
+                            ? t(
+                              `shipments.${item.seller
+                                .replace(" ", "_")
+                                .toLowerCase()}`,
+                              {
+                                defaultValue: item.seller,
+                              }
+                            )
+                            : "-"}
                         </span>
                       </td>
 
                       {/* ADDRESS */}
+
                       <td>
                         <span className="data-table__text data-table__text--wrap">
-                          {item.deliveryAddress}
+                          {item.deliveryAddress || "-"}
+                        </span>
+                      </td>
+
+                      {/* SHIPPING COST PAYER */}
+
+                      <td>
+                        <span className="data-table__text data-table__text--wrap">
+                          {isPersonalPickup
+                            ? "-"
+                            : shippingCostPayer
+                              ? t(
+                                `shipments.shipping_cost_payer.${shippingCostPayer.toLowerCase()}`,
+                                {
+                                  defaultValue:
+                                    shippingCostPayer,
+                                }
+                              )
+                              : "-"}
+                        </span>
+                      </td>
+
+                      {/* SHIPPING METHOD */}
+
+                      <td>
+                        <span className="data-table__text data-table__text--wrap">
+                          {isSellerManaged
+                            ? t(
+                              "shipments.shipping_method.seller_managed"
+                            )
+                            : shippingMethod
+                              ? t(
+                                `shipments.shipping_method.${shippingMethod}`,
+                                {
+                                  defaultValue:
+                                    item.shippingMethod,
+                                }
+                              )
+                              : "-"}
                         </span>
                       </td>
 
                       {/* TRACKING NUMBER */}
+
                       <td>
                         <span className="data-table__text data-table__text--wrap">
                           {item.trackingNumber || "-"}
                         </span>
                       </td>
 
-                        {/* CONFIRMATION STATUS*/}
+                      {/* CONFIRMATION STATUS */}
+
                       <td>
                         <span className="data-table__text data-table__text--wrap">
-                      {t(
-                            `shipments.${item?.confirmationStatus?.toLowerCase()}`,"-"
-                          )}
+                          {item.confirmationStatus
+                            ? t(
+                              `shipments.${item.confirmationStatus.toLowerCase()}`,
+                              "-"
+                            )
+                            : "-"}
                         </span>
                       </td>
 
-                        {/* ITEM SIZE*/}
+                      {/* ITEM SIZE */}
+
                       <td>
-                       {
-                        item.itemSize && <span className="data-table__text data-table__text--wrap">
-                           {t(`add_listing.fields.cargo_sizes.item_size.${item.itemSize.toLowerCase()}`)}
-                        </span>
-                       }
+                        {item.itemSize && (
+                          <span className="data-table__text data-table__text--wrap">
+                            {t(
+                              `add_listing.fields.cargo_sizes.item_size.${item.itemSize.toLowerCase()}`
+                            )}
+                          </span>
+                        )}
                       </td>
 
                       {/* SHIPPED AT */}
+
                       <td>
                         <span className="data-table__text text-muted">
                           {item.shippedAt
                             ? new Date(
-                                item.shippedAt
-                              ).toLocaleDateString("pl-PL")
+                              item.shippedAt
+                            ).toLocaleDateString("pl-PL")
                             : "-"}
                         </span>
                       </td>
 
                       {/* DELIVERED AT */}
+
                       <td>
                         <span className="data-table__text text-muted">
                           {item.deliveredAt
                             ? new Date(
-                                item.deliveredAt
-                              ).toLocaleDateString("pl-PL")
+                              item.deliveredAt
+                            ).toLocaleDateString("pl-PL")
                             : "-"}
                         </span>
                       </td>
 
                       {/* STATUS */}
+
                       <td>
                         <span
                           className={`status-badge status-badge--${normalizedStatusClass}`}
@@ -382,33 +524,41 @@ useEffect(() => {
                       </td>
 
                       {/* ACTION */}
-                       <td>
-                          <button
-                            type="button"
-                            className="data-table__action-link"
- 
-                            title={t(
-                              "shipments.actions.edit_hint"
-                            )}
-                            onClick={() =>
-                              openStatusModal(item)
-                            }
-                          >
-                            <FiEdit />
-                          </button>
-                        </td>
+
+                      <td>
+                        <button
+                          type="button"
+                          className="data-table__action-link"
+                          title={t(
+                            "shipments.actions.edit_hint"
+                          )}
+                          onClick={() =>
+                            openStatusModal(item)
+                          }
+                        >
+                          <FiEdit />
+                        </button>
+                      </td>
+
                     </tr>
+
                   );
                 })}
+
               </tbody>
+
             </table>
+
           </div>
+
         )}
+
       </section>
 
       {/* =================================================
           SHIPMENT STATUS MODAL
       ================================================== */}
+
       {modalOpen && selectedShipment && (
         <ShipmentStatusModal
           shipment={selectedShipment}
@@ -416,8 +566,11 @@ useEffect(() => {
           onSaveSuccess={() => {
             closeStatusModal();
             refetch();
-          } } type={activeTab}        />
+          }}
+          type={activeTab}
+        />
       )}
+
     </main>
   );
 };

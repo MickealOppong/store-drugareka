@@ -89,6 +89,7 @@ const AddListing = ({ vipUserId }: { vipUserId?: number }) => {
     imageSortOrder: [],
     shippingMethod: "",
     itemSize: "",
+    shippingCostPayer: "BUYER",
     minPrice: '0',
     yearMade: "",
     model: "",
@@ -267,6 +268,7 @@ const AddListing = ({ vipUserId }: { vipUserId?: number }) => {
     dataToSend.append("minPrice", productData.minPrice);
     dataToSend.append("sku", productData.sku);
     dataToSend.append("itemSize", productData.itemSize);
+    dataToSend.append("shippingCostPayer", productData.shippingCostPayer);
     dataToSend.append("productionYear", productData.yearMade);
     dataToSend.append("model", productData.model);
     dataToSend.append("itemNumber", productData.itemNumber);
@@ -737,6 +739,30 @@ const AddListing = ({ vipUserId }: { vipUserId?: number }) => {
                 <div>
                   <h2>{t("add_listing.sections.shipping.title")}</h2>
                 </div>
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="shippingCostPayer">
+                  {t("add_listing.fields.shipping_cost_payer.label")}
+                </label>
+                <select
+                  id="shippingCostPayer"
+                  name="shippingCostPayer"
+                  value={formData.shippingCostPayer}
+                  onChange={handleSelectChange}
+                >
+                  <option value="BUYER">
+                    {t("add_listing.fields.shipping_cost_payer.buyer")}
+                  </option>
+                  <option value="SELLER">
+                    {t("add_listing.fields.shipping_cost_payer.seller")}
+                  </option>
+                </select>
+                <span className="form-field__hint">
+                  {t(formData.shippingCostPayer === "SELLER"
+                    ? "add_listing.fields.shipping_cost_payer.seller_hint"
+                    : "add_listing.fields.shipping_cost_payer.buyer_hint")}
+                </span>
               </div>
 
               {/* Personal collection */}

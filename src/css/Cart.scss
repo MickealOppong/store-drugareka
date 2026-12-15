@@ -1,4 +1,3 @@
-
 @use "sass:color";
 @use './Variables' as Variables;
 /* ==========================================================================
@@ -16,38 +15,37 @@
 
 
 }
-    .cart-page__error {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.65rem;
-    padding: 0.75rem 1rem;
-    background-color: Variables.$color-error-bg;
-    border: 1px solid color.mix(
-      Variables.$color-error,
+
+.cart-page__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  background-color: Variables.$color-error-bg;
+  border: 1px solid color.mix(Variables.$color-error,
       Variables.$color-error-bg,
-      15%
-    );
-    margin-bottom: 1rem;
-    border-left: 4px solid Variables.$color-error;
-    border-radius: 6px;
-    color: Variables.$color-error;
-    font-size: 0.85rem;
-    font-weight: 500;
-    line-height: 1.4;
-    text-align: left;
-    overflow-wrap: anywhere;
-    animation: mktErrorShake 0.4s ease-in-out;
+      15%);
+  margin-bottom: 1rem;
+  border-left: 4px solid Variables.$color-error;
+  border-radius: 6px;
+  color: Variables.$color-error;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+  animation: mktErrorShake 0.4s ease-in-out;
 
-    svg {
-      font-size: 1.15rem;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    p {
-      margin: 0;
-    }
+  svg {
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    margin-top: 1px;
   }
+
+  p {
+    margin: 0;
+  }
+}
 
 .cart-header {
   margin-bottom: 32px;
@@ -77,6 +75,19 @@
   flex-direction: column;
   gap: 24px;
   min-width: 0;
+}
+
+.cart-shipping-group {
+  &+& {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+  }
+}
+
+.cart-free-shipping {
+  color: #68764b;
+  font-weight: 700;
 }
 
 .cart-seller-group {
@@ -376,10 +387,8 @@
         text-underline-offset: 3px;
 
         &:hover {
-          color: color.adjust(
-            Variables.$color-primary,
-            $lightness: -12%
-          );
+          color: color.adjust(Variables.$color-primary,
+              $lightness: -12%);
         }
 
         &:focus-visible {
@@ -418,10 +427,8 @@
     box-shadow: 0 4px 12px rgba(30, 58, 58, 0.15);
 
     &:hover:not(:disabled) {
-      background-color: color.adjust(
-        Variables.$color-primary,
-        $lightness: -8%
-      );
+      background-color: color.adjust(Variables.$color-primary,
+          $lightness: -8%);
       box-shadow: 0 4px 16px rgba(30, 58, 58, 0.25);
     }
 

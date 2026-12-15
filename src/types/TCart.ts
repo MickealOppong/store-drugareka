@@ -4,9 +4,9 @@ import type { TAddress } from "../components/CartAddressManager";
 export type TCart = {
   cartId: number;
   status: string;
-  address:TAddress
-  shippingMethod:string
-  cartItemList:TCartItem[]
+  address: TAddress
+  shippingMethod: string
+  cartItemList: TCartItem[]
 };
 
 export type TCartItem = {
@@ -16,10 +16,11 @@ export type TCartItem = {
   image: string;
   listingId: number;
   reservedUntil: Date;
-  price:number,
-  shipping:number,
-  shippingMethod:string,
-  sellerId:number,
-  serviceCharge:number
-  quantity:number
+  price: number,
+  shipping: number,
+  shippingMethod: string,
+  sellerId: number,
+  serviceCharge: number
+  quantity: number,
+  shippingCostPayer: string
 };

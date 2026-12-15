@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FiArrowRight, FiInfo, FiTruck } from "react-icons/fi";
@@ -12,7 +11,7 @@ import ShippingMethodSelector from "./ShippingMethodSelector";
 
 interface CartProps {
   cart: TCart;
-  error:string;
+  error: string;
   onCheckout: () => void;
   onRemoveItem: (listingId: number) => void;
 }
@@ -24,45 +23,67 @@ const Cart: React.FC<CartProps> = ({
   onCheckout,
 }) => {
   const { t } = useTranslation();
-  const[fetchError,setFetchError] = useState<string>('')
 
- const [updateCartShippingMethod] = useUpdateCartShippingMethodMutation()
+  const [fetchError, setFetchError] = useState<string>("");
 
-  const[shippingMethod,setShippingMethod]=useState<string>(cart.shippingMethod)
+  const [updateCartShippingMethod, { isLoading: isUpdatingShipping }] =
+    useUpdateCartShippingMethodMutation();
 
-const onShippingMethodChange= (selected:string)=>{
-  setShippingMethod(selected)
+  const [shippingMethod, setShippingMethod] = useState<string>(
+    cart.shippingMethod
+  );
 
-}
+  const hasBuyerPaidShipping = cart.cartItemList.some(
+    (item) => item.shippingCostPayer !== "SELLER"
+  );
 
-  const handleShippingMethodChange =async()=>{
-   try {
-    const response = await updateCartShippingMethod(shippingMethod)
-    
-    if(response.error){
- const dto = response?.error as {data:any, staus:number}
-  const {message} = dto.data as {error:string,message:string,status:number}
-  
-      setFetchError(message)
+  const isPersonalCollection =
+    hasBuyerPaidShipping &&
+    /PERSONAL|COLLECTION/i.test(cart.shippingMethod);
+
+  useEffect(() => {
+    setShippingMethod(cart.shippingMethod);
+  }, [cart.shippingMethod]);
+
+  useEffect(() => {
+    if (!hasBuyerPaidShipping) {
+      setFetchError("");
+      setShippingMethod(cart.shippingMethod);
+    }
+  }, [hasBuyerPaidShipping, cart.shippingMethod]);
+
+  const onShippingMethodChange = async (selected: string) => {
+    if (
+      !hasBuyerPaidShipping ||
+      isUpdatingShipping ||
+      selected === cart.shippingMethod
+    ) {
       return;
     }
-   
-         setFetchError('')   
 
-   
-  } catch (err:any) {
-      setFetchError("cos nie tak pozszło \n Something went wrong")
-  }
-}
+    setShippingMethod(selected);
+    setFetchError("");
 
+    try {
+      await updateCartShippingMethod(selected).unwrap();
+    } catch (err: unknown) {
+      const apiError = err as {
+        data?: {
+          message?: string;
+        };
+        message?: string;
+      };
 
+      setFetchError(
+        apiError.data?.message ||
+        apiError.message ||
+        "Coś poszło nie tak. Something went wrong."
+      );
 
-useEffect(()=>{
-handleShippingMethodChange()
-},[shippingMethod])
+      setShippingMethod(cart.shippingMethod);
+    }
+  };
 
-
-  
   const sellerGroups = Object.values(
     cart.cartItemList.reduce<Record<number, TCartItem[]>>(
       (groups, item) => {
@@ -71,29 +92,42 @@ handleShippingMethodChange()
         }
 
         groups[item.sellerId].push(item);
+
         return groups;
       },
-      {},
-    ),
+      {}
+    )
   );
 
   const itemTotal = cart.cartItemList.reduce(
-    (sum, item) => sum + item.price,
-    0,
+    (sum, item) => sum + Number(item.price),
+    0
   );
 
   const shippingCost = cart.cartItemList.reduce(
     (sum, item) => sum + (Number(item.shipping) || 0),
-    0,
+    0
   );
 
   const totalServiceCharge = cart.cartItemList.reduce(
     (sum, item) => sum + (Number(item.serviceCharge) || 0),
-    0,
+    0
   );
 
   const finalOrderTotal =
     itemTotal + shippingCost + totalServiceCharge;
+
+  const checkoutDisabled =
+    !cart.address ||
+    Boolean(error) ||
+    cart.cartItemList.length === 0 ||
+    (
+      hasBuyerPaidShipping &&
+      (
+        isUpdatingShipping ||
+        shippingMethod !== cart.shippingMethod
+      )
+    );
 
   return (
     <main className="cart-page">
@@ -102,19 +136,31 @@ handleShippingMethodChange()
           {t("cart.header.title")}
         </h1>
       </header>
-{
-  error || fetchError && <div className="cart-page__error">
-    <p >{error || fetchError}</p>
-  </div>
-}
+
+      {(error || (hasBuyerPaidShipping && fetchError)) && (
+        <div className="cart-page__error">
+          <p>{error || fetchError}</p>
+        </div>
+      )}
+
       <section className="cart-workspace">
+
         {/* Cart items grouped by seller */}
         <div className="cart-items-feed">
+
           {sellerGroups.map((sellerItems, index) => {
-            const totalShipping = sellerItems.reduce(
+            const buyerPaidItems = sellerItems.filter(
+              (item) => item.shippingCostPayer !== "SELLER"
+            );
+
+            const sellerPaidItems = sellerItems.filter(
+              (item) => item.shippingCostPayer === "SELLER"
+            );
+
+            const totalShipping = buyerPaidItems.reduce(
               (sum, item) =>
                 sum + (Number(item.shipping) || 0),
-              0,
+              0
             );
 
             const groupKey =
@@ -131,48 +177,94 @@ handleShippingMethodChange()
                   })}
                 </div>
 
-                {sellerItems.map((item) => (
-                  <CartItemCard
-                    key={item.cartItemId}
-                    item={item}
-                    onRemove={onRemoveItem}
-                  />
-                ))}
+                {/* Buyer-paid shipping */}
+                {buyerPaidItems.length > 0 && (
+                  <div className="cart-shipping-group">
 
-                <div className="cart-seller-shipping-footer flex items-center justify-between mt-3 pt-3 border-t border-dashed border-gray-200 text-sm">
-                  <span className="flex items-center gap-1.5 text-gray-500 font-medium">
-                    <FiTruck className="text-teal-700" />
-                    {t("cart.header.shipping_cost", {
-                      defaultValue: "Package Shipping Cost",
-                    })}
-                    :
-                  </span>
+                    {buyerPaidItems.map((item) => (
+                      <CartItemCard
+                        key={item.cartItemId}
+                        item={item}
+                        onRemove={onRemoveItem}
+                      />
+                    ))}
 
-                  <strong className="text-gray-900 font-bold">
-                    {totalShipping > 0
-                      ? `${formatPrice(totalShipping)} zł`
-                      : t("cart.seller.free_shipping", {
-                          defaultValue:
-                            "Free Shipping (Consolidated)",
-                        })}
-                  </strong>
-                </div>
+                    <div className="cart-seller-shipping-footer flex items-center justify-between mt-3 pt-3 border-t border-dashed border-gray-200 text-sm">
+
+                      <span className="flex items-center gap-1.5 text-gray-500 font-medium">
+                        <FiTruck className="text-teal-700" />
+
+                        {isPersonalCollection
+                          ? t(
+                            "cart.shipping_payer.personal_collection"
+                          )
+                          : t(
+                            "cart.shipping_payer.buyer"
+                          )}
+                      </span>
+
+                      <strong className="text-gray-900 font-bold">
+                        {formatPrice(totalShipping)} zł
+                      </strong>
+
+                    </div>
+                  </div>
+                )}
+
+                {/* Seller-paid shipping */}
+                {sellerPaidItems.length > 0 && (
+                  <div className="cart-shipping-group">
+
+                    {sellerPaidItems.map((item) => (
+                      <CartItemCard
+                        key={item.cartItemId}
+                        item={item}
+                        onRemove={onRemoveItem}
+                      />
+                    ))}
+
+                    <div className="cart-seller-shipping-footer flex items-center justify-between mt-3 pt-3 border-t border-dashed border-gray-200 text-sm">
+
+                      <span className="flex items-center gap-1.5 text-gray-500 font-medium">
+                        <FiTruck className="text-teal-700" />
+
+                        {t("cart.shipping_payer.seller")}
+                      </span>
+
+                      <strong className="cart-free-shipping">
+                        {t("cart.shipping_payer.free")}
+                      </strong>
+
+                    </div>
+                  </div>
+                )}
+
               </div>
             );
           })}
 
-          <ShippingMethodSelector selectedMethod={shippingMethod} onChange={onShippingMethodChange}/>
+          {/* Shipping selection applies only to buyer-paid items */}
+          {hasBuyerPaidShipping && (
+            <ShippingMethodSelector
+              selectedMethod={shippingMethod}
+              onChange={onShippingMethodChange}
+            />
+          )}
+
+          {/* Delivery address is required for seller-paid shipping too */}
           <CartAddressManager savedAddress={cart.address} />
 
         </div>
 
         {/* Order summary */}
         <aside className="cart-summary-sidebar">
+
           <h2 className="cart-summary-title">
             {t("cart.summary.title")}
           </h2>
 
           <dl className="cart-summary-ledger">
+
             <div className="cart-summary-row">
               <dt>{t("cart.summary.subtotal")}</dt>
               <dd>{formatPrice(itemTotal)} zł</dd>
@@ -192,58 +284,65 @@ handleShippingMethodChange()
               <dt>{t("cart.summary.total")}</dt>
               <dd>{formatPrice(finalOrderTotal)} zł</dd>
             </div>
+
           </dl>
 
           {/* Private-seller disclosure */}
           <div className="cart-private-seller-notice">
+
             <FiInfo
               className="cart-private-seller-icon"
               aria-hidden="true"
             />
 
             <div className="cart-private-seller-content">
+
               <strong>
                 {t("cart.private_seller.title", {
-                  defaultValue: "Rynek sprzedaży przez osoby prywatne",
+                  defaultValue:
+                    "Rynek sprzedaży przez osoby prywatne",
                 })}
               </strong>
 
-          
-<div className="private-seller-disclaimer">
-  <p>
-    {t("cart.private_seller.description", {
-      defaultValue:
-        "Produkty na Kasoa.pl są sprzedawane przez osoby prywatne, a nie przez KASAWA Sp. z o.o. Kasoa.pl udostępnia platformę handlową i pośredniczy w realizacji transakcji. Ochrona konsumencka przysługująca przy zakupach od przedsiębiorców może nie mieć zastosowania do sprzedaży między osobami prywatnymi."
-    })}
-  </p>
+              <div className="private-seller-disclaimer">
 
-  <h4 style={{display:'none'}}>
-    {t("cart.private_seller.delivery_title", {
-      defaultValue: "Dostawa i odpowiedzialność Sprzedającego"
-    })}
-  </h4>
+                <p>
+                  {t("cart.private_seller.description", {
+                    defaultValue:
+                      "Produkty na Kasoa.pl są sprzedawane przez osoby prywatne, a nie przez KASAWA Sp. z o.o. Kasoa.pl udostępnia platformę handlową i pośredniczy w realizacji transakcji. Ochrona konsumencka przysługująca przy zakupach od przedsiębiorców może nie mieć zastosowania do sprzedaży między osobami prywatnymi.",
+                  })}
+                </p>
 
-  <p style={{display:'none'}}>
-    {t("cart.private_seller.delivery_disclaimer", {
-      defaultValue:
-        "Kasoa.pl organizuje odbiór kurierski w imieniu Kupującego po potwierdzeniu zamówienia przez Sprzedającego. Kupujący opłaca dostawę podczas składania zamówienia, a Kasoa.pl nie dolicza marży do kosztu usługi kurierskiej. Jeżeli Sprzedający nie przekaże Towaru kurierowi po zamówieniu odbioru, niezwrócone przez przewoźnika koszty mogą obciążać Kupującego, o ile pozwalają na to obowiązujące przepisy prawa. Kupujący może dochodzić od Sprzedającego naprawienia szkody wynikającej z niewykonania potwierdzonego zamówienia."
-    })}
-  </p>
+                <h4 style={{ display: "none" }}>
+                  {t("cart.private_seller.delivery_title", {
+                    defaultValue:
+                      "Dostawa i odpowiedzialność Sprzedającego",
+                  })}
+                </h4>
 
-  <p style={{display:'none'}}>
-    {t("cart.private_seller.pickup_disclaimer", {
-      defaultValue:
-        "W przypadku odbioru osobistego Sprzedający zobowiązuje się do udostępnienia Towaru w uzgodnionym miejscu i terminie. Jeżeli Sprzedający nie wywiąże się z tego obowiązku, może ponosić odpowiedzialność za uzasadnione i udokumentowane straty Kupującego."
-    })}
-  </p>
-</div>
+                <p style={{ display: "none" }}>
+                  {t("cart.private_seller.delivery_disclaimer", {
+                    defaultValue:
+                      "Kasoa.pl organizuje odbiór kurierski w imieniu Kupującego po potwierdzeniu zamówienia przez Sprzedającego. Kupujący opłaca dostawę podczas składania zamówienia, a Kasoa.pl nie dolicza marży do kosztu usługi kurierskiej. Jeżeli Sprzedający nie przekaże Towaru kurierowi po zamówieniu odbioru, niezwrócone przez przewoźnika koszty mogą obciążać Kupującego, o ile pozwalają na to obowiązujące przepisy prawa. Kupujący może dochodzić od Sprzedającego naprawienia szkody wynikającej z niewykonania potwierdzonego zamówienia.",
+                  })}
+                </p>
 
+                <p style={{ display: "none" }}>
+                  {t("cart.private_seller.pickup_disclaimer", {
+                    defaultValue:
+                      "W przypadku odbioru osobistego Sprzedający zobowiązuje się do udostępnienia Towaru w uzgodnionym miejscu i terminie. Jeżeli Sprzedający nie wywiąże się z tego obowiązku, może ponosić odpowiedzialność za uzasadnione i udokumentowane straty Kupującego.",
+                  })}
+                </p>
+
+              </div>
 
               <a href="/terms">
                 {t("cart.private_seller.terms_link", {
-                  defaultValue: "Zapoznaj się z regulaminem serwisu",
+                  defaultValue:
+                    "Zapoznaj się z regulaminem serwisu",
                 })}
               </a>
+
             </div>
           </div>
 
@@ -251,9 +350,10 @@ handleShippingMethodChange()
             type="button"
             className="cart-checkout-btn"
             onClick={onCheckout}
-            disabled={!cart.address}
+            disabled={checkoutDisabled}
           >
             <span>{t("cart.summary.checkout_btn")}</span>
+
             <FiArrowRight aria-hidden="true" />
           </button>
 
@@ -262,6 +362,7 @@ handleShippingMethodChange()
               {t("cart.summary.address_warning")}
             </p>
           )}
+
         </aside>
       </section>
     </main>

@@ -114,10 +114,16 @@ const Footer = () => {
 
       <div>
         <DeliveryMethods />
+
       </div>
 
-      <CopyRight />
-      <LanguageSwitcher />
+
+      <div>
+
+        <CopyRight />
+        <LanguageSwitcher />
+      </div>
+
 
       <VipRegistration
         open={vipOpen}

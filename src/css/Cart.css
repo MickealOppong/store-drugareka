@@ -66,6 +66,17 @@
   min-width: 0;
 }
 
+.cart-shipping-group + .cart-shipping-group {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.cart-free-shipping {
+  color: #68764b;
+  font-weight: 700;
+}
+
 .cart-seller-group {
   background: #ffffff;
   border-radius: 16px;

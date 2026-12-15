@@ -760,19 +760,19 @@
     }
   },
   "shipments": {
-    "confirmed": "Potwiedzone",
-    "private_person": "Osoba prywatnośc",
+    "confirmed": "Potwierdzone",
+    "private_person": "Osoba prywatna",
     "header": {
       "eyebrow": "Logistyka",
       "eyebrow_returns": "Zwroty",
-      "title": "Przesyłki Wychodzące",
-      "title_returns": "Logistyka Zwrotów Towaru",
-      "description": "Zarządzaj wysyłkami wychodzącymi, śledź statusy doręczeń i aktualizuj numery nadania.",
+      "title": "Przesyłki wychodzące",
+      "title_returns": "Logistyka zwrotów towaru",
+      "description": "Zarządzaj wysyłkami wychodzącymi, śledź statusy doręczeń i aktualizuj numery śledzenia.",
       "description_returns": "Zarządzaj przesyłkami zwrotnymi generowanymi przez kupujących w ramach procedur reklamacji."
     },
     "tabs": {
-      "outgoing": "Przesyłki Wychodzące",
-      "returns": "Paczki Zwrotne"
+      "outgoing": "Przesyłki wychodzące",
+      "returns": "Paczki zwrotne"
     },
     "toolbar": {
       "search_placeholder": "Szukaj...",
@@ -786,22 +786,36 @@
       "headers": {
         "order": "Zamówienie",
         "seller": "Sprzedawca",
-        "buyer_returning": "Kupujący (Zwracający)",
-        "address": "Adres Dostawy",
-        "return_address": "Adres Odbioru Zwrotu",
-        "tracking_number": "Numer Śledzenia",
-        "confirmation_status": "Status Potwierdzenia",
-        "size": "Rozmiar Paczki",
-        "shipped_at": "Data Nadania",
-        "shipped_at_return": "Nadano Zwrot",
-        "delivered_at": "Data Doręczenia",
-        "delivered_at_return": "Odebrano Zwrot",
+        "buyer_returning": "Kupujący (zwracający)",
+        "address": "Adres dostawy",
+        "return_address": "Adres odbioru zwrotu",
+        "shipping_cost_payer": "Koszt dostawy pokrywa",
+        "shipping_method": "Sposób dostawy",
+        "tracking_number": "Numer śledzenia",
+        "confirmation_status": "Status potwierdzenia",
+        "size": "Rozmiar paczki",
+        "shipped_at": "Data nadania",
+        "shipped_at_return": "Nadano zwrot",
+        "delivered_at": "Data doręczenia",
+        "delivered_at_return": "Odebrano zwrot",
         "status": "Status",
         "action": "Akcja"
       },
       "statuses": {
-        "confirmed": "Potwiedzone"
+        "confirmed": "Potwierdzone"
       }
+    },
+    "shipping_cost_payer": {
+      "buyer": "Kupujący",
+      "seller": "Sprzedający"
+    },
+    "shipping_method": {
+      "pickup": "Odbiór w punkcie",
+      "home_courier": "Dostawa kurierska",
+      "parcel_locker": "Paczkomat",
+      "personal_pickup": "Odbiór osobisty",
+      "seller_managed": "Wysyłka przez sprzedającego",
+      "other": "Inny sposób dostawy"
     },
     "empty": {
       "title": "Brak przesyłek wychodzących",
@@ -811,7 +825,7 @@
       "default_desc_returns": "W systemie nie zarejestrowano obecnie żadnych aktywnych zwrotów logistycznych."
     },
     "actions": {
-      "edit_hint": "Edytuj status przesyłki"
+      "edit_hint": "Edytuj dane przesyłki"
     }
   },
   "wishlist": {
@@ -988,6 +1002,9 @@
     }
   },
   "cart": {
+    "seller": {
+      "label": "Produkty od jednego sprzedawcy"
+    },
     "page": {
       "empty": {
         "title": "Twój koszyk jest pusty",
@@ -1064,6 +1081,12 @@
       "home_desc": "Kurier dostarczy przesyłkę bezpośrednio pod Twoje drzwi.",
       "personal_collection_disclaimer_title": "Odbiór osobisty — ważna informacja",
       "personal_collection_disclaimer": "Wybierając odbiór osobisty, przyjmujesz do wiadomości, że odbywa się on na Twoje własne ryzyko. KASAWA sp. z o.o., operator serwisu Kasoa.pl, nie ponosi odpowiedzialności za zdarzenia, obrażenia, utratę lub uszkodzenie mienia ani spory wynikające z odbioru osobistego lub z nim związane — w zakresie dozwolonym przez obowiązujące przepisy prawa."
+    },
+    "shipping_payer": {
+      "buyer": "Dostawa organizowana przez Kasoa.pl",
+      "seller": "Dostawa organizowana przez sprzedającego",
+      "free": "Darmowa dostawa",
+      "personal_collection": "Odbiór osobisty"
     },
     "deliveryOptions": {
       "DPD_PICKUP": "DPD Pickup",
@@ -1236,6 +1259,13 @@
           "bulky": "Przesyłka Gabarytowa (Niestandardowa)",
           "palette": "Przesyłka Paletowa (Ciężka)"
         }
+      },
+      "shipping_cost_payer": {
+        "label": "Kto pokrywa koszt dostawy?",
+        "buyer": "Kupujący",
+        "seller": "Sprzedający – darmowa dostawa",
+        "buyer_hint": "Kasoa organizuje wysyłkę. Koszt dostawy pokrywa kupujący.",
+        "seller_hint": "Samodzielnie organizujesz i opłacasz wysyłkę. Dostawa jest bezpłatna dla kupującego."
       },
       "dimension": {
         "width": "Szerokość",
@@ -1741,7 +1771,7 @@
     "banner_title": "Przygotuj przesyłkę",
     "banner_desc": "Potwierdź adres odbioru i wybierz produkty, które są gotowe do przekazania kurierowi.",
     "select_products": "Wybierz produkty",
-    "warning": "Zaznacz wszystkie produkty, które są gotowe do wysyłki.",
+    "warning": "Zaznacz wszystkie produkty, które są gotowe do wysyłki. Niezaznaczone produkty zostaną anulowane.",
     "product_label": "Produkt",
     "verified_status": "Oczekuje na potwierdzenie wysyłki",
     "fields": {
@@ -1752,6 +1782,13 @@
       "phone": "Numer telefonu",
       "country": "Kraj",
       "notes": "Dodatkowe informacje"
+    },
+    "seller_paid": {
+      "title": "Potwierdź dostępność produktów",
+      "banner_desc": "Zaznacz dostępne produkty. Samodzielnie organizujesz i opłacasz wysyłkę.",
+      "confirm_button": "Potwierdź dostępność",
+      "success_title": "Dostępność produktów została potwierdzona",
+      "success_description": "Możesz teraz przygotować produkty do wysyłki."
     },
     "placeholders": {
       "street": "np. Główna 12/4",

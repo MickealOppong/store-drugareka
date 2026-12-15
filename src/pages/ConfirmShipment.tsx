@@ -45,7 +45,7 @@ const ConfirmShipment = () => {
 
 
   const products = (response?.data ?? []) as (
-    TShipmentItemResponse & { shipmentMethod?: string }
+    TShipmentItemResponse & { shipmentMethod?: string; shippingCostPayer?: "BUYER" | "SELLER" }
   )[];
 
   const responseMessage = (response?.message ?? "").toLocaleLowerCase("pl-PL");
@@ -60,10 +60,21 @@ const ConfirmShipment = () => {
 
   const hasNoItems = !itemLoading && products.length === 0;
 
-  // All returned shipment items share the same shipment method.
-  const shipmentMethod = products[0]?.shipmentMethod;
+  const requiresPickupAddress = (item: (typeof products)[number]) =>
+    item.shippingCostPayer !== "SELLER";
 
-  const isPersonalPickup = shipmentMethod === "PERSONAL_PICKUP";
+  const allSellerPaid = products.length > 0 &&
+    products.every((item) => !requiresPickupAddress(item));
+
+  const selectedProducts = products.filter((item) =>
+    selectedItems.includes(item.shipmentId)
+  );
+
+  const requiresAddress = selectedProducts.some(requiresPickupAddress);
+  const isPersonalPickup = (selectedProducts.length ? selectedProducts : products)
+    .some((item) => requiresPickupAddress(item) && item.shipmentMethod === "PERSONAL_PICKUP");
+  const availabilityOnly = allSellerPaid ||
+    (selectedProducts.length > 0 && !requiresAddress);
 
   // Seller address form states
   const [name, setName] = useState("");
@@ -79,19 +90,20 @@ const ConfirmShipment = () => {
 
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [confirmedAvailabilityOnly, setConfirmedAvailabilityOnly] = useState(false);
 
   const handleFormSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setValidationError(null);
 
-    if (
+    if (requiresAddress && (
       !name.trim() ||
       !street.trim() ||
       !city.trim() ||
       !postalCode.trim() ||
       !phone.trim() ||
       !country.trim()
-    ) {
+    )) {
       setValidationError(
         t("confirm_shipment.errors.missing_fields")
       );
@@ -107,22 +119,24 @@ const ConfirmShipment = () => {
 
     const formData = new FormData();
 
-    const address: TAddress = {
-      street,
-      city,
-      postalCode,
-      contact: phone,
-      country,
-    };
+    if (requiresAddress) {
+      const address: TAddress = {
+        street,
+        city,
+        postalCode,
+        contact: phone,
+        country,
+      };
 
-    formData.append("pickupAddress.street", address.street);
-    formData.append("pickupAddress.city", address.city);
-    formData.append("pickupAddress.postalCode", address.postalCode);
-    formData.append("pickupAddress.country", address.country);
-    formData.append("pickupAddress.contact", address.contact);
+      formData.append("pickupAddress.street", address.street);
+      formData.append("pickupAddress.city", address.city);
+      formData.append("pickupAddress.postalCode", address.postalCode);
+      formData.append("pickupAddress.country", address.country);
+      formData.append("pickupAddress.contact", address.contact);
 
-    formData.append("comment", instructions);
-    formData.append("name", name);
+      formData.append("comment", instructions);
+      formData.append("name", name);
+    }
     formData.append("token", String(token));
     formData.append("shipmentIds", String(selectedItems));
 
@@ -132,6 +146,7 @@ const ConfirmShipment = () => {
       const result = await triggerCourierDispatch(formData).unwrap();
 
       if (result === true) {
+        setConfirmedAvailabilityOnly(!requiresAddress);
         setIsSuccess(true);
       }
     } catch (err: unknown) {
@@ -167,7 +182,7 @@ const ConfirmShipment = () => {
           <FiXCircle className="al-confirm-shipment__status-icon" />
 
           <h1>
-          {data?.message}
+            {data?.message}
           </h1>
 
           <p>
@@ -182,7 +197,7 @@ const ConfirmShipment = () => {
   }
 
   // Shipment already confirmed.
-  if (isAlreadyConfirmed) {
+  if (isAlreadyConfirmed && !isSuccess) {
     return (
       <div className="al-confirm-shipment__status-page">
         <div className="al-confirm-shipment__success">
@@ -215,17 +230,19 @@ const ConfirmShipment = () => {
 
           <h1>
             {t(
-              "confirm_shipment.success.title",
-              "Wysyłka została potwierdzona"
+              confirmedAvailabilityOnly ? "confirm_shipment.seller_paid.success_title" : "confirm_shipment.success.title",
+              confirmedAvailabilityOnly ? "Dostępność produktów została potwierdzona" : "Wysyłka została potwierdzona"
             )}
           </h1>
 
           <p>
-            {isPersonalPickup
-              ? t(
+            {confirmedAvailabilityOnly
+              ? t("confirm_shipment.seller_paid.success_description")
+              : isPersonalPickup
+                ? t(
                   "confirm_shipment.personal_pickup.success.description"
                 )
-              : t("confirm_shipment.success.description")}
+                : t("confirm_shipment.success.description")}
           </p>
         </div>
       </div>
@@ -264,7 +281,7 @@ const ConfirmShipment = () => {
       <div className="al-confirm-shipment__summary-pane">
         <h2 className="al-confirm-shipment__section-title">
           <FiBox />{" "}
-          {isPersonalPickup
+          {availabilityOnly ? t("confirm_shipment.seller_paid.title") : isPersonalPickup
             ? t("confirm_shipment.personal_pickup.title")
             : t("confirm_shipment.title_step_1")}
         </h2>
@@ -274,13 +291,13 @@ const ConfirmShipment = () => {
 
           <div>
             <h4>
-              {isPersonalPickup
+              {availabilityOnly ? t("confirm_shipment.seller_paid.title") : isPersonalPickup
                 ? t("confirm_shipment.personal_pickup.title")
                 : t("confirm_shipment.banner_title")}
             </h4>
 
             <p>
-              {isPersonalPickup
+              {availabilityOnly ? t("confirm_shipment.seller_paid.banner_desc") : isPersonalPickup
                 ? t("confirm_shipment.personal_pickup.banner_desc")
                 : t("confirm_shipment.banner_desc")}
             </p>
@@ -315,11 +332,10 @@ const ConfirmShipment = () => {
               return (
                 <div
                   key={item.shipmentId}
-                  className={`al-confirm-shipment__product-row ${
-                    isChecked
-                      ? "al-confirm-shipment__product-row--selected"
-                      : ""
-                  }`}
+                  className={`al-confirm-shipment__product-row ${isChecked
+                    ? "al-confirm-shipment__product-row--selected"
+                    : ""
+                    }`}
                   onClick={() =>
                     toggleItemSelection(item.shipmentId)
                   }
@@ -352,8 +368,8 @@ const ConfirmShipment = () => {
         <div className="al-confirm-shipment__form-pane">
 
           <h2 className="al-confirm-shipment__section-title">
-            <FiMapPin />{" "}
-            {isPersonalPickup
+            {requiresAddress ? <FiMapPin /> : <FiCheckSquare />}{" "}
+            {!requiresAddress ? t("confirm_shipment.seller_paid.title") : isPersonalPickup
               ? t("confirm_shipment.personal_pickup.address_title")
               : t("confirm_shipment.title_step_2")}
           </h2>
@@ -364,177 +380,180 @@ const ConfirmShipment = () => {
           >
             <div className="al-confirm-shipment__form-grid">
 
-              {/* Seller name */}
-              <div className="logistics-modal__field">
-                <label
-                  htmlFor="pickup-name"
-                  className="logistics-modal__label"
-                >
-                  {t("confirm_shipment.fields.sender_name")}
-                </label>
-
-                <input
-                  id="pickup-name"
-                  type="text"
-                  className="logistics-modal__input"
-                  placeholder="Jonas Czerwony"
-                  value={name}
-                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                    setName(e.target.value)
-                  }
-                  disabled={isLoading}
-                  required
-                />
-              </div>
-
-              {/* Street */}
-              <div className="logistics-modal__field">
-                <label
-                  htmlFor="pickup-street"
-                  className="logistics-modal__label"
-                >
-                  {t("confirm_shipment.fields.street")}
-                </label>
-
-                <input
-                  id="pickup-street"
-                  type="text"
-                  className="logistics-modal__input"
-                  placeholder={t(
-                    "confirm_shipment.placeholders.street"
-                  )}
-                  value={street}
-                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                    setStreet(e.target.value)
-                  }
-                  disabled={isLoading}
-                  required
-                />
-              </div>
-
-              {/* Postal code and city */}
-              <div className="al-confirm-shipment__form-row">
-
+              {requiresAddress && (<>
+                {/* Seller name */}
                 <div className="logistics-modal__field">
                   <label
-                    htmlFor="pickup-postal"
+                    htmlFor="pickup-name"
                     className="logistics-modal__label"
                   >
-                    {t("confirm_shipment.fields.postal_code")}
+                    {t("confirm_shipment.fields.sender_name")}
                   </label>
 
                   <input
-                    id="pickup-postal"
+                    id="pickup-name"
+                    type="text"
+                    className="logistics-modal__input"
+                    placeholder="Jonas Czerwony"
+                    value={name}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                      setName(e.target.value)
+                    }
+                    disabled={isLoading}
+                    required
+                  />
+                </div>
+
+                {/* Street */}
+                <div className="logistics-modal__field">
+                  <label
+                    htmlFor="pickup-street"
+                    className="logistics-modal__label"
+                  >
+                    {t("confirm_shipment.fields.street")}
+                  </label>
+
+                  <input
+                    id="pickup-street"
                     type="text"
                     className="logistics-modal__input"
                     placeholder={t(
-                      "confirm_shipment.placeholders.postal_code"
+                      "confirm_shipment.placeholders.street"
                     )}
-                    value={postalCode}
+                    value={street}
                     onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      setPostalCode(e.target.value)
+                      setStreet(e.target.value)
                     }
                     disabled={isLoading}
                     required
                   />
                 </div>
 
+                {/* Postal code and city */}
+                <div className="al-confirm-shipment__form-row">
+
+                  <div className="logistics-modal__field">
+                    <label
+                      htmlFor="pickup-postal"
+                      className="logistics-modal__label"
+                    >
+                      {t("confirm_shipment.fields.postal_code")}
+                    </label>
+
+                    <input
+                      id="pickup-postal"
+                      type="text"
+                      className="logistics-modal__input"
+                      placeholder={t(
+                        "confirm_shipment.placeholders.postal_code"
+                      )}
+                      value={postalCode}
+                      onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                        setPostalCode(e.target.value)
+                      }
+                      disabled={isLoading}
+                      required
+                    />
+                  </div>
+
+                  <div className="logistics-modal__field">
+                    <label
+                      htmlFor="pickup-city"
+                      className="logistics-modal__label"
+                    >
+                      {t("confirm_shipment.fields.city")}
+                    </label>
+
+                    <input
+                      id="pickup-city"
+                      type="text"
+                      className="logistics-modal__input"
+                      placeholder={t(
+                        "confirm_shipment.placeholders.city"
+                      )}
+                      value={city}
+                      onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                        setCity(e.target.value)
+                      }
+                      disabled={isLoading}
+                      required
+                    />
+                  </div>
+                </div>
+
+                {/* Phone and country */}
+                <div className="al-confirm-shipment__form-row">
+
+                  <div className="logistics-modal__field">
+                    <label
+                      htmlFor="pickup-phone"
+                      className="logistics-modal__label"
+                    >
+                      {t("confirm_shipment.fields.phone")}
+                    </label>
+
+                    <input
+                      id="pickup-phone"
+                      type="tel"
+                      className="logistics-modal__input"
+                      placeholder={t(
+                        "confirm_shipment.placeholders.phone"
+                      )}
+                      value={phone}
+                      onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                        setPhone(e.target.value)
+                      }
+                      disabled={isLoading}
+                      required
+                    />
+                  </div>
+
+                  <div className="logistics-modal__field">
+                    <label
+                      htmlFor="country"
+                      className="logistics-modal__label"
+                    >
+                      {t("confirm_shipment.fields.country")}
+                    </label>
+
+                    <input
+                      id="country"
+                      type="text"
+                      className="logistics-modal__input"
+                      placeholder="Poland"
+                      value={country}
+                      onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                        setCountry(e.target.value)
+                      }
+                      disabled={isLoading}
+                      required
+                    />
+                  </div>
+                </div>
+
+                {/* Additional instructions */}
                 <div className="logistics-modal__field">
                   <label
-                    htmlFor="pickup-city"
+                    htmlFor="pickup-notes"
                     className="logistics-modal__label"
                   >
-                    {t("confirm_shipment.fields.city")}
+                    {t("confirm_shipment.fields.notes")}
                   </label>
 
-                  <input
-                    id="pickup-city"
-                    type="text"
-                    className="logistics-modal__input"
-                    placeholder={t(
-                      "confirm_shipment.placeholders.city"
-                    )}
-                    value={city}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      setCity(e.target.value)
+                  <textarea
+                    id="pickup-notes"
+                    className="logistics-modal__textarea"
+                    rows={3}
+                    placeholder="np. I piętro, jest winda towarowa..."
+                    value={instructions}
+                    onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
+                      setInstructions(e.target.value)
                     }
                     disabled={isLoading}
-                    required
-                  />
-                </div>
-              </div>
-
-              {/* Phone and country */}
-              <div className="al-confirm-shipment__form-row">
-
-                <div className="logistics-modal__field">
-                  <label
-                    htmlFor="pickup-phone"
-                    className="logistics-modal__label"
-                  >
-                    {t("confirm_shipment.fields.phone")}
-                  </label>
-
-                  <input
-                    id="pickup-phone"
-                    type="tel"
-                    className="logistics-modal__input"
-                    placeholder={t(
-                      "confirm_shipment.placeholders.phone"
-                    )}
-                    value={phone}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      setPhone(e.target.value)
-                    }
-                    disabled={isLoading}
-                    required
                   />
                 </div>
 
-                <div className="logistics-modal__field">
-                  <label
-                    htmlFor="country"
-                    className="logistics-modal__label"
-                  >
-                    {t("confirm_shipment.fields.country")}
-                  </label>
-
-                  <input
-                    id="country"
-                    type="text"
-                    className="logistics-modal__input"
-                    placeholder="Poland"
-                    value={country}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      setCountry(e.target.value)
-                    }
-                    disabled={isLoading}
-                    required
-                  />
-                </div>
-              </div>
-
-              {/* Additional instructions */}
-              <div className="logistics-modal__field">
-                <label
-                  htmlFor="pickup-notes"
-                  className="logistics-modal__label"
-                >
-                  {t("confirm_shipment.fields.notes")}
-                </label>
-
-                <textarea
-                  id="pickup-notes"
-                  className="logistics-modal__textarea"
-                  rows={3}
-                  placeholder="np. I piętro, jest winda towarowa..."
-                  value={instructions}
-                  onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
-                    setInstructions(e.target.value)
-                  }
-                  disabled={isLoading}
-                />
-              </div>
+              </>)}
 
               {/* Validation and server errors */}
               {(validationError || error) && (
@@ -556,14 +575,14 @@ const ConfirmShipment = () => {
                 className="cart-address-save-btn al-confirm-shipment__submit-btn"
                 disabled={isLoading || selectedItems.length === 0}
               >
-                {isPersonalPickup ? <FiMapPin /> : <FiTruck />}
+                {!requiresAddress ? <FiCheckSquare /> : isPersonalPickup ? <FiMapPin /> : <FiTruck />}
 
                 <span>
-                  {isPersonalPickup
+                  {!requiresAddress ? t("confirm_shipment.seller_paid.confirm_button") : isPersonalPickup
                     ? t(
-                        "confirm_shipment.personal_pickup.confirm_button",
-                        "Potwierdź adres odbioru"
-                      )
+                      "confirm_shipment.personal_pickup.confirm_button",
+                      "Potwierdź adres odbioru"
+                    )
                     : t("confirm_shipment.buttons.submit_ready")}
                 </span>
               </button>

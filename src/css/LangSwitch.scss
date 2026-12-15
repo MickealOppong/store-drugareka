@@ -6,8 +6,7 @@
 // ==========================================================================
 
 .language-component-wrapper {
-  position: fixed;
-  bottom: 0;
+
   display: inline-flex;
   align-items: center;
   font-family: var.$font-sans;
@@ -32,7 +31,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    
+
     // Explicit sizing for clean tap-target square ratios
     min-width: 38px;
     height: 32px;
@@ -40,14 +39,14 @@
     border: none;
     background: transparent;
     border-radius: 20px;
-    
+
     // Typography properties
     font-family: var.$font-sans;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.03em;
     color: var.$color-text-muted;
-    
+
     cursor: pointer;
     user-select: none;
     transition: var.$transition-default;
@@ -81,7 +80,7 @@
   border: 1px dashed var.$color-border;
   border-radius: 6px;
   box-sizing: border-box;
-  
+
   // Typography properties
   font-size: 0.8rem;
   font-weight: 500;

@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-    FiCornerDownLeft,
-    FiEdit,
-    FiSearch,
-    FiTruck,
+  FiCornerDownLeft,
+  FiEdit,
+  FiSearch,
+  FiTruck,
 } from "react-icons/fi";
 import { useSearchParams } from "react-router-dom";
 
@@ -24,17 +24,17 @@ const AdminShipments = () => {
    */
 
   // Extract existing parameters with safe fallback lookups from localStorage strings
-const activeTab = searchParams.get("type") || localStorage.getItem("tab") || "ACTUAL";
-const activePage = searchParams.get("page") || "1";
+  const activeTab = searchParams.get("type") || localStorage.getItem("tab") || "ACTUAL";
+  const activePage = searchParams.get("page") || "1";
 
-useEffect(() => {
-  if (!searchParams.has("type") || !searchParams.has("page")) {
-    setSearchParamsState({
-      type: activeTab,
-      page: activePage
-    }, { replace: true }); 
-  }
-}, [searchParams, setSearchParamsState, activeTab, activePage]);
+  useEffect(() => {
+    if (!searchParams.has("type") || !searchParams.has("page")) {
+      setSearchParamsState({
+        type: activeTab,
+        page: activePage
+      }, { replace: true });
+    }
+  }, [searchParams, setSearchParamsState, activeTab, activePage]);
 
 
 
@@ -61,7 +61,7 @@ useEffect(() => {
     });
 
     setSearch("");
-        localStorage.setItem('tab',type)
+    localStorage.setItem('tab', type)
   };
 
   /**
@@ -76,17 +76,17 @@ useEffect(() => {
     page,
     size: 5,
     type: activeTab,
-    query:search
-  },{refetchOnMountOrArgChange:true});
+    query: search
+  }, { refetchOnMountOrArgChange: true });
 
-  
+
 
   /**
    * Shipment list.
    */
   const shipments = (data?.shipments as TShipment[]) || [];
 
-  
+
   /**
    * Search by delivery address.
    */
@@ -143,31 +143,29 @@ useEffect(() => {
         {/* OUTGOING */}
         <button
           type="button"
-          className={`panel-view__switch-btn ${
-            activeTab === "ACTUAL"
-              ? "panel-view__switch-btn--active"
-              : ""
-          }`}
+          className={`panel-view__switch-btn ${activeTab === "ACTUAL"
+            ? "panel-view__switch-btn--active"
+            : ""
+            }`}
 
           onClick={() => handleTabChange("ACTUAL")}
         >
           <FiTruck />
-        {t('shipments.tabs.outgoing')}
+          {t('shipments.tabs.outgoing')}
         </button>
 
         {/* RETURNS */}
         <button
           type="button"
-          className={`panel-view__switch-btn ${
-            activeTab === "RETURN"
-              ? "panel-view__switch-btn--active"
-              : ""
-          }`}
+          className={`panel-view__switch-btn ${activeTab === "RETURN"
+            ? "panel-view__switch-btn--active"
+            : ""
+            }`}
 
           onClick={() => handleTabChange("RETURN")}
         >
           <FiCornerDownLeft />
-        {t('shipments.tabs.returns')}
+          {t('shipments.tabs.returns')}
         </button>
       </div>
 
@@ -227,8 +225,8 @@ useEffect(() => {
               {search
                 ? t("shipments.empty.search_desc")
                 : activeTab === "ACTUAL"
-                ? t("shipments.empty.default_desc")
-                : "W systemie nie zarejestrowano obecnie żadnych aktywnych zwrotów logistycznych."}
+                  ? t("shipments.empty.default_desc")
+                  : "W systemie nie zarejestrowano obecnie żadnych aktywnych zwrotów logistycznych."}
             </p>
           </div>
         ) : (
@@ -250,6 +248,14 @@ useEffect(() => {
                     {activeTab === "ACTUAL"
                       ? t("shipments.table.headers.address")
                       : "Adres Odbioru Zwrotu"}
+                  </th>
+
+                  <th>
+                    {t("shipments.table.headers.shipping_cost_payer")}
+                  </th>
+
+                  <th>
+                    {t("shipments.table.headers.shipping_method")}
                   </th>
 
                   <th>
@@ -295,8 +301,16 @@ useEffect(() => {
               <tbody>
                 {filteredList.map((item) => {
                   const normalizedStatusClass =
-                     item.status?.toLowerCase()
-                      .replace(/_/g, "-")|| "";
+                    item.status?.toLowerCase()
+                      .replace(/_/g, "-") || "";
+
+                  const shippingCostPayer =
+                    item.shippingCostPayer?.trim().toUpperCase() || "";
+                  const shippingMethod =
+                    item.shippingMethod?.trim().toLowerCase() || "";
+                  const isPersonalPickup = shippingMethod === "personal_pickup";
+                  const isSellerManaged = activeTab === "ACTUAL" &&
+                    shippingCostPayer === "SELLER" && !isPersonalPickup;
 
                   return (
                     <tr key={item.id}>
@@ -310,7 +324,7 @@ useEffect(() => {
                       {/* SELLER / BUYER */}
                       <td>
                         <span className="data-table__text text-muted">
-                         {item.seller}
+                          {item.seller}
                         </span>
                       </td>
 
@@ -321,6 +335,30 @@ useEffect(() => {
                         </span>
                       </td>
 
+                      {/* SHIPPING COST PAYER */}
+                      <td>
+                        <span className="data-table__text data-table__text--wrap">
+                          {isPersonalPickup || !shippingCostPayer
+                            ? "-"
+                            : t(`shipments.shipping_cost_payer.${shippingCostPayer.toLowerCase()}`, {
+                              defaultValue: shippingCostPayer,
+                            })}
+                        </span>
+                      </td>
+
+                      {/* SHIPPING METHOD */}
+                      <td>
+                        <span className="data-table__text data-table__text--wrap">
+                          {isSellerManaged
+                            ? t("shipments.shipping_method.seller_managed")
+                            : shippingMethod
+                              ? t(`shipments.shipping_method.${shippingMethod}`, {
+                                defaultValue: item.shippingMethod,
+                              })
+                              : "-"}
+                        </span>
+                      </td>
+
                       {/* TRACKING NUMBER */}
                       <td>
                         <span className="data-table__text data-table__text--wrap">
@@ -328,22 +366,22 @@ useEffect(() => {
                         </span>
                       </td>
 
-                        {/* CONFIRMATION STATUS*/}
+                      {/* CONFIRMATION STATUS*/}
                       <td>
                         <span className="data-table__text data-table__text--wrap">
-                      {t(
-                            `shipments.${item?.confirmationStatus?.toLowerCase()}`,"-"
+                          {t(
+                            `shipments.${item?.confirmationStatus?.toLowerCase()}`, "-"
                           )}
                         </span>
                       </td>
 
-                        {/* ITEM SIZE*/}
+                      {/* ITEM SIZE*/}
                       <td>
-                       {
-                        item.itemSize && <span className="data-table__text data-table__text--wrap">
-                           {t(`add_listing.fields.cargo_sizes.item_size.${item.itemSize.toLowerCase()}`)}
-                        </span>
-                       }
+                        {
+                          item.itemSize && <span className="data-table__text data-table__text--wrap">
+                            {t(`add_listing.fields.cargo_sizes.item_size.${item.itemSize.toLowerCase()}`)}
+                          </span>
+                        }
                       </td>
 
                       {/* SHIPPED AT */}
@@ -351,8 +389,8 @@ useEffect(() => {
                         <span className="data-table__text text-muted">
                           {item.shippedAt
                             ? new Date(
-                                item.shippedAt
-                              ).toLocaleDateString("pl-PL")
+                              item.shippedAt
+                            ).toLocaleDateString("pl-PL")
                             : "-"}
                         </span>
                       </td>
@@ -362,8 +400,8 @@ useEffect(() => {
                         <span className="data-table__text text-muted">
                           {item.deliveredAt
                             ? new Date(
-                                item.deliveredAt
-                              ).toLocaleDateString("pl-PL")
+                              item.deliveredAt
+                            ).toLocaleDateString("pl-PL")
                             : "-"}
                         </span>
                       </td>
@@ -380,21 +418,21 @@ useEffect(() => {
                       </td>
 
                       {/* ACTION */}
-                       <td>
-                          <button
-                            type="button"
-                            className="data-table__action-link"
- 
-                            title={t(
-                              "shipments.actions.edit_hint"
-                            )}
-                            onClick={() =>
-                              openStatusModal(item)
-                            }
-                          >
-                            <FiEdit />
-                          </button>
-                        </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="data-table__action-link"
+
+                          title={t(
+                            "shipments.actions.edit_hint"
+                          )}
+                          onClick={() =>
+                            openStatusModal(item)
+                          }
+                        >
+                          <FiEdit />
+                        </button>
+                      </td>
                     </tr>
                   );
                 })}
@@ -414,7 +452,7 @@ useEffect(() => {
           onSaveSuccess={() => {
             closeStatusModal();
             refetch();
-          } } type={activeTab}        />
+          }} type={activeTab} />
       )}
     </main>
   );

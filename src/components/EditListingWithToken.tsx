@@ -52,8 +52,8 @@ const EditListingWithToken = () => {
   const { data: conditions } = useGetAllConditionsQuery();
   //listings
   const [getListing] = useLazyGetListingQuery();
-  const[isCollectAvailable,setIsCollectAvailable] =useState<boolean>(false)
-    const [collectionCity, setCollectionCity] = useState("");
+  const [isCollectAvailable, setIsCollectAvailable] = useState<boolean>(false)
+  const [collectionCity, setCollectionCity] = useState("");
 
   const [category, setCategory] = useState<{ name: string; path: string }>({
     name: "",
@@ -66,7 +66,7 @@ const EditListingWithToken = () => {
    */
   const { data: brands = [] } = useGetBrandsQuery();
 
-  
+
 
   /**
    *
@@ -76,7 +76,7 @@ const EditListingWithToken = () => {
 
   async function fetchListing() {
     const response = await getListing(parseInt(listingId as string));
-    
+
     const listing = response.data as TListTrans;
 
     const mediaObj: TFile[] = await Promise.all(
@@ -125,8 +125,9 @@ const EditListingWithToken = () => {
       quantity: String(listing.quantity),
       shippingMethod: listing.shippingMethod,
       itemSize: listing.itemSize,
+      shippingCostPayer: listing.shippingCostPayer ?? "BUYER",
       model: listing.model,
-      collectionCity:'',
+      collectionCity: '',
       itemNumber: listing.itemNumber,
       width: String(listing.width),
       height: String(listing.height),
@@ -135,11 +136,11 @@ const EditListingWithToken = () => {
     });
 
     setIsCollectAvailable(Boolean(listing.personalCollectionAvailable))
-    setCollectionCity(listing.collectionCity?listing.collectionCity:'')
+    setCollectionCity(listing.collectionCity ? listing.collectionCity : '')
     setCategory(listing.category);
   }
 
-  
+
 
   useEffect(() => {
     fetchListing();
@@ -177,6 +178,7 @@ const EditListingWithToken = () => {
     imageSortOrder: [],
     shippingMethod: "",
     itemSize: "",
+    shippingCostPayer: "BUYER",
     yearMade: "",
     model: "",
     minPrice: "",
@@ -184,8 +186,8 @@ const EditListingWithToken = () => {
     width: "",
     height: "",
     depth: "",
-       personalCollectionAvailable: false,
-      collectionCity: ''
+    personalCollectionAvailable: false,
+    collectionCity: ''
   });
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -299,7 +301,7 @@ const EditListingWithToken = () => {
   };
 
 
-  
+
 
   /**
    *  FORM SUBMIT
@@ -337,6 +339,7 @@ const EditListingWithToken = () => {
     dataToSend.append("minPrice", productData.minPrice || "0.00");
     dataToSend.append("sku", productData.sku);
     dataToSend.append("itemSize", productData.itemSize);
+    dataToSend.append("shippingCostPayer", productData.shippingCostPayer);
     dataToSend.append("productionYear", productData.yearMade);
     dataToSend.append("model", productData.model);
     dataToSend.append("itemNumber", productData.itemNumber);
@@ -346,7 +349,7 @@ const EditListingWithToken = () => {
     dataToSend.append("personalCollectionAvailable",
       String(isCollectAvailable),
     );
-    dataToSend.append('token',String(localStorage.getItem('update-token')))
+    dataToSend.append('token', String(localStorage.getItem('update-token')))
     dataToSend.append(
       "collectionCity",
       collectionCity
@@ -357,14 +360,14 @@ const EditListingWithToken = () => {
       dataToSend.append("imageSortOrder", String(index));
     });
 
-   // console.log(Object.fromEntries(dataToSend));
+    // console.log(Object.fromEntries(dataToSend));
 
     try {
-      const response = await editLisitng(dataToSend);     
-      
-      if (response?.data==true) {
+      const response = await editLisitng(dataToSend);
+
+      if (response?.data == true) {
         localStorage.removeItem('update-token')
-           navigate("/shop");
+        navigate("/shop");
       }
 
       if (response.error) {
@@ -396,20 +399,20 @@ const EditListingWithToken = () => {
           setError(errors.join("\n"));
         }
       }
-    } catch (error: any) {}
+    } catch (error: any) { }
   };
 
   const handleCategoryChange = (category: string, path: string) => {
     setCategory({ name: category, path });
   };
 
-      const handleCityChange = (city:string,region:String) => {
+  const handleCityChange = (city: string, region: String) => {
     setCollectionCity(`${city},${region}`)
   };
 
 
-  const token =         localStorage.getItem('update-token')
-  if(!token){
+  const token = localStorage.getItem('update-token')
+  if (!token) {
     navigate('/shop')
   }
 
@@ -438,7 +441,7 @@ const EditListingWithToken = () => {
             type="button"
             className="add-product__draft-btn"
             onClick={() => handleButtonClick("DRAFT")}
-                      disabled={isCompressing}
+            disabled={isCompressing}
           >
             {t("add_listing.header.actions.save_draft")}
           </button>
@@ -448,7 +451,7 @@ const EditListingWithToken = () => {
             form="add-product-form"
             className="add-product__publish-btn"
             onClick={() => handleButtonClick("PUBLISH")}
-                      disabled={isCompressing}
+            disabled={isCompressing}
           >
             {t("add_listing.header.actions.publish")}
           </button>
@@ -665,15 +668,15 @@ const EditListingWithToken = () => {
                     <span className="form-field__hint">
                       {t("add_listing.fields.description.hint")}
                     </span>
-                        <div className="description-guidance">
-                        <strong>{t("add_listing.fields.description.measurement_tips.title")}</strong>
-                        <ul>
-                          <li>{t("add_listing.fields.description.measurement_tips.items.tip_1")}</li>
-                          <li>{t("add_listing.fields.description.measurement_tips.items.tip_2")}</li>
-                          <li>{t("add_listing.fields.description.measurement_tips.items.tip_3")}</li>
-                          <li>{t("add_listing.fields.description.measurement_tips.items.tip_4")}</li>
-                        </ul>
-                      </div>
+                    <div className="description-guidance">
+                      <strong>{t("add_listing.fields.description.measurement_tips.title")}</strong>
+                      <ul>
+                        <li>{t("add_listing.fields.description.measurement_tips.items.tip_1")}</li>
+                        <li>{t("add_listing.fields.description.measurement_tips.items.tip_2")}</li>
+                        <li>{t("add_listing.fields.description.measurement_tips.items.tip_3")}</li>
+                        <li>{t("add_listing.fields.description.measurement_tips.items.tip_4")}</li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -797,18 +800,42 @@ const EditListingWithToken = () => {
                       name="personalCollectionAvailable"
                       type="checkbox"
                       checked={isCollectAvailable}
-                      onChange={(e)=>setIsCollectAvailable(e.target.checked)}
+                      onChange={(e) => setIsCollectAvailable(e.target.checked)}
                     />
-                   <span>{t("add_listing.fields.shipping_info.personal_collection.header")}</span>
+                    <span>{t("add_listing.fields.shipping_info.personal_collection.header")}</span>
                   </label>
                   <small>
-                                    {t("add_listing.fields.shipping_info.personal_collection.sub_header")}
+                    {t("add_listing.fields.shipping_info.personal_collection.sub_header")}
                   </small>
                 </div>
 
-                 {isCollectAvailable && (
-                 <CityDropdownSelect name={"collectionCity"} value={collectionCity.split(",")[0]} onChange={handleCityChange}/>
+                {isCollectAvailable && (
+                  <CityDropdownSelect name={"collectionCity"} value={collectionCity.split(",")[0]} onChange={handleCityChange} />
                 )}
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="shippingCostPayer">
+                  {t("add_listing.fields.shipping_cost_payer.label")}
+                </label>
+                <select
+                  id="shippingCostPayer"
+                  name="shippingCostPayer"
+                  value={formData.shippingCostPayer}
+                  onChange={handleSelectChange}
+                >
+                  <option value="BUYER">
+                    {t("add_listing.fields.shipping_cost_payer.buyer")}
+                  </option>
+                  <option value="SELLER">
+                    {t("add_listing.fields.shipping_cost_payer.seller")}
+                  </option>
+                </select>
+                <span className="form-field__hint">
+                  {t(formData.shippingCostPayer === "SELLER"
+                    ? "add_listing.fields.shipping_cost_payer.seller_hint"
+                    : "add_listing.fields.shipping_cost_payer.buyer_hint")}
+                </span>
               </div>
 
               {/** ITEM SIZE */}
