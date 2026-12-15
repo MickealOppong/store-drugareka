@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import "../css/Footer.css";
@@ -14,6 +14,20 @@ import VipRegistration from "./VipRegistration";
 const Footer = () => {
   const { t } = useTranslation();
   const [vipOpen, setVipOpen] = useState(false);
+
+  useEffect(() => {
+    const vipShown = sessionStorage.getItem("vip_dialog_shown");
+
+    if (vipShown) return;
+
+    const timer = window.setTimeout(() => {
+      setVipOpen(true);
+      sessionStorage.setItem("vip_dialog_shown", "true");
+    }, 3000);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
 
   return (
     <footer className="landing-footer">
