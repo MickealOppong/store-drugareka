@@ -16,24 +16,24 @@ const UserView = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [deletingId, setDeletingId] = useState<number | null>(null);
-    const [searchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
-   const page = parseInt(searchParams.get("page") || "1");
+  const page = parseInt(searchParams.get("page") || "1");
 
 
   // RTK API query lazy hooks
- const{data,isLoading}= useGetAllUsersQuery({page,size:20})
+  const { data, isLoading } = useGetAllUsersQuery({ page, size: 20 })
 
   const [deleteUser] = useDeleteUserMutation();
 
-const users = data?.userList ||[];
+  const users = data?.userList || [];
 
   /*
    * Delete User account target mapping action row handler
    */
   const handleDelete = async (user: TUserDto) => {
     const confirmed = window.confirm(
-      `Czy na pewno chcesz usunąć użytkownika ID: "${user.userId}"?`,
+      `Czy na pewno chcesz usunąć użytkownika ID: "${user.userId}"?`
     );
 
     if (!confirmed) {
@@ -45,14 +45,35 @@ const users = data?.userList ||[];
     setError("");
 
     try {
-      const response: any = await deleteUser(user.userId);
-     
-      if (response?.error) {
-        setError("Ups, nie udało się usunąć wybranego użytkownika.");
+      const response = await deleteUser(user.userId).unwrap();
+
+      // Handle errors returned inside ResponseDto
+      if (response?.httpStatus >= 400) {
+        setError(
+          response.message ||
+          "Nie udało się usunąć użytkownika."
+        );
+        return;
       }
-    } catch (err) {
-      console.error("Exception occurred during user deletion flow:", err);
-      setError("Wystąpił nieoczekiwany błąd podczas modyfikacji bazy danych.");
+
+    } catch (err: unknown) {
+      console.error("User deletion failed:", err);
+
+      const apiError = err as {
+        status?: number | string;
+        data?: {
+          message?: string;
+          httpStatus?: number;
+        };
+        message?: string;
+      };
+
+      setError(
+        apiError.data?.message ||
+        apiError.message ||
+        "Wystąpił błąd podczas usuwania użytkownika."
+      );
+
     } finally {
       setLoading(false);
       setDeletingId(null);
@@ -67,9 +88,9 @@ const users = data?.userList ||[];
       user.firstName?.toLowerCase().includes(search.toLowerCase()) ||
       user.lastName?.toLowerCase().includes(search.toLowerCase())
   );
-if(isLoading){
-  return <Loading/>
-}
+  if (isLoading) {
+    return <Loading />
+  }
   return (
     <main className="panel-view">
       {/* =====================================================
@@ -88,7 +109,7 @@ if(isLoading){
           style={{ display: "flex", gap: "0.5rem", padding: "0 1rem", width: "auto", minWidth: "150px", height: "40px", backgroundColor: "#66704A", color: "#ffffff", borderColor: "#66704A", borderRadius: "12px", textDecoration: "none", fontWeight: 600, fontSize: "14px" }}
         >
           <FiPlus />
-         Add user
+          Add user
         </Link>
       </header>
 
@@ -227,15 +248,15 @@ if(isLoading){
         )}
       </section>
       {/* LOCALIZED PACING HOOKS */}
-            {data && (
-              <Pagination
-              accumulated={data.accumulatedItems}
-                page={page}
-                totalPage={data.totalPages}
-                size={data.pageSize}
-                totalElements={data?.totalElements}
-              />
-            )}
+      {data && (
+        <Pagination
+          accumulated={data.accumulatedItems}
+          page={page}
+          totalPage={data.totalPages}
+          size={data.pageSize}
+          totalElements={data?.totalElements}
+        />
+      )}
     </main>
   );
 };
