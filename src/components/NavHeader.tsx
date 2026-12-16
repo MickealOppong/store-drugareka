@@ -1,3 +1,4 @@
+import { trackEvent } from "../util/analytics";
 import { useTranslation } from "react-i18next";
 import { FiHeart, FiShoppingBag, FiUser } from "react-icons/fi";
 import { useDispatch } from "react-redux";
@@ -89,7 +90,7 @@ const NavHeader = () => {
           </NavLink>
           
           <NavLink 
-            to="/sell" 
+            to="/sell" onClick={() => trackEvent("sell_clicked")} 
             className={({ isActive }) => 
               `nav-header__nav-link nav-header__nav-link--sell ${isActive ? "nav-header__nav-link--active" : ""}`
             }

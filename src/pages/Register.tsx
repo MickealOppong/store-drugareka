@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from "react";
+import { useRef, useState, type ChangeEvent } from "react";
 import {
   FiArrowRight,
   FiCalendar,
@@ -18,6 +18,7 @@ import type { TValidationErrors } from "../types/TVallidationErrors";
 import { trackEvent } from "../util/analytics";
 
 const Register = () => {
+  const registrationStarted = useRef(false);
   const [register] = useAddUserMutation();
   const navigate = useNavigate();
   const location = useLocation();
@@ -207,7 +208,12 @@ const Register = () => {
             <p>{t("REGISTER_PAGE.SUBTITLE")}</p>
           </div>
 
-          <form onSubmit={handleFormSubmit}>
+          <form onSubmit={handleFormSubmit} onFocusCapture={() => {
+            if (!registrationStarted.current) {
+              registrationStarted.current = true;
+              trackEvent("registration_started");
+            }
+          }}>
             <div className="register-form-row">
               {/* FIRST NAME */}
               <div>

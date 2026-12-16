@@ -76,7 +76,8 @@
       "join_vip": "Dołącz do VIP",
       "link_contact": "Kontakt",
       "terms": "Regulamin",
-      "privacy": "Polityka prywatności"
+      "privacy": "Polityka prywatności",
+      "cookie_settings": "Ustawienia plików cookie"
     }
   },
   "delivery_methods": {
@@ -1831,11 +1832,26 @@
     }
   },
   "cookie_banner": {
-    "title": "Szanujemy Twoją Prywatność",
-    "description": "Kasoa.pl wykorzystuje niezbędne pliki cookie do obsługi logowania i koszyka. Za Twoją zgodą korzystamy również z Google Analytics do analizy ruchu oraz TikTok Pixel do pomiaru skuteczności reklam. Możesz zaakceptować wszystkie pliki cookie lub wybrać tylko niezbędne. Swoją decyzję możesz zmienić w ustawieniach plików cookie.",
-    "btn_reject": "Tylko Niezbędne",
-    "btn_accept": "Zaakceptuj Wszystkie",
-    "settings": "Ustawienia plików cookie"
+    "title": "Zanim zaczniesz zakupy",
+    "description": "Kasoa.pl wykorzystuje niezbędne pliki cookie, aby zapewnić prawidłowe działanie serwisu. Korzystamy również ze zbiorczych statystyk w celu ulepszania naszych usług. Za Twoją zgodą korzystamy z dodatkowych technologii analitycznych i marketingowych, aby analizować ruch i mierzyć skuteczność reklam. Możesz zmienić swoje preferencje w dowolnym momencie.",
+    "settings_title": "Ustawienia plików cookie",
+    "btn_accept": "Akceptuj wszystkie",
+    "btn_reject": "Tylko niezbędne pliki cookie",
+    "btn_settings": "Ustawienia plików cookie",
+    "btn_save": "Zapisz preferencje",
+    "btn_back": "Wróć",
+    "essential": {
+      "title": "Niezbędne",
+      "description": "Zapewniają prawidłowe działanie serwisu, logowanie, bezpieczeństwo i obsługę koszyka."
+    },
+    "performance": {
+      "title": "Analityczne",
+      "description": "Google Analytics pomaga nam analizować korzystanie z serwisu i poprawiać komfort użytkowników."
+    },
+    "marketing": {
+      "title": "Marketingowe",
+      "description": "TikTok Pixel i inne technologie reklamowe pomagają mierzyć skuteczność kampanii marketingowych."
+    }
   },
   "address_modal": {
     "title": "Wymagany Adres Wysyłki",

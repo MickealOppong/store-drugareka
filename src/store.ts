@@ -6,6 +6,7 @@ import userSlice from "./features/slice/userSlice";
 import utilSlice from "./features/slice/utilSlice";
 
 import { adminApi } from "./features/api/adminApi";
+import { analyticsApi } from "./features/api/analyticsApi";
 import { cartApi } from "./features/api/cartApi";
 import { checkoutApi } from "./features/api/checkoutApi";
 import { itemApi } from "./features/api/itemApi";
@@ -31,6 +32,7 @@ export const store = configureStore({
     [storeApi.reducerPath]: storeApi.reducer,
     [transApi.reducerPath]: transApi.reducer,
     [userApi.reducerPath]: userApi.reducer,
+    [analyticsApi.reducerPath]: analyticsApi.reducer,
   },
   middleware: (getDefaultMiddleware) => {
     return getDefaultMiddleware({
@@ -45,10 +47,11 @@ export const store = configureStore({
       itemApi.middleware,
       cartApi.middleware,
       sellerApi.middleware,
-      adminApi.middleware
+      adminApi.middleware,
+      analyticsApi.middleware
     ]);
   },
-  
+
 });
 
 setupListeners(store.dispatch);

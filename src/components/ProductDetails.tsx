@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AiOutlineSafety } from "react-icons/ai";
 import {
@@ -20,6 +20,7 @@ import {
   useParams,
   useSearchParams,
 } from "react-router-dom";
+import { trackEvent } from "../util/analytics";
 
 import defImage from "../assets/default.jpeg";
 import "../css/ProductDetails.css";
@@ -97,7 +98,7 @@ const ProductDetails = () => {
   const isWishlisted = wishlists.includes(String(slug));
 
   // Product.
-  const { data: product, isLoading: productLoading } = useGetListingBySlugQuery(
+  const { data: product, currentData: currentProduct, isLoading: productLoading } = useGetListingBySlugQuery(
     { slug: String(slug), id: parseInt(String(listingId)) },
   );
 
@@ -170,6 +171,16 @@ const ProductDetails = () => {
     }
   };
 
+  // Product analytics.
+  const viewedListingRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const id = currentProduct?.listingId;
+    if (!id || viewedListingRef.current === id) return;
+
+    viewedListingRef.current = id;
+    trackEvent("product_viewed", { listingId: id });
+  }, [currentProduct?.listingId]);
 
   // Buy at the displayed price.
   // Connect this to your existing cart/checkout implementation.
@@ -179,7 +190,7 @@ const ProductDetails = () => {
       return;
     }
 
-    //if (isCheckoutLoading) return;
+    if (isCheckoutLoading) return;
 
     setError(null);
     setIsCheckoutLoading(true);
@@ -193,6 +204,7 @@ const ProductDetails = () => {
         throw new Error("Checkout URL not returned");
       }
 
+      trackEvent("checkout_started", { listingId });
       window.location.assign(checkoutURL);
       setIsCheckoutLoading(false);
     } catch (err) {

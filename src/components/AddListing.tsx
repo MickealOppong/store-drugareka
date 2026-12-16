@@ -30,6 +30,7 @@ const MAX_TOTAL_IMAGE_BYTES = 5_000_000;
 const TARGET_IMAGE_MB = 4_800_000 / MAX_IMAGES / (1024 * 1024);
 
 const AddListing = ({ vipUserId }: { vipUserId?: number }) => {
+  const listingStarted = useRef(false);
   const [images, setImages] = useState<TFile[]>([]);
   const [isCompressing, setIsCompressing] = useState(false);
   const compressionLock = useRef(false);
@@ -421,6 +422,12 @@ const AddListing = ({ vipUserId }: { vipUserId?: number }) => {
                 FORM
             ====================================================== */}
       <form
+        onFocusCapture={() => {
+          if (!vipUserId && !listingStarted.current) {
+            listingStarted.current = true;
+            trackEvent("listing_started");
+          }
+        }}
         id="add-product-form"
         className="add-product__form"
         onSubmit={(e) => e.preventDefault()}

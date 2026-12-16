@@ -1,3 +1,4 @@
+import { trackEvent } from "../util/analytics";
 
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -209,7 +210,7 @@ const MobileNav = () => {
               <Link
                 to="/sell"
                 className="mn-drawer__nav-link"
-                onClick={closeMenu}
+                onClick={() => { trackEvent("sell_clicked"); closeMenu(); }}
               >
                 <span className="mn-drawer__link-text">
                   {t("navigation.menu.sell")}

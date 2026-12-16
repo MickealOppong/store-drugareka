@@ -76,7 +76,8 @@
       "join_vip": "Join VIP",
       "link_contact": "Contact",
       "terms": "Terms of service",
-      "privacy": "Privacy policy"
+      "privacy": "Privacy policy",
+      "cookie_settings": "Cookie settings"
     }
   },
   "delivery_methods": {
@@ -1877,11 +1878,26 @@
     }
   },
   "cookie_banner": {
-    "title": "We Value Your Privacy",
-    "description": "Kasoa.pl uses essential cookies to manage login sessions and shopping carts. With your consent, we also use Google Analytics to analyse website traffic and TikTok Pixel to measure advertising effectiveness. You can accept all cookies or choose essential cookies only. You can change your preferences at any time in the cookie settings.",
-    "btn_reject": "Essential Only",
-    "btn_accept": "Accept All",
-    "settings": "Cookie settings"
+    "title": "Before you start shopping",
+    "description": "Kasoa.pl uses essential cookies to ensure the website functions correctly. We also use aggregate statistics to improve our services. With your consent, we use additional analytics and marketing technologies to analyse website traffic and measure advertising effectiveness. You can change your preferences at any time.",
+    "settings_title": "Cookie settings",
+    "btn_accept": "Accept all",
+    "btn_reject": "Essential cookies only",
+    "btn_settings": "Cookie settings",
+    "btn_save": "Save preferences",
+    "btn_back": "Back",
+    "essential": {
+      "title": "Essential",
+      "description": "Ensure website functionality, authentication, security and shopping cart operations."
+    },
+    "performance": {
+      "title": "Performance",
+      "description": "Google Analytics helps us understand website usage and improve the user experience."
+    },
+    "marketing": {
+      "title": "Marketing",
+      "description": "TikTok Pixel and other advertising technologies help measure marketing campaign effectiveness."
+    }
   },
   "address_modal": {
     "title": "Shipping Address Required",

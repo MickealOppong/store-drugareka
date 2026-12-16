@@ -1,3 +1,4 @@
+import { trackEvent } from "../util/analytics";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -72,7 +73,7 @@ const Footer = () => {
             <button
               type="button"
               aria-haspopup="dialog"
-              onClick={() => setVipOpen(true)}
+              onClick={() => { trackEvent("vip_clicked"); setVipOpen(true); }}
             >
               {t("landing.footer.join_vip")}
             </button>
@@ -101,7 +102,7 @@ const Footer = () => {
               type="button"
               onClick={openCookieSettings}
             >
-              {t("cookie_banner.settings")}
+              {t("landing.footer.cookie_settings")}
             </button>
           </div>
         </div>

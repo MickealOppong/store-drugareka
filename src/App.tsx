@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import {
   AccountLayout,
   AdminDashboard,
+  Analytics,
   CartPage,
   Categories,
   CheckoutForm,
@@ -65,6 +66,7 @@ import StripeReturnKYCHandler from "./pages/StripeReturnKYCHandler";
 
 import { loader as accountLoader } from './../src/pages/AccountLayout';
 import AdminAddListing from "./components/AdminAddListing";
+import AnalyticsTracker from "./components/AnalyticsTracker";
 import EditListingWithToken from "./components/EditListingWithToken";
 import EditShipmentPrice from "./components/EditShipmentPrice";
 import AdminShipments from "./pages/AdminShipments";
@@ -77,7 +79,12 @@ function App() {
   const router = createBrowserRouter([
     {
       path: "/",
-      element: <SharedLayout />,
+      element: (
+        <>
+          <AnalyticsTracker />
+          <SharedLayout />
+        </>
+      ),
       errorElement: <ErrorPage />,
       children: [
         {
@@ -258,6 +265,10 @@ function App() {
         {
           path: "admin/users",
           element: <UserView />,
+        },
+        {
+          path: "admin/analytics",
+          element: <Analytics />,
         },
         {
           path: "admin/reports",

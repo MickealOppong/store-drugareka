@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FiArrowRight, FiPackage, FiSearch, FiX } from "react-icons/fi";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
@@ -101,7 +101,7 @@ const default_region = localStorage.getItem('default-region')||""
     await addToWish(listingId);
   };
 
-  const { data, isLoading: isProductsLoading } = useGetStoreListingsFeedQuery(
+  const { data, currentData, isFetching, isError, isLoading: isProductsLoading } = useGetStoreListingsFeedQuery(
     queryDto,
     {
       refetchOnFocus: true,
@@ -171,6 +171,66 @@ const default_region = localStorage.getItem('default-region')||""
   };
 
   const category = findCategory();
+
+  // Track the selected browsing category, not each displayed product.
+  const categoryId = Number(
+    selectedCategory.split("_").pop()
+  );
+
+  console.log(selectedCategory);
+
+
+  const activeCategoryId =
+    Number.isSafeInteger(categoryId) && categoryId > 0
+      ? categoryId
+      : undefined;
+  const lastSearchRef = useRef("");
+  const pendingSearchRef = useRef(false);
+
+  useEffect(() => {
+    const searchKey = debouncedSearch
+      ? JSON.stringify([debouncedSearch, selectedCategory])
+      : "";
+    if (lastSearchRef.current !== searchKey) {
+      lastSearchRef.current = searchKey;
+      pendingSearchRef.current = Boolean(searchKey);
+      if (searchKey) {
+        trackEvent("product_searched", {
+          searchTerm: debouncedSearch,
+          categoryId: activeCategoryId,
+        });
+      }
+    }
+    if (pendingSearchRef.current && !isFetching && !isError && currentData) {
+      pendingSearchRef.current = false;
+      if (currentData.totalElements === 0) {
+        trackEvent("search_no_results", {
+          searchTerm: debouncedSearch,
+          categoryId: activeCategoryId,
+        });
+      }
+    }
+  }, [debouncedSearch, selectedCategory, activeCategoryId, currentData, isFetching, isError]);
+
+  const viewedCategoryRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    if (isLoading || error) return;
+    if (viewedCategoryRef.current === activeCategoryId) return;
+
+    viewedCategoryRef.current = activeCategoryId;
+    if (activeCategoryId !== undefined) {
+      trackEvent("category_viewed", { categoryId: activeCategoryId });
+    }
+  }, [activeCategoryId, isLoading, error]);
+
+  const handleProductClick = (listingId: number) => {
+
+    trackEvent("product_clicked", {
+      listingId,
+      categoryId: activeCategoryId,
+    });
+  };
   // Usage Example:
   const { parent, child } = extractCategoryPath(category ? category.path : "");
 
@@ -472,6 +532,7 @@ const default_region = localStorage.getItem('default-region')||""
                       isWishlisted={wishlists.includes(product.listingId)}
                       isOwner={product.sellerId === sellerProfileId}
                       variant="category"
+                      onProductClick={() => handleProductClick(product.listingId)}
                       onToggleWishlist={toggleWishlist}
                       onAddToCart={addItemToCart}
                       onEdit={(listingId) =>

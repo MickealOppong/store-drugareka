@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { FiChevronDown, FiPackage, FiSearch } from "react-icons/fi";
 
 import { useTranslation } from "react-i18next";
@@ -84,10 +84,23 @@ const Shop = () => {
 
   // Replaced useLazy Query hooks entirely. These automatically trigger an optimized
   // backend network fetch pass the split second a user mounts or lands on this route path!
-  const { data, isLoading: isProductsLoading } = useGetStoreListingsFeedQuery(
+  const { data, currentData, isFetching, isError, isLoading: isProductsLoading } = useGetStoreListingsFeedQuery(
     queryDto,
     { refetchOnFocus: true, refetchOnMountOrArgChange: true },
   );
+  const lastSearch = useRef("");
+  const pendingSearch = useRef(false);
+  useEffect(() => {
+    if (lastSearch.current !== debouncedSearch) {
+      lastSearch.current = debouncedSearch;
+      pendingSearch.current = Boolean(debouncedSearch);
+      if (pendingSearch.current) trackEvent("product_searched", { searchTerm: debouncedSearch });
+    }
+    if (pendingSearch.current && !isFetching && !isError && currentData) {
+      pendingSearch.current = false;
+      if (currentData.totalElements === 0) trackEvent("search_no_results", { searchTerm: debouncedSearch });
+    }
+  }, [debouncedSearch, currentData, isFetching, isError]);
   const products = data?.listings || [];
 
   const { data: categories = [] } = useGetAllParentCategoriesQuery();

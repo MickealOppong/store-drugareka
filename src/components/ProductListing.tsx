@@ -17,6 +17,7 @@ interface ProductListingProps {
   onAddToCart: (listingId: number) => void;
   onEdit: (listingId: number) => void;
   onView?: (listingId: number) => void;
+  onProductClick?: (listingId: number) => void;
 }
 
 const ProductListing = ({
@@ -28,6 +29,7 @@ const ProductListing = ({
   onAddToCart,
   onEdit,
   onView,
+  onProductClick,
 }: ProductListingProps) => {
   const { t } = useTranslation();
   const isCategory = variant === "category";
@@ -46,22 +48,32 @@ const ProductListing = ({
     defaultValue: "Add to cart",
   });
 
+  const productUrl = `/shop/listing/${product.productSlug}?listing=${product.listingId}`;
+
+  const handleProductClick = () => {
+    onView?.(product.listingId);
+
+    if (onProductClick) {
+      onProductClick(product.listingId);
+    } else {
+      trackEvent("product_clicked", {
+        listingId: product.listingId,
+      });
+    }
+  };
+
   return (
     <article className={cardClass}>
       <div className={`${cardClass}__media`}>
         <Link
-          to={`/shop/listing/${product.productSlug}?listing=${product.listingId}`}
+          to={productUrl}
+          onClick={handleProductClick}
           className={`${cardClass}__image-link`}
         >
           <img
             src={product.media?.[0]?.image}
             alt={product.productName}
             loading="lazy"
-            onClick={() => {
-              onView?.(product.listingId)
-              trackEvent("sell_clicked")
-            }}
-
           />
         </Link>
 
@@ -89,7 +101,7 @@ const ProductListing = ({
 
         <h2>
           {isCategory ? (
-            <Link to={`/shop/listing/${product.listingId}`}>
+            <Link to={productUrl} onClick={handleProductClick}>
               {product.productName}
             </Link>
           ) : (
@@ -127,10 +139,7 @@ const ProductListing = ({
                 className={`${cardClass}__buy product-listing__action`}
                 aria-label={addToCartLabel}
                 title={addToCartLabel}
-                onClick={() => {
-                  onAddToCart(product.listingId)
-                  trackEvent("added_to_cart");
-                }}
+                onClick={() => onAddToCart(product.listingId)}
               >
                 <FiShoppingCart aria-hidden="true" />
               </button>

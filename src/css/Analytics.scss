@@ -1,0 +1,573 @@
+@use "sass:color";
+@use "Variables.scss" as Variables;
+
+.traffic-analytics {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 16px;
+  box-sizing: border-box;
+  font-family: Variables.$font-sans;
+  color: Variables.$color-text-main;
+
+  @include Variables.media-up(Variables.$breakpoint-sm) {
+    gap: 2rem;
+    padding: 24px;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 1px solid Variables.$color-border;
+    padding-bottom: 1.25rem;
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: Variables.$color-text-main;
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: Variables.$color-text-muted;
+    }
+
+    select {
+      height: Variables.$touch-target-min;
+      padding: 10px 16px;
+      background-color: Variables.$background;
+      border: 1px solid Variables.$color-border;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: Variables.$color-text-main;
+      cursor: pointer;
+    }
+
+    select:focus-visible {
+      outline: 2px solid Variables.$color-primary;
+      outline-offset: 2px;
+    }
+  }
+
+  &__tabs {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    overflow-x: auto;
+    border-bottom: 1px solid Variables.$color-border;
+
+    button {
+      flex-shrink: 0;
+      padding: 14px 4px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: Variables.$color-text-muted;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    button.active {
+      color: Variables.$color-primary;
+      border-bottom-color: Variables.$color-primary;
+      font-weight: 700;
+    }
+
+    button:hover {
+      color: Variables.$color-primary;
+    }
+
+    button:focus-visible {
+      outline: 2px solid Variables.$color-primary;
+      outline-offset: -2px;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 300px;
+    min-width: 0;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  &__stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 20px;
+    background-color: Variables.$background;
+    border: 1px solid Variables.$color-border;
+    border-radius: 14px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+  }
+
+  &__stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: Variables.$color-text-muted;
+  }
+
+  &__stat-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background-color: rgba(Variables.$color-primary, 0.1);
+    color: Variables.$color-primary;
+
+    svg {
+      font-size: 18px;
+    }
+  }
+
+  &__stat-value {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: Variables.$color-text-main;
+    overflow-wrap: anywhere;
+  }
+
+  &__stat-description {
+    font-size: 12px;
+    line-height: 1.5;
+    color: Variables.$color-text-muted;
+  }
+
+  &__panel {
+    min-width: 0;
+    padding: 24px;
+    background-color: Variables.$background;
+    border: 1px solid Variables.$color-border;
+    border-radius: 16px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+  }
+
+  &__panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+
+    h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: Variables.$color-text-main;
+    }
+
+    p {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: Variables.$color-text-muted;
+    }
+  }
+
+  &__panel-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  &__chart {
+    width: 100%;
+    height: 300px;
+    min-width: 0;
+  }
+
+  &__chart-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  &__legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: Variables.$color-text-muted;
+  }
+
+  &__legend-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: Variables.$color-primary;
+  }
+
+  &__sources {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__source {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__source-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+
+    strong {
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__source-track {
+    width: 100%;
+    height: 8px;
+    background-color: Variables.$color-bg-light;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  &__source-fill {
+    height: 100%;
+    max-width: 100%;
+    background-color: Variables.$color-primary;
+    border-radius: 6px;
+    transition: width 0.3s ease;
+  }
+
+  &__table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+
+    thead {
+      background-color: #f8fafc;
+    }
+
+    th {
+      padding: 14px 16px;
+      border-bottom: 1px solid Variables.$color-border;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: Variables.$color-text-muted;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 16px;
+      border-bottom: 1px solid #f1f5f9;
+      font-weight: 500;
+      color: Variables.$color-text-main;
+      vertical-align: middle;
+    }
+
+    tbody tr {
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    th:not(:first-child),
+    td:not(:first-child) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    a {
+      color: Variables.$color-primary;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 180px;
+  }
+
+  &__product-image {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background-color: Variables.$color-bg-light;
+    -o-object-fit: cover;
+    object-fit: cover;
+  }
+
+  &__product-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  &__provider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: Variables.$color-text-muted;
+  }
+
+  &__realtime {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__realtime-indicator {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: Variables.$color-primary;
+    box-shadow: 0 0 0 4px rgba(Variables.$color-primary, 0.12);
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 180px;
+    padding: 24px;
+    text-align: center;
+    color: Variables.$color-text-muted;
+
+    svg {
+      font-size: 32px;
+      color: Variables.$color-primary;
+    }
+
+    p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+  }
+
+  &__error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    background-color: Variables.$color-error-bg;
+    border: 1px solid rgba(Variables.$color-error, 0.12);
+    border-left: 4px solid Variables.$color-error;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: Variables.$color-error;
+
+    svg {
+      flex-shrink: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__refresh {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: Variables.$touch-target-min;
+    height: Variables.$touch-target-min;
+    padding: 0;
+    border: 1px solid Variables.$color-border;
+    border-radius: 10px;
+    background: Variables.$background;
+    color: Variables.$color-primary;
+    cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover:not(:disabled) {
+      background: color.adjust(Variables.$color-primary, $lightness: -6%);
+      border-color: Variables.$color-primary;
+      color: Variables.$background;
+    }
+
+    &:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid Variables.$color-primary;
+      outline-offset: 2px;
+    }
+  }
+
+  &__period {
+    margin: 0;
+    font-size: 12px;
+    color: Variables.$color-text-muted;
+  }
+
+  .spinning {
+    animation: analyticsSpin .8s linear infinite;
+  }
+
+  @include Variables.media-up(Variables.$breakpoint-sm) {
+    &__header h1 {
+      font-size: 1.75rem;
+    }
+  }
+
+  @include Variables.media-up(Variables.$breakpoint-lg) {
+    &__stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    &__panel-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @include Variables.media-up(Variables.$breakpoint-xl) {
+    &__stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    &__stats {
+      gap: 10px;
+    }
+
+    &__stat-card {
+      padding: 14px;
+      gap: 10px;
+    }
+
+    &__stat-value {
+      font-size: 24px;
+    }
+
+    &__panel {
+      padding: 16px;
+    }
+
+    &__chart {
+      height: 220px;
+    }
+
+    &__controls {
+      flex-wrap: wrap;
+    }
+
+    &__tabs {
+      gap: 16px;
+    }
+
+    &__table th,
+    &__table td {
+      padding: 12px;
+    }
+  }
+}
+
+@keyframes analyticsSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .traffic-analytics *,
+  .traffic-analytics *::before,
+  .traffic-analytics *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
