@@ -1,0 +1,28 @@
+@use "sass:color";
+@use "Variables.scss" as Variables;
+
+.pwa-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  margin: 1rem auto;
+  width: calc(100% - 2rem);
+  max-width: 720px;
+  box-sizing: border-box;
+  background: Variables.$background;
+  border: 1px solid Variables.$color-border;
+  border-radius: 16px;
+  font-family: Variables.$font-sans;
+  color: Variables.$color-text-main;
+  &__icon { width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0; }
+  &__body { flex: 1; min-width: 0; strong { font-size: 0.95rem; } p { margin: 0.35rem 0 0; font-size: 0.85rem; color: Variables.$color-text-muted; } }
+  &__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%; @include Variables.media-up(Variables.$breakpoint-sm) { width: auto; } }
+  &__primary, &__secondary { min-height: Variables.$touch-target-min; padding: 0 1rem; border-radius: 10px; font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; &:focus-visible { outline: 2px solid Variables.$color-primary; outline-offset: 3px; } &:disabled { opacity: 0.55; cursor: not-allowed; } }
+  &__primary { background: Variables.$color-primary; color: Variables.$color-text-light; border: 1px solid Variables.$color-primary; &:hover:not(:disabled) { background: color.adjust(Variables.$color-primary, $lightness: -6%); } }
+  &__secondary { background: Variables.$background; color: Variables.$color-text-main; border: 1px solid Variables.$color-border; }
+}
+
+.pwa-menu-install { min-height: Variables.$touch-target-min; padding: 0.5rem 0.85rem; border: 1px solid Variables.$color-primary; border-radius: 8px; background: Variables.$color-primary; color: Variables.$color-text-light; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; &:focus-visible { outline: 2px solid Variables.$color-primary; outline-offset: 3px; } }
+.mkt-shared-layout__main > .pwa-panel { width: calc(100% - 2rem); }

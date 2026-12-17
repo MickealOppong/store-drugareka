@@ -1,5 +1,3 @@
-import { trackEvent } from "../util/analytics";
-
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -12,7 +10,9 @@ import {
 } from "react-icons/fi";
 import { useDispatch } from "react-redux";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+
 import "../css/MobileNav.css";
+
 import { appName } from "../data/data";
 import { useLogoutMutation } from "../features/api/authApi";
 import { useGetCartCountQuery } from "../features/api/cartApi";
@@ -20,6 +20,7 @@ import { useGetWishlistCountQuery } from "../features/api/itemApi";
 import { userApi } from "../features/api/userApi";
 import { logoutUser } from "../features/slice/userSlice";
 import { useAppSelector } from "../store";
+
 import BrandFilter from "./BrandFilter";
 import CategoryTree from "./CategoryTree";
 import ConditionFilter from "./ConditionFilter";
@@ -29,24 +30,39 @@ const MobileNav = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const { t } = useTranslation();
-  const { email, roles } = useAppSelector((state) => state.userSlice);
-  const { guestCartCount } = useAppSelector((state) => state.cartSlice);
+
+
+
+  const { email, roles } = useAppSelector(
+    (state) => state.userSlice
+  );
+
+  const { guestCartCount } = useAppSelector(
+    (state) => state.cartSlice
+  );
 
   const isUserLoggedIn = Boolean(email);
 
-  const { data: cartCounter } = useGetCartCountQuery(undefined, {
-    skip: !email,
-  });
+  const { data: cartCounter } = useGetCartCountQuery(
+    undefined,
+    {
+      skip: !email,
+    }
+  );
 
-  const { data: wishlistCounter } = useGetWishlistCountQuery(undefined, {
-    skip: !email,
-  });
+  const { data: wishlistCounter } = useGetWishlistCountQuery(
+    undefined,
+    {
+      skip: !email,
+    }
+  );
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
 
   const [logout, { isLoading }] = useLogoutMutation();
+
   const refreshToken = localStorage.getItem("rtk") as string;
 
   useEffect(() => {
@@ -66,14 +82,23 @@ const MobileNav = () => {
   const handleAccountLogout = async () => {
     try {
       await logout(refreshToken).unwrap();
+
       dispatch(logoutUser());
-          dispatch(userApi.util.resetApiState());
+      dispatch(userApi.util.resetApiState());
+
       closeMenu();
+
       navigate("/");
     } catch (error) {
-      console.error("Logout transaction lifecycle exception:", error);
+      console.error(
+        "Logout transaction lifecycle exception:",
+        error
+      );
+
       dispatch(logoutUser());
+
       closeMenu();
+
       navigate("/login");
     }
   };
@@ -102,6 +127,7 @@ const MobileNav = () => {
   return (
     <header className="mn-header">
       <div className="mn-header__inner">
+
         <Link
           to="/shop?category=all_0"
           className="mn-brand"
@@ -113,18 +139,24 @@ const MobileNav = () => {
         </Link>
 
         <div className="mn-header__actions">
+
           <button
             type="button"
             className="mn-header__action-btn"
-            aria-label={t("navigation.accessibility.view_cart")}
+            aria-label={t(
+              "navigation.accessibility.view_cart"
+            )}
             onClick={() => {
               closeMenu();
               navigate("/cart");
             }}
           >
             <FiShoppingBag />
+
             <span className="mn-header__counter-badge">
-              {isUserLoggedIn ? cartCounter : guestCartCount}
+              {isUserLoggedIn
+                ? cartCounter
+                : guestCartCount}
             </span>
           </button>
 
@@ -132,9 +164,12 @@ const MobileNav = () => {
             type="button"
             className="mn-header__action-btn"
             onClick={onWishlistButtonClick}
-            aria-label={t("navigation.accessibility.view_wishlist")}
+            aria-label={t(
+              "navigation.accessibility.view_wishlist"
+            )}
           >
             <FiHeart />
+
             <span className="mn-header__counter-badge">
               {isUserLoggedIn ? wishlistCounter : 0}
             </span>
@@ -144,7 +179,9 @@ const MobileNav = () => {
             to={accountPath}
             className="mn-header__action-btn"
             onClick={closeMenu}
-            aria-label={t("navigation.accessibility.view_account")}
+            aria-label={t(
+              "navigation.accessibility.view_account"
+            )}
             style={{ textDecoration: "none" }}
           >
             <FiUser />
@@ -164,8 +201,8 @@ const MobileNav = () => {
           >
             {menuOpen ? <FiX /> : <FiMenu />}
           </button>
-        </div>
 
+        </div>
       </div>
 
       {menuOpen && (
@@ -173,20 +210,25 @@ const MobileNav = () => {
           className="mn-drawer"
           id="mn-mobile-drawer"
         >
-          {/* Top section: product categories */}
+
+          {/* Product categories and filters */}
+
           <section className="mn-drawer__categories">
             <div className="mn-drawer__section-heading">
-              <Link to={'/shop/categories?category=all_0'}>{t("navigation.menu.categories")}</Link>
+              <Link to="/shop/categories?category=all_0">
+                {t("navigation.menu.categories")}
+              </Link>
             </div>
 
             <div className="mn-drawer__category-content">
               <CategoryTree />
               <ConditionFilter />
-              <BrandFilter/>
+              <BrandFilter />
             </div>
           </section>
 
-          {/* Bottom section: main navigation */}
+          {/* Main navigation */}
+
           <nav
             className="mn-drawer__navigation"
             aria-label={t("navigation.menu.shop")}
@@ -196,6 +238,7 @@ const MobileNav = () => {
             </div>
 
             <div className="mn-drawer__nav">
+
               <Link
                 to="/shop?category=all_0"
                 className="mn-drawer__nav-link"
@@ -204,17 +247,19 @@ const MobileNav = () => {
                 <span className="mn-drawer__link-text">
                   {t("navigation.menu.listings")}
                 </span>
+
                 <FiArrowRight className="mn-drawer__link-icon" />
               </Link>
 
               <Link
                 to="/sell"
                 className="mn-drawer__nav-link"
-                onClick={() => { trackEvent("sell_clicked"); closeMenu(); }}
+                onClick={closeMenu}
               >
                 <span className="mn-drawer__link-text">
                   {t("navigation.menu.sell")}
                 </span>
+
                 <FiArrowRight className="mn-drawer__link-icon" />
               </Link>
 
@@ -235,9 +280,11 @@ const MobileNav = () => {
                   <span className="mn-drawer__link-text">
                     {t("navigation.actions.login")}
                   </span>
+
                   <FiArrowRight className="mn-drawer__link-icon" />
                 </Link>
               )}
+
             </div>
           </nav>
         </div>
