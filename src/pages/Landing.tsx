@@ -41,6 +41,7 @@ export const loader = (store: Store<RootState>) =>
 const Landing = () => {
   return (
     <>
+
       <div className="landing-desktop">
         <DesktopLanding />
       </div>

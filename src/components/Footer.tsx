@@ -1,9 +1,9 @@
-import { trackEvent } from "../util/analytics";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import "../css/Footer.css";
 import { appName } from "../data/data";
+import { trackEvent } from "../util/analytics";
 import { openCookieSettings } from "./CookieBanner";
 import CopyRight from "./CopyRight";
 import DeliveryMethods from "./DeliveryMethod";

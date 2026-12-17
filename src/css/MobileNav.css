@@ -1,17 +1,12 @@
-@charset "UTF-8";
 /* ==========================================================================
-   MOBILE-FIRST MARKETPLACE STICKY NAVIGATION HEADER (.mn-header)
+   MOBILE MARKETPLACE NAVIGATION HEADER
    ========================================================================== */
 .mn-header {
-  position: sticky;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 500;
+  position: relative;
+  z-index: 510;
   width: 100%;
-  /* 🚀 FIXED: Set fixed layout height tracking to perfectly eliminate ghost empty spacing gaps underneath */
   height: 60px;
-  /* 🚀 FIXED: Stripped out the rebeccapurple test variable to restore clean design tokens system blend */
+  flex-shrink: 0;
   background-color: #FFFFFF;
   border-bottom: 1px solid #e5e5e5;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
@@ -22,25 +17,32 @@
     display: none !important;
   }
 }
+.mn-header {
+  /* ========================================================================
+     INNER NAVIGATION CONTAINER
+     ======================================================================== */
+}
 .mn-header__inner {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 510;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 60px;
+  width: 100%;
+  height: 100%;
   padding: 0 16px;
   background-color: #FFFFFF;
   box-sizing: border-box;
-  border-bottom: 1px solid #e5e5e5;
+}
+.mn-header {
+  /* ========================================================================
+     NAVIGATION ACTIONS
+     ======================================================================== */
 }
 .mn-header__actions {
   display: flex;
   align-items: center;
   gap: 4px;
+  flex-shrink: 0;
 }
 .mn-header__action-btn, .mn-header__menu-toggle {
   position: relative;
@@ -57,12 +59,13 @@
   color: #111111;
   cursor: pointer;
   box-sizing: border-box;
-  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.1s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
 }
 .mn-header__action-btn svg, .mn-header__menu-toggle svg {
   width: 22px;
   height: 22px;
   stroke-width: 2;
+  flex-shrink: 0;
 }
 .mn-header__action-btn:hover, .mn-header__menu-toggle:hover {
   background-color: #f9f9f9;
@@ -82,6 +85,11 @@
   border-radius: 0;
   color: #66704A;
 }
+.mn-header {
+  /* ========================================================================
+     CART AND FAVOURITES COUNTER
+     ======================================================================== */
+}
 .mn-header__counter-badge {
   position: absolute;
   top: 4px;
@@ -98,20 +106,24 @@
   font-size: 10px;
   font-weight: 700;
   line-height: 1;
+  pointer-events: none;
   box-sizing: border-box;
 }
 
 /* ==========================================================================
-   MARKETPLACE BRAND IDENTITY SIGNATURE (.mn-brand)
+   MARKETPLACE BRAND IDENTITY
    ========================================================================== */
 .mn-brand {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   min-height: 44px;
   color: #66704A;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.03em;
+  line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -126,11 +138,15 @@
 }
 
 /* ==========================================================================
-   TOUCH-OPTIMIZED NAVIGATION DRAWER SYSTEM (.mn-drawer)
+   MOBILE NAVIGATION DRAWER
    ========================================================================== */
 .mn-drawer {
   position: fixed;
-  top: 60px;
+  /*
+   * Automatically accounts for the application download navbar
+   * when it is rendered inside the shared header.
+   */
+  top: var(--mobile-header-total-height, 60px);
   right: 0;
   bottom: 0;
   left: 0;
@@ -139,38 +155,57 @@
   flex-direction: column;
   gap: 16px;
   width: 100%;
-  height: calc(100vh - 60px);
-  height: calc(100dvh - 60px);
+  height: auto;
   padding: 16px 16px 24px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   background-color: #FFFFFF;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
   box-sizing: border-box;
   animation: mnDrawerReveal 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (min-width: 1024px) {
+  .mn-drawer {
+    display: none !important;
+  }
+}
+.mn-drawer {
+  /* ========================================================================
+     DRAWER SECTION HEADINGS
+     ======================================================================== */
 }
 .mn-drawer__section-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 4px 8px;
-  border-bottom: 1px solid #e5e5e5;
   margin-bottom: 12px;
+  border-bottom: 1px solid #e5e5e5;
 }
 .mn-drawer__section-heading a {
   text-decoration: none;
 }
-.mn-drawer__section-heading h2, .mn-drawer__section-heading a {
+.mn-drawer__section-heading h2,
+.mn-drawer__section-heading a {
   margin: 0;
   color: #111111;
   font-size: 0.88rem;
   font-weight: 700;
+  line-height: 1.4;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+.mn-drawer {
+  /* ========================================================================
+     DRAWER SECTION CONTAINERS
+     ======================================================================== */
+}
 .mn-drawer__categories, .mn-drawer__navigation {
   width: 100%;
+  flex-shrink: 0;
   padding: 16px;
   border: 1px solid #e5e5e5;
   border-radius: 14px;
@@ -187,6 +222,11 @@
 }
 .mn-drawer__category-content > * {
   max-width: 100%;
+}
+.mn-drawer {
+  /* ========================================================================
+     DRAWER NAVIGATION LINKS
+     ======================================================================== */
 }
 .mn-drawer__nav {
   display: flex;
@@ -207,8 +247,10 @@
   border-bottom: 1px solid #e5e5e5;
   background: transparent;
   color: #111111;
+  font-family: inherit;
   font-size: 0.95rem;
   font-weight: 600;
+  line-height: 1.4;
   text-decoration: none;
   box-sizing: border-box;
   transition: color 0.15s ease, background-color 0.15s ease;
@@ -234,12 +276,20 @@
   outline: 2px solid #66704A;
   outline-offset: -2px;
 }
+.mn-drawer__nav-link {
+  /* ======================================================================
+     LOGIN AND REGISTRATION
+     ====================================================================== */
+}
 .mn-drawer__nav-link--login {
   margin-top: 12px;
   padding: 12px 16px;
   border: 1px solid #66704A;
   border-radius: 10px;
   color: #66704A;
+}
+.mn-drawer__nav-link--login:last-child {
+  border-bottom: 1px solid #66704A;
 }
 .mn-drawer__nav-link--login:hover {
   background-color: #f9f9f9;
@@ -260,9 +310,9 @@
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .mn-drawer {
-  /* =========================================================
-     SECURE DESTRUCTIVE ACCOUNT SESSION CALL-TO-ACTION BUTTONS
-     ========================================================= */
+  /* ========================================================================
+     LOGOUT BUTTON
+     ======================================================================== */
 }
 .mn-drawer__logout-btn {
   display: flex;
@@ -279,6 +329,7 @@
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 700;
+  line-height: 1.4;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(102, 112, 74, 0.12);
   box-sizing: border-box;
@@ -296,7 +347,7 @@
 }
 
 /* ==========================================================================
-   HARDWARE-ACCELERATED HARDWARE MOTION TIMING KEYS
+   DRAWER REVEAL ANIMATION
    ========================================================================== */
 @keyframes mnDrawerReveal {
   from {
@@ -309,7 +360,7 @@
   }
 }
 /* ==========================================================================
-   COMPACT DISPLAY RETINA CORRECTIONS (Small Handsets Layout Rules)
+   SMALL MOBILE DEVICES
    ========================================================================== */
 @media (max-width: 360px) {
   .mn-header__inner {
@@ -327,12 +378,17 @@
     margin-left: 2px;
     padding-left: 6px;
   }
+  .mn-header__action-btn svg, .mn-header__menu-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
   .mn-brand {
     font-size: 1.1rem;
   }
   .mn-drawer {
     gap: 12px;
     padding: 12px 12px 20px;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
   }
   .mn-drawer__categories, .mn-drawer__navigation {
     padding: 12px;
@@ -340,7 +396,7 @@
   }
 }
 /* ==========================================================================
-   ACCESSIBILITY OVERRIDES: PREFERS REDUCED MOTION GATES
+   REDUCED MOTION ACCESSIBILITY
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   .mn-drawer {

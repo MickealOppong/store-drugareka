@@ -2095,5 +2095,10 @@
       "title": "Thank you for registering!",
       "description": "Check your email inbox for the next steps."
     }
+  },
+  "appDownload": {
+    "downloadAndroid": "Install",
+    "installAndroid": "Install the Kasoa Android app",
+    "freeApp": "Free app"
   }
 }

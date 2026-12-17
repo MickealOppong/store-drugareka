@@ -22,6 +22,7 @@ export { default as AddCondition } from "./AddContition";
 export { default as AddComplaintForm } from "./AddComplaintForm";
 export { default as AddListing } from "./AddListing";
 export { default as AddUser } from "./AddUser";
+export { default as AppDownloadNavbar } from "./AppDownloadNavbar";
 export { default as BuyerView } from "./BuyerView";
 export { default as Cart } from "./Cart";
 export { default as CartTimer } from "./CartTimer";

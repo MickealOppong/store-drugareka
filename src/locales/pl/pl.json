@@ -2087,5 +2087,10 @@
       "title": "Dziękujemy za zgłoszenie!",
       "description": "Sprawdź swoją skrzynkę e-mail, aby poznać kolejne kroki."
     }
+  },
+  "appDownload": {
+    "downloadAndroid": "Zainstaluj",
+    "installAndroid": "Zainstaluj aplikację Kasoa na Androida",
+    "freeApp": "Bezpłatna aplikacja"
   }
 }
