@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "pl.kasoa.app",
+        "sha256_cert_fingerprints": ["6D:DD:09:CC:1E:BA:02:D9:09:D8:71:DA:17:B8:0E:19:27:A3:6E:EE:70:63:AF:ED:4F:C0:D6:BF:19:21:E8:71"]
+      }
+    }]

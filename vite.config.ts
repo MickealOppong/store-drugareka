@@ -58,10 +58,18 @@ export default defineConfig({
           "**/*.{js,css,html,ico,png,jpg,jpeg,svg,webp,avif,woff2}",
         ],
 
+        globIgnores: [
+          "**/.well-known/**",
+          "**/*.apk",
+          "**/*.aab",
+        ],
+
         navigateFallback: "index.html",
 
         navigateFallbackDenylist: [
           /^\/api\//,
+          /^\/\.well-known\//,
+          /^\/downloads\//,
         ],
 
         runtimeCaching: [],
