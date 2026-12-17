@@ -1,4 +1,10 @@
 import { baseUrl } from "../features/api/baseUrl";
+import { CookieService, getRolesCookie } from "./util";
+
+const isAdmin = (): boolean => {
+  const roles = getRolesCookie();
+  return Array.isArray(roles) && roles.includes("ROLE_ADMIN");
+};
 
 import {
   hasMarketingConsent,
@@ -295,11 +301,14 @@ const trackInternalEvent = (
       : {}),
   };
 
+  const token = CookieService.get("tk");
+
   void fetch(TRACKING_ENDPOINT, {
     method: "POST",
 
     headers: {
       "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
 
     credentials: "omit",
@@ -341,7 +350,7 @@ export const trackExternalPageView = (
     tiktok: true,
   }
 ): void => {
-  if (typeof window === "undefined") {
+  if (typeof window === "undefined" || isAdmin()) {
     return;
   }
 
@@ -432,7 +441,7 @@ export const trackEvent = (
   event: AnalyticsEvent,
   parameters: EventParameters = {}
 ): void => {
-  if (typeof window === "undefined") {
+  if (typeof window === "undefined" || isAdmin()) {
     return;
   }
 
