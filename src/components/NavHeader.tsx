@@ -13,7 +13,6 @@ import { userApi } from "../features/api/userApi";
 import { logoutUser } from "../features/slice/userSlice";
 import { useAppSelector } from "../store";
 
-import { unregisterPushNotifications } from "../service/pushNotificationService";
 import Loading from "./Loading";
 
 const NavHeader = () => {
@@ -47,8 +46,6 @@ const NavHeader = () => {
   const [logout, { isLoading }] = useLogoutMutation();
   const handleAccountLogout = async () => {
     try {
-      // 1. Unregister this device while authentication is valid.
-      await unregisterPushNotifications();
 
       // 2. End the backend session.
       await logout(refreshToken).unwrap();

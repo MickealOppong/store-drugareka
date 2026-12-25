@@ -20,7 +20,6 @@ import "../css/Admin.css";
 import { useLogoutMutation } from "../features/api/authApi";
 import { userApi } from "../features/api/userApi";
 import { logoutUser } from "../features/slice/userSlice";
-import { unregisterPushNotifications } from "../service/pushNotificationService";
 
 interface AdminSidebarProps {
   onNavigate: () => void;
@@ -34,8 +33,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({ onNavigate }) => {
   const [logout, { isLoading }] = useLogoutMutation();
   const handleAccountLogout = async () => {
     try {
-      // 1. Unregister this device while authenticated.
-      await unregisterPushNotifications();
+
 
       // 2. End backend session.
       await logout(refreshToken).unwrap();
