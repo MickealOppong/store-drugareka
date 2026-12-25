@@ -20,7 +20,6 @@
     "@capacitor/core": "^9.2.0",
     "@capacitor/ios": "^9.2.0",
     "@capacitor/local-notifications": "^9.0.1",
-    "@capacitor/push-notifications": "^9.0.3",
     "@capawesome/capacitor-google-sign-in": "^9.1.0",
     "@react-oauth/google": "^0.13.5",
     "@reduxjs/toolkit": "^2.12.0",
