@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="kasoa_notifications" />
+        <activity android:name=".MainActivity">
+
+            <!-- Stripe Connect onboarding success -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="skinning-slouching-harbor.ngrok-free.dev"
+                    android:path="/account/me" />
+            </intent-filter>
+
+            <!-- Stripe Connect onboarding refresh -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="skinning-slouching-harbor.ngrok-free.dev"
+                    android:path="/seller/stripe/refresh" />
+            </intent-filter>
+
+            <!-- Stripe Checkout -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="skinning-slouching-harbor.ngrok-free.dev"
+                    android:pathPrefix="/checkout" />
+            </intent-filter>
+
+        </activity>
+    </application>
+
+</manifest>

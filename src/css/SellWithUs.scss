@@ -149,7 +149,10 @@
 
     @media (max-width: 480px) {
       flex-direction: column;
-      & > .sell-with-us-page__button { width: 100% !important; }
+
+      &>.sell-with-us-page__button {
+        width: 100% !important;
+      }
     }
   }
 
@@ -222,7 +225,7 @@
     padding: 0.7rem 0.8rem;
   }
 
-  > svg {
+  >svg {
     flex-shrink: 0;
     color: Variables.$color-primary;
     font-size: 1.45rem;
@@ -303,7 +306,7 @@
     width: auto;
   }
 
-  > svg {
+  >svg {
     flex-shrink: 0;
     margin-top: 0.15rem;
     color: Variables.$color-primary;
@@ -380,7 +383,10 @@
 
     @media (max-width: 480px) {
       flex-direction: column;
-      & > .sell-with-us-page__button { width: 100% !important; }
+
+      &>.sell-with-us-page__button {
+        width: 100% !important;
+      }
     }
   }
 
@@ -396,7 +402,7 @@
     border: 1px solid Variables.$color-border;
     border-radius: 22px;
     background: radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.95), transparent 35%),
-                Variables.$color-bg-light;
+      Variables.$color-bg-light;
     box-sizing: border-box;
 
     @media (max-width: 768px) {
@@ -452,532 +458,626 @@
     text-transform: uppercase;
   }
 }
+
 .sell-with-us-page__floating-card {
-position: absolute;
-right: -1rem;
-bottom: 2rem;
-display: flex;
-max-width: 245px;
-align-items: center;
-gap: 0.75rem;
-padding: 0.85rem 1rem;
-border: 1px solid Variables.$color-border;
-border-radius: 12px;
-background: rgba(255, 255, 255, 0.96);
-box-shadow: 0 12px 32px rgba(20, 45, 32, 0.1);
-backdrop-filter: blur(8px);
-box-sizing: border-box;
-@media (max-width: 480px) {
-right: 0.5rem;
-bottom: 1rem;
-max-width: 220px;
+  position: absolute;
+  right: -1rem;
+  bottom: 2rem;
+  display: flex;
+  max-width: 245px;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid Variables.$color-border;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 32px rgba(20, 45, 32, 0.1);
+  backdrop-filter: blur(8px);
+  box-sizing: border-box;
+
+  @media (max-width: 480px) {
+    right: 0.5rem;
+    bottom: 1rem;
+    max-width: 220px;
+  }
+
+  span:last-child {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.2rem;
+    text-align: left;
+  }
+
+  strong {
+    color: Variables.$color-text-main;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  small {
+    color: Variables.$color-text-muted;
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+
+  .sell-with-us-page__floating-icon {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    place-items: center;
+    border-radius: 50%;
+    background: #21834c;
+    color: #ffffff;
+  }
 }
-span:last-child {
-display: flex;
-min-width: 0;
-flex-direction: column;
-gap: 0.2rem;
-text-align: left;
-}
-strong {
-color: Variables.$color-text-main;
-font-size: 0.8rem;
-line-height: 1.35;
-}
-small {
-color: Variables.$color-text-muted;
-font-size: 0.7rem;
-line-height: 1.4;
-}
-.sell-with-us-page__floating-icon {
-display: grid;
-width: 30px;
-height: 30px;
-flex: 0 0 30px;
-place-items: center;
-border-radius: 50%;
-background: #21834c;
-color: #ffffff;
-}
-}
+
 /* ==========================================================================
 4. MARKETING SPLIT CARDS CONTAINER PANEL (.sell-with-us-page__intro)
 ========================================================================== */
 .sell-with-us-page__intro {
-display: grid;
-grid-template-columns: minmax(0, 1fr);
-gap: 2.5rem;
-margin: 2rem 0 1rem;
-padding: 2rem 16px;
-overflow: hidden;
-border-radius: 18px;
-background: Variables.$color-bg-dark;
-color: Variables.$color-text-light;
-box-sizing: border-box;
-@include Variables.media-up(Variables.$breakpoint-sm) {
-padding: 3rem 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  margin: 2rem 0 1rem;
+  padding: 2rem 16px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: Variables.$color-bg-dark;
+  color: Variables.$color-text-light;
+  box-sizing: border-box;
+
+  @include Variables.media-up(Variables.$breakpoint-sm) {
+    padding: 3rem 24px;
+  }
+
+  @include Variables.media-up(Variables.$breakpoint-lg) {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  @media (max-width: 768px) {
+    margin-top: 1rem;
+    padding: 2rem 1.4rem;
+  }
+
+  .sell-with-us-page__eyebrow {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  h2 {
+    margin: 0.65rem 0 1rem;
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1.12;
+    text-align: left;
+
+    em {
+      font-family: Variables.$font-sans;
+      font-style: italic;
+      font-weight: 400;
+    }
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    text-align: left;
+  }
+
+  .sell-with-us-page__button--primary {
+    border-color: #ffffff;
+    background: #ffffff;
+    color: Variables.$color-primary;
+
+    &:hover {
+      background: Variables.$color-bg-light;
+    }
+  }
+
+  &-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 520px;
+
+    >p {
+      margin: 0 0 1.6rem;
+    }
+  }
+
+  &-steps {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  &-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    text-align: left;
+
+    @media (max-width: 480px) {
+      gap: 0.85rem;
+    }
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    >span {
+      flex: 0 0 auto;
+      color: rgba(255, 255, 255, 0.42);
+      font-family: Variables.$font-sans;
+      font-size: 1.55rem;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 750;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.82rem;
+    }
+  }
 }
-@include Variables.media-up(Variables.$breakpoint-lg) {
-grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-align-items: center;
-gap: clamp(2rem, 5vw, 4rem);
-padding: clamp(2rem, 5vw, 4.5rem);
-}
-@media (max-width: 768px) {
-margin-top: 1rem;
-padding: 2rem 1.4rem;
-}
-.sell-with-us-page__eyebrow {
-color: rgba(255, 255, 255, 0.65);
-}
-h2 {
-margin: 0.65rem 0 1rem;
-font-size: clamp(2rem, 3.8vw, 3.1rem);
-font-weight: 800;
-letter-spacing: -0.05em;
-line-height: 1.12;
-text-align: left;
-em {
-font-family: Variables.$font-sans;
-font-style: italic;
-font-weight: 400;
-}
-}
-p {
-color: rgba(255, 255, 255, 0.72);
-font-size: 0.9rem;
-line-height: 1.75;
-text-align: left;
-}
-.sell-with-us-page__button--primary {
-border-color: #ffffff;
-background: #ffffff;
-color: Variables.$color-primary;
-&:hover {
-background: Variables.$color-bg-light;
-}
-}
-&-copy {
-display: flex;
-flex-direction: column;
-align-items: flex-start;
-width: 100%;
-max-width: 520px;
-> p {
-margin: 0 0 1.6rem;
-}
-}
-&-steps {
-display: flex;
-flex-direction: column;
-width: 100%;
-}
-&-step {
-display: flex;
-align-items: flex-start;
-gap: 1.2rem;
-padding: 1.25rem 0;
-border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-text-align: left;
-@media (max-width: 480px) {
-gap: 0.85rem;
-}
-&:last-child {
-border-bottom: 0;
-}
-> span {
-flex: 0 0 auto;
-color: rgba(255, 255, 255, 0.42);
-font-family: Variables.$font-sans;
-font-size: 1.55rem;
-line-height: 1;
-font-weight: 800;
-}
-strong {
-display: block;
-margin-bottom: 0.35rem;
-color: #ffffff;
-font-size: 0.95rem;
-font-weight: 750;
-}
-p {
-margin: 0;
-font-size: 0.82rem;
-}
-}
-}
+
 /* ==========================================================================
 5. FOUR-STEP CHRONOLOGICAL ROAD SCHEMAS (.sell-with-us-page__process-grid)
 ========================================================================== */
 .sell-with-us-page__process-grid {
-display: grid;
-grid-template-columns: repeat(2, minmax(0, 1fr));
-gap: 1.25rem;
-width: 100%;
-box-sizing: border-box;
-@include Variables.media-up(Variables.$breakpoint-lg) {
-grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+
+  @include Variables.media-up(Variables.$breakpoint-lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+  }
 }
-@media (max-width: 480px) {
-grid-template-columns: minmax(0, 1fr);
-gap: 0.8rem;
-}
-}
+
 .sell-with-us-page__process-card {
-display: flex;
-min-width: 0;
-flex-direction: column;
-align-items: flex-start;
-padding: 1.4rem;
-border: 1px solid Variables.$color-border;
-border-radius: 14px;
-background: Variables.$color-bg-light;
-box-sizing: border-box;
-text-align: left;
-transition: transform 180ms ease, box-shadow 180ms ease;
-@media (max-width: 480px) {
-padding: 1.2rem;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.4rem;
+  border: 1px solid Variables.$color-border;
+  border-radius: 14px;
+  background: Variables.$color-bg-light;
+  box-sizing: border-box;
+  text-align: left;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+
+  @media (max-width: 480px) {
+    padding: 1.2rem;
+  }
+
+  h3 {
+    margin: 0 0 0.55rem;
+    color: Variables.$color-text-main;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  p {
+    margin: 0;
+    color: Variables.$color-text-muted;
+    font-size: 0.83rem;
+    line-height: 1.65;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(20, 45, 32, 0.07);
+  }
+
+  .sell-with-us-page__process-meta {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.7rem;
+
+    @media (max-width: 480px) {
+      margin-bottom: 1rem;
+    }
+
+    >span {
+      color: color.adjust(Variables.$color-border, $lightness: -22%);
+      font-size: 1.5rem;
+      font-weight: 850;
+      letter-spacing: -0.04em;
+    }
+
+    i {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid Variables.$color-border;
+      border-radius: 10px;
+      background: #ffffff;
+      color: Variables.$color-primary;
+      font-size: 1.05rem;
+      font-style: normal;
+    }
+  }
 }
-h3 {
-margin: 0 0 0.55rem;
-color: Variables.$color-text-main;
-font-size: 1rem;
-font-weight: 800;
-line-height: 1.35;
-}
-p {
-margin: 0;
-color: Variables.$color-text-muted;
-font-size: 0.83rem;
-line-height: 1.65;
-}
-&:hover {
-transform: translateY(-3px);
-box-shadow: 0 12px 28px rgba(20, 45, 32, 0.07);
-}
-.sell-with-us-page__process-meta {
-display: flex;
-width: 100%;
-align-items: center;
-justify-content: space-between;
-margin-bottom: 1.7rem;
-@media (max-width: 480px) {
-margin-bottom: 1rem;
-}
-> span {
-color: color.adjust(Variables.$color-border, $lightness: -22%);
-font-size: 1.5rem;
-font-weight: 850;
-letter-spacing: -0.04em;
-}
-i {
-display: grid;
-width: 38px;
-height: 38px;
-place-items: center;
-border: 1px solid Variables.$color-border;
-border-radius: 10px;
-background: #ffffff;
-color: Variables.$color-primary;
-font-size: 1.05rem;
-font-style: normal;
-}
-}
-}
+
 /* ==========================================================================
 6. BENEFITS VALUE PROTECTION BLOCK MESH (.sell-with-us-page__benefits)
 ========================================================================== */
 .sell-with-us-page__benefits {
-display: flex;
-flex-direction: column;
-gap: 2.5rem;
-padding: 5rem 0;
-border-top: 1px solid Variables.$color-border;
-width: 100%;
-box-sizing: border-box;
-@include Variables.media-up(Variables.$breakpoint-lg) {
-display: grid;
-grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-align-items: center;
-gap: clamp(2.5rem, 6vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 5rem 0;
+  border-top: 1px solid Variables.$color-border;
+  width: 100%;
+  box-sizing: border-box;
+
+  @include Variables.media-up(Variables.$breakpoint-lg) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  @media (max-width: 768px) {
+    gap: 2rem;
+    padding: 3.5rem 0;
+  }
+
+  &-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    width: 100%;
+
+    h2 {
+      margin: 0 0 0.8rem;
+      color: Variables.$color-text-main;
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.15;
+    }
+
+    h3 {
+      margin: 1.4rem 0 0.35rem;
+      color: Variables.$color-text-main;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+  }
+
+  /* LIST VERIFICATION CHECK TICKS ELEMENTS */
+  .sell-with-us-page__benefit-list {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin: 1.5rem 0 1.8rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      color: Variables.$color-text-main;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    svg {
+      flex: 0 0 auto;
+      margin-top: 0.15rem;
+      color: #21834c; // Success confirmations green
+      font-size: 1rem;
+    }
+  }
+
+  /* SECURITY SHIELD EMBLEM MODULE CARD */
+  .sell-with-us-page__shield-card {
+    display: flex;
+    width: 100%;
+    max-width: 390px;
+    flex-direction: column;
+    align-items: center;
+    justify-self: center;
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(104, 118, 75, 0.18);
+    border-radius: 20px;
+    background: #f0f7f4; // Gentle safe escrow soft green tint wash background
+    box-shadow: 0 16px 38px rgba(20, 45, 32, 0.06);
+    text-align: center;
+    box-sizing: border-box;
+
+    @media (max-width: 768px) {
+      max-width: none;
+    }
+
+    >svg {
+      margin-bottom: 1.2rem;
+      color: Variables.$color-primary;
+      font-size: 2.3rem;
+    }
+
+    h3 {
+      margin: 0 0 0.4rem;
+      color: Variables.$color-text-main;
+      font-size: 1.15rem;
+      font-weight: 850;
+    }
+
+    strong {
+      margin-bottom: 0.7rem;
+      color: Variables.$color-primary;
+      font-size: 0.86rem;
+    }
+
+    p {
+      margin: 0;
+      color: Variables.$color-text-muted;
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+  }
 }
-@media (max-width: 768px) {
-gap: 2rem;
-padding: 3.5rem 0;
-}
-&-copy {
-display: flex;
-flex-direction: column;
-align-items: flex-start;
-text-align: left;
-width: 100%;
-h2 {
-margin: 0 0 0.8rem;
-color: Variables.$color-text-main;
-font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-font-weight: 800;
-letter-spacing: -0.045em;
-line-height: 1.15;
-}
-h3 {
-margin: 1.4rem 0 0.35rem;
-color: Variables.$color-text-main;
-font-size: 1.1rem;
-font-weight: 800;
-}
-}
-/* LIST VERIFICATION CHECK TICKS ELEMENTS */
-.sell-with-us-page__benefit-list {
-display: flex;
-width: 100%;
-flex-direction: column;
-gap: 0.8rem;
-margin: 1.5rem 0 1.8rem;
-padding: 0;
-list-style: none;
-li {
-display: flex;
-align-items: flex-start;
-gap: 0.65rem;
-color: Variables.$color-text-main;
-font-size: 0.88rem;
-line-height: 1.55;
-text-align: left;
-}
-svg {
-flex: 0 0 auto;
-margin-top: 0.15rem;
-color: #21834c; // Success confirmations green
-font-size: 1rem;
-}
-}
-/* SECURITY SHIELD EMBLEM MODULE CARD */
-.sell-with-us-page__shield-card {
-display: flex;
-width: 100%;
-max-width: 390px;
-flex-direction: column;
-align-items: center;
-justify-self: center;
-padding: 2.5rem 2rem;
-border: 1px solid rgba(104, 118, 75, 0.18);
-border-radius: 20px;
-background: #f0f7f4; // Gentle safe escrow soft green tint wash background
-box-shadow: 0 16px 38px rgba(20, 45, 32, 0.06);
-text-align: center;
-box-sizing: border-box;
-@media (max-width: 768px) {
-max-width: none;
-}
-> svg {
-margin-bottom: 1.2rem;
-color: Variables.$color-primary;
-font-size: 2.3rem;
-}
-h3 {
-margin: 0 0 0.4rem;
-color: Variables.$color-text-main;
-font-size: 1.15rem;
-font-weight: 850;
-}
-strong {
-margin-bottom: 0.7rem;
-color: Variables.$color-primary;
-font-size: 0.86rem;
-}
-p {
-margin: 0;
-color: Variables.$color-text-muted;
-font-size: 0.85rem;
-line-height: 1.65;
-}
-}
-}
+
 /* ==========================================================================
 7. TRANSACTION FEES CARD ESTIMATORS (.sell-with-us-page__pricing-flow)
 ========================================================================== */
 .sell-with-us-page__pricing-flow {
-display: grid;
-grid-template-columns: minmax(0, 1fr);
-gap: 0.8rem;
-width: 100%;
-margin: 0 auto;
-box-sizing: border-box;
-@include Variables.media-up(Variables.$breakpoint-md) {
-grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-gap: 1.5rem;
-width: min(850px, 100%);
-align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  @include Variables.media-up(Variables.$breakpoint-md) {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 1.5rem;
+    width: min(850px, 100%);
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    max-width: 560px;
+  }
 }
-@media (max-width: 768px) {
-max-width: 560px;
-}
-}
+
 .sell-with-us-page__pricing-card {
-display: flex;
-min-height: 175px;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-padding: 2rem 1.5rem;
-border: 1px solid Variables.$color-border;
-border-radius: 17px;
-background: Variables.$color-bg-light;
-text-align: center;
-box-sizing: border-box;
-@include Variables.media-up(Variables.$breakpoint-md) {
-min-height: 210px;
+  display: flex;
+  min-height: 175px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  border: 1px solid Variables.$color-border;
+  border-radius: 17px;
+  background: Variables.$color-bg-light;
+  text-align: center;
+  box-sizing: border-box;
+
+  @include Variables.media-up(Variables.$breakpoint-md) {
+    min-height: 210px;
+  }
+
+  span {
+    margin-bottom: 1rem;
+    color: Variables.$color-text-muted;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  strong {
+    margin-bottom: 0.9rem;
+    color: Variables.$color-text-main;
+    font-size: 2.1rem;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+  }
+
+  p {
+    max-width: 250px;
+    margin: 0;
+    color: Variables.$color-text-muted;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .sell-with-us-page__seller-price {
+    color: Variables.$color-text-muted;
+  }
+
+  &--highlight {
+    border-color: rgba(104, 118, 75, 0.32);
+    background: #fbfcfa;
+    box-shadow: 0 14px 34px rgba(20, 45, 32, 0.07);
+
+    >span,
+    >strong {
+      color: Variables.$color-primary;
+    }
+  }
 }
-span {
-margin-bottom: 1rem;
-color: Variables.$color-text-muted;
-font-size: 0.7rem;
-font-weight: 800;
-letter-spacing: 0.06em;
-text-transform: uppercase;
-}
-strong {
-margin-bottom: 0.9rem;
-color: Variables.$color-text-main;
-font-size: 2.1rem;
-font-weight: 900;
-letter-spacing: -0.05em;
-line-height: 1.1;
-}
-p {
-max-width: 250px;
-margin: 0;
-color: Variables.$color-text-muted;
-font-size: 0.84rem;
-line-height: 1.6;
-}
-.sell-with-us-page__seller-price {
-color: Variables.$color-text-muted;
-}
-&--highlight {
-border-color: rgba(104, 118, 75, 0.32);
-background: #fbfcfa;
-box-shadow: 0 14px 34px rgba(20, 45, 32, 0.07);
-> span,
-> strong {
-color: Variables.$color-primary;
-}
-}
-}
+
 .sell-with-us-page__pricing-arrow {
-color: Variables.$color-primary;
-font-size: 1.5rem;
-display: flex;
-justify-content: center;
-transform: rotate(90deg); // Points straight down on fluid stacked handviews
-@include Variables.media-up(Variables.$breakpoint-md) {
-transform: none; // Restores standard forward tracking row layout flow on desktop
+  color: Variables.$color-primary;
+  font-size: 1.5rem;
+  display: flex;
+  justify-content: center;
+  transform: rotate(90deg); // Points straight down on fluid stacked handviews
+
+  @include Variables.media-up(Variables.$breakpoint-md) {
+    transform: none; // Restores standard forward tracking row layout flow on desktop
+  }
 }
-}
+
 /* ==========================================================================
 8. TERMINAL CLOSING REGISTRATION CALL-TO-ACTION (.sell-with-us-page__final)
 ========================================================================== */
 .sell-with-us-page__final {
-display: flex;
-flex-direction: column;
-align-items: center;
-margin: 2rem 0 4rem;
-padding: clamp(2.5rem, 6vw, 5rem) 1.5rem;
-border: 1px solid Variables.$color-border;
-border-radius: 22px;
-background: Variables.$color-bg-light;
-text-align: center;
-box-sizing: border-box;
-h2 {
-max-width: 760px;
-margin: 0 0 0.85rem;
-color: Variables.$color-text-main;
-font-size: clamp(1.9rem, 4vw, 2.8rem);
-font-weight: 850;
-letter-spacing: -0.05em;
-line-height: 1.15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2rem 0 4rem;
+  padding: clamp(2.5rem, 6vw, 5rem) 1.5rem;
+  border: 1px solid Variables.$color-border;
+  border-radius: 22px;
+  background: Variables.$color-bg-light;
+  text-align: center;
+  box-sizing: border-box;
+
+  h2 {
+    max-width: 760px;
+    margin: 0 0 0.85rem;
+    color: Variables.$color-text-main;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 850;
+    letter-spacing: -0.05em;
+    line-height: 1.15;
+  }
+
+  p {
+    max-width: 540px;
+    margin: 0 0 1.7rem;
+    color: Variables.$color-text-muted;
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
 }
-p {
-max-width: 540px;
-margin: 0 0 1.7rem;
-color: Variables.$color-text-muted;
-font-size: 0.92rem;
-line-height: 1.7;
-}
-}
+
 /* ==========================================================================
 SHARED UNIQUE SYSTEM COMPONENT BUTTON SPECIFICATIONS (.sell-with-us-page__button)
 ========================================================================== */
 .sell-with-us-page__button {
-display: inline-flex;
-min-height: Variables.$touch-target-min; // Follows 48px tactile touch parameters guidelines globally
-align-items: center;
-justify-content: center;
-gap: 0.65rem;
-padding: 0.8rem 1.4rem;
-border: 1px solid transparent;
-border-radius: 12px;
-font-size: 0.9rem;
-font-weight: 750;
-text-align: center;
-text-decoration: none;
-box-sizing: border-box;
-transition: background-color 180ms ease,
-border-color 180ms ease,
-transform 180ms ease,
-box-shadow 180ms ease;
-@media (max-width: 480px) {
-width: 100%; // Spans full horizontal bounds on small phone handsets
+  display: inline-flex;
+  min-height: Variables.$touch-target-min; // Follows 48px tactile touch parameters guidelines globally
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 750;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+
+  @media (max-width: 480px) {
+    width: 100%; // Spans full horizontal bounds on small phone handsets
+  }
+
+  svg {
+    flex: 0 0 auto;
+    font-size: 1.05rem;
+    transition: transform 180ms ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+
+    svg {
+      transform: translateX(3px);
+    }
+  }
+
+  &--primary {
+    border-color: Variables.$color-primary;
+    background: Variables.$color-primary;
+    color: Variables.$color-text-light;
+    box-shadow: 0 4px 12px rgba(104, 118, 75, 0.15);
+
+    &:hover {
+      background: Variables.$color-primary-hover;
+      box-shadow: 0 6px 16px rgba(104, 118, 75, 0.22);
+    }
+  }
+
+  &--secondary {
+    border-color: Variables.$color-border;
+    background: #ffffff;
+    color: Variables.$color-text-main;
+
+    &:hover {
+      border-color: Variables.$color-primary;
+      background: Variables.$color-bg-light;
+    }
+  }
 }
-svg {
-flex: 0 0 auto;
-font-size: 1.05rem;
-transition: transform 180ms ease;
-}
-&:hover {
-transform: translateY(-2px);
-svg {
-transform: translateX(3px);
-}
-}
-&--primary {
-border-color: Variables.$color-primary;
-background: Variables.$color-primary;
-color: Variables.$color-text-light;
-box-shadow: 0 4px 12px rgba(104, 118, 75, 0.15);
-&:hover {
-background: Variables.$color-primary-hover;
-box-shadow: 0 6px 16px rgba(104, 118, 75, 0.22);
-}
-}
-&--secondary {
-border-color: Variables.$color-border;
-background: #ffffff;
-color: Variables.$color-text-main;
-&:hover {
-border-color: Variables.$color-primary;
-background: Variables.$color-bg-light;
-}
-}
-}
+
 /* ==========================================================================
 DYNAMIC LAYOUT TIMING MOTIONS (KEYFRAMES)
 ========================================================================== */
 @keyframes sellWithUsFloat {
-0%, 100% { transform: translateY(0); }
-50% { transform: translateY(-7px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
 }
+
 /* Accessibility Guidelines Reduced Motions Overrides Gates */
 @media (prefers-reduced-motion: reduce) {
-.sell-with-us-page__visual-card,
-.sell-with-us-page__floating-card {
-animation: none !important;
-}
-.sell-with-us-page__button {
-transition: none !important;
-&:hover { transform: none !important; }
-&:hover svg { transform: none !important; }
-}
+
+  .sell-with-us-page__visual-card,
+  .sell-with-us-page__floating-card {
+    animation: none !important;
+  }
+
+  .sell-with-us-page__button {
+    transition: none !important;
+
+    &:hover {
+      transform: none !important;
+    }
+
+    &:hover svg {
+      transform: none !important;
+    }
+  }
 }
 
 /* ==========================================================================\n   9. PRODUCT CATEGORIES\n   ========================================================================== */
@@ -993,9 +1093,9 @@ transition: none !important;
     flex-direction: row !important;
     margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
 
-    a{
+    a {
       color: Variables.$color-primary;
-    text-decoration: none;
+      text-decoration: none;
     }
   }
 }
@@ -1044,12 +1144,10 @@ transition: none !important;
     z-index: 0;
     inset: 0;
     content: "";
-    background: linear-gradient(
-      180deg,
-      rgba(13, 19, 19, 0) 28%,
-      rgba(13, 19, 19, 0.12) 48%,
-      rgba(13, 19, 19, 0.78) 100%
-    );
+    background: linear-gradient(180deg,
+        rgba(13, 19, 19, 0) 28%,
+        rgba(13, 19, 19, 0.12) 48%,
+        rgba(13, 19, 19, 0.78) 100%);
     pointer-events: none;
     transition: background 220ms ease;
   }
@@ -1165,6 +1263,7 @@ transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .sell-with-us-page__category-card,
   .sell-with-us-page__category-card img,
   .sell-with-us-page__category-card .sell-with-us-page__category-card__overlay svg {

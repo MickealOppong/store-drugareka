@@ -21,6 +21,7 @@ import { userApi } from "../features/api/userApi";
 import { logoutUser } from "../features/slice/userSlice";
 import { useAppSelector } from "../store";
 
+import { unregisterPushNotifications } from "../service/pushNotificationService";
 import BrandFilter from "./BrandFilter";
 import CategoryTree from "./CategoryTree";
 import ConditionFilter from "./ConditionFilter";
@@ -81,23 +82,24 @@ const MobileNav = () => {
 
   const handleAccountLogout = async () => {
     try {
+      // 1. Unregister this device while authentication is valid.
+      await unregisterPushNotifications();
+
+      // 2. End the backend session.
       await logout(refreshToken).unwrap();
 
+      // 3. Clear local authentication.
       dispatch(logoutUser());
-      dispatch(userApi.util.resetApiState());
 
-      closeMenu();
+      // 4. Reset API state.
+      dispatch(userApi.util.resetApiState());
 
       navigate("/");
     } catch (error) {
-      console.error(
-        "Logout transaction lifecycle exception:",
-        error
-      );
+      console.error("Logout transaction lifecycle exception:", error);
 
       dispatch(logoutUser());
-
-      closeMenu();
+      dispatch(userApi.util.resetApiState());
 
       navigate("/login");
     }

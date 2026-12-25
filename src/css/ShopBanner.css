@@ -1,6 +1,5 @@
-@charset "UTF-8";
 /* ==========================================================================
-   MASTER MARKETING DISPLAY HERO BANNER WRAPPER (.shop-banner)
+   SHOP BANNER
    ========================================================================== */
 .shop-banner {
   display: flex;
@@ -12,21 +11,20 @@
   overflow: hidden;
   box-sizing: border-box;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-  margin: 1.5rem 0 2.5rem 0;
+  margin: 1.5rem 0 2.5rem;
 }
 @media (min-width: 1024px) {
   .shop-banner {
     display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    align-items: center;
-    flex-direction: row;
-    margin: 2rem 0 3.5rem 0;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 0.85fr) minmax(0, 1.35fr);
+    align-items: stretch;
     min-height: 380px;
+    margin: 2rem 0 3.5rem;
   }
 }
 .shop-banner {
   /* =========================================================
-     LEFT LAYOUT PANEL DESCRIPTIONAL DATA BLOCK (.shop-banner__content)
+     SELLING CONTENT
      ========================================================= */
 }
 .shop-banner__content {
@@ -36,6 +34,8 @@
   text-align: left;
   padding: 2rem 1.5rem;
   box-sizing: border-box;
+  min-width: 0;
+  row-gap: 2rem;
 }
 @media (min-width: 640px) {
   .shop-banner__content {
@@ -44,15 +44,12 @@
 }
 @media (min-width: 1024px) {
   .shop-banner__content {
-    padding: 3rem 2.5rem 3rem 4rem;
+    padding: 3rem 2rem 3rem 3rem;
+    justify-content: center;
   }
-}
-.shop-banner__content {
-  /* Core Category Badge Tag Eyebrows */
 }
 .shop-banner__content .shop-banner__eyebrow {
   display: inline-flex;
-  align-items: center;
   gap: 6px;
   font-size: 0.72rem;
   font-weight: 800;
@@ -65,11 +62,8 @@
   font-size: 0.95rem;
   stroke-width: 2.25;
 }
-.shop-banner__content {
-  /* Heading Layout Hierarchies Typography */
-}
 .shop-banner__content h2 {
-  margin: 0 0 0.75rem 0;
+  margin: 0 0 0.75rem;
   font-size: 1.5rem;
   font-weight: 850;
   color: #111111;
@@ -83,11 +77,11 @@
 }
 @media (min-width: 1024px) {
   .shop-banner__content h2 {
-    font-size: 2.2rem;
+    font-size: 1.9rem;
   }
 }
 .shop-banner__content p {
-  margin: 0 0 1.75rem 0;
+  margin: 0 0 1.75rem;
   font-size: 0.92rem;
   line-height: 1.6;
   color: #666666;
@@ -95,7 +89,7 @@
 }
 .shop-banner {
   /* =========================================================
-     PRIMARY ESCAPE CALL-TO-ACTION ANCHOR (.shop-banner__cta)
+     CTA
      ========================================================= */
 }
 .shop-banner__cta {
@@ -103,8 +97,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 44px;
-  padding: 0 1.75rem;
+  min-height: 44px;
+  padding: 0 1.5rem;
   background-color: #66704A;
   color: #ffffff;
   font-size: 0.9rem;
@@ -122,7 +116,7 @@
 }
 .shop-banner__cta svg {
   font-size: 1.1rem;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s ease;
 }
 .shop-banner__cta:hover {
   background-color: #525F3C;
@@ -139,7 +133,9 @@
   outline-offset: 3px;
 }
 .shop-banner {
-  /* Secondary Information Meta Guidelines Notes */
+  /* =========================================================
+     NOTE
+     ========================================================= */
 }
 .shop-banner__note {
   display: block;
@@ -157,13 +153,12 @@
 }
 .shop-banner {
   /* =========================================================
-     RIGHT LAYOUT PANEL MARKETING VISUAL CANVAS (.shop-banner__visual)
+     ORIGINAL BANNER IMAGE
      ========================================================= */
 }
 .shop-banner__visual {
   position: relative;
   width: 100%;
-  /* 🚀 THE FIXED HEIGHT FIX: Raised height bounds on small screens to expand asset visibility */
   height: 240px;
   background-color: rgba(102, 112, 74, 0.04);
   overflow: hidden;
@@ -200,19 +195,244 @@
     inset: 0;
   }
 }
+.shop-banner {
+  /* =========================================================
+     CATEGORY CAROUSEL PANEL
+     ========================================================= */
+}
+.shop-banner__categories {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  justify-content: center;
+  overflow: hidden;
+}
+@media (min-width: 1024px) {
+  .shop-banner__categories {
+    padding: 2rem 1.5rem;
+    border-left: 1px solid #e5e5e5;
+  }
+}
+.shop-banner__categories-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.shop-banner__categories-header h3 {
+  margin: 0;
+  color: #111111;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+@media (min-width: 1024px) {
+  .shop-banner__categories-header h3 {
+    font-size: 1.3rem;
+  }
+}
+.shop-banner__categories-eyebrow {
+  display: block;
+  color: #66704A;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.35rem;
+}
+.shop-banner {
+  /* =========================================================
+     CAROUSEL NAVIGATION
+     ========================================================= */
+}
+.shop-banner__carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+.shop-banner__carousel-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+  background: white;
+  color: #111111;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.shop-banner__carousel-controls button svg {
+  font-size: 1.15rem;
+}
+.shop-banner__carousel-controls button:hover {
+  background-color: #66704A;
+  border-color: #66704A;
+  color: white;
+}
+.shop-banner__carousel-controls button:active {
+  transform: scale(0.94);
+}
+.shop-banner__carousel-controls button:focus-visible {
+  outline: 2px solid #66704A;
+  outline-offset: 3px;
+}
+.shop-banner {
+  /* =========================================================
+     CATEGORY CAROUSEL TRACK
+     ========================================================= */
+}
+.shop-banner__carousel {
+  display: flex;
+  gap: 0.85rem;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.15rem 0 0.85rem;
+  scrollbar-width: thin;
+  scrollbar-color: #66704A transparent;
+}
+.shop-banner__carousel::-webkit-scrollbar {
+  height: 5px;
+}
+.shop-banner__carousel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.shop-banner__carousel::-webkit-scrollbar-thumb {
+  background: #66704A;
+  border-radius: 10px;
+}
+.shop-banner {
+  /* =========================================================
+     CATEGORY CARD
+     ========================================================= */
+}
+.shop-banner__category-card {
+  position: relative;
+  display: block;
+  flex: 0 0 145px;
+  height: 185px;
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: rgba(102, 112, 74, 0.08);
+  text-decoration: none;
+  scroll-snap-align: start;
+  isolation: isolate;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+@media (min-width: 1024px) {
+  .shop-banner__category-card {
+    flex-basis: 135px;
+    height: 180px;
+  }
+}
+.shop-banner__category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.13);
+}
+.shop-banner__category-card:hover .shop-banner__category-image {
+  transform: scale(1.07);
+}
+.shop-banner__category-card:focus-visible {
+  outline: 3px solid #66704A;
+  outline-offset: 3px;
+}
+.shop-banner__category-image-wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+.shop-banner__category-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+  transition: transform 0.4s ease;
+}
+.shop-banner__category-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 25%, rgba(0, 0, 0, 0.18) 55%, rgba(0, 0, 0, 0.76) 100%);
+}
+.shop-banner__category-name {
+  position: absolute;
+  left: 0.8rem;
+  right: 0.8rem;
+  bottom: 0.9rem;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: left;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.shop-banner {
+  /* =========================================================
+     LOADING / EMPTY STATES
+     ========================================================= */
+}
+.shop-banner__categories-loading, .shop-banner__categories-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  padding: 1rem;
+  color: #666666;
+  font-size: 0.85rem;
+  text-align: center;
+}
 
 /* ==========================================================================
-   ACCESSIBILITY OVERRIDES: PREFERS REDUCED MOTION GATES
+   RESPONSIVE MOBILE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 640px) {
+  .shop-banner {
+    border-radius: 16px;
+  }
+  .shop-banner__categories {
+    padding: 1.5rem 1rem;
+  }
+  .shop-banner__category-card {
+    flex-basis: 125px;
+    height: 160px;
+  }
+  .shop-banner__categories-header h3 {
+    font-size: 1.1rem;
+  }
+  .shop-banner__carousel-controls button {
+    width: 32px;
+    height: 32px;
+  }
+}
+/* ==========================================================================
+   ACCESSIBILITY: REDUCED MOTION
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .shop-banner__cta {
+  .shop-banner__cta, .shop-banner__category-card, .shop-banner__category-image, .shop-banner__carousel-controls button {
     transition: none !important;
   }
-  .shop-banner__cta:active {
+  .shop-banner__cta:active, .shop-banner__category-card:hover {
     transform: none !important;
   }
-  .shop-banner__cta:hover svg {
+  .shop-banner__cta:hover svg, .shop-banner__category-card:hover .shop-banner__category-image {
     transform: none !important;
+  }
+  .shop-banner__carousel {
+    scroll-behavior: auto;
   }
 }
 html {

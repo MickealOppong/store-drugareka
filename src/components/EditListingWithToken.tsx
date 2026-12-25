@@ -24,10 +24,104 @@ import SearchSelect from "./SearchSelect";
 
 const MAX_IMAGES = 8;
 const MAX_TOTAL_IMAGE_BYTES = 5_000_000;
+const MAX_IMAGE_BYTES = 600_000;
+
+const SUPPORTED_OUTPUT_TYPES: Record<string, string> = {
+  "image/webp": "webp",
+  "image/jpeg": "jpg",
+  "image/png": "png",
+};
 
 export type TFile = {
-  file: Blob;
+  file: File;
   preview: string;
+};
+
+/**
+ * Compress one image to the requested byte limit.
+ *
+ * The helper retries with progressively smaller dimensions and quality.
+ * Files that are already within the limit are kept as-is.
+ */
+const compressListingImage = async (
+  input: File,
+  targetBytes: number,
+): Promise<File> => {
+  if (!Number.isFinite(targetBytes) || targetBytes <= 0) {
+    throw new Error("Usuń zdjęcie, aby zwolnić miejsce.");
+  }
+
+  if (!input.type.startsWith("image/") || input.type === "image/svg+xml") {
+    throw new Error("Wybierz prawidłowy plik zdjęcia.");
+  }
+
+  if (input.size > 0 && input.size <= targetBytes) {
+    return input;
+  }
+
+  const attempts = [
+    { maxWidthOrHeight: 1920, initialQuality: 0.85 },
+    { maxWidthOrHeight: 1600, initialQuality: 0.78 },
+    { maxWidthOrHeight: 1400, initialQuality: 0.70 },
+    { maxWidthOrHeight: 1200, initialQuality: 0.62 },
+    { maxWidthOrHeight: 1000, initialQuality: 0.55 },
+    { maxWidthOrHeight: 800, initialQuality: 0.45 },
+  ];
+
+  let source: File = input;
+  let lastError: unknown;
+
+  for (const attempt of attempts) {
+    try {
+      const compressed = await imageCompression(source, {
+        maxSizeMB: targetBytes / (1024 * 1024),
+        maxWidthOrHeight: attempt.maxWidthOrHeight,
+        initialQuality: attempt.initialQuality,
+        useWebWorker: false,
+        fileType: "image/webp",
+        preserveExif: false,
+      });
+
+      const extension = SUPPORTED_OUTPUT_TYPES[compressed.type];
+
+      if (
+        extension &&
+        compressed.size > 0 &&
+        compressed.size <= targetBytes
+      ) {
+        const baseName = input.name.replace(/\.[^.]+$/, "") || "listing-image";
+
+        return new File(
+          [compressed],
+          `${baseName}.${extension}`,
+          {
+            type: compressed.type,
+            lastModified: input.lastModified || Date.now(),
+          },
+        );
+      }
+
+      if (compressed.size > 0 && compressed.type.startsWith("image/")) {
+        source = new File(
+          [compressed],
+          input.name,
+          {
+            type: compressed.type,
+            lastModified: input.lastModified || Date.now(),
+          },
+        );
+      }
+    } catch (compressionError) {
+      lastError = compressionError;
+      // Try the next, more aggressive compression profile.
+    }
+  }
+
+  console.error("Unable to compress listing image:", lastError);
+
+  throw new Error(
+    `Nie udało się zmniejszyć zdjęcia "${input.name}" do wymaganego rozmiaru. Wybierz inne zdjęcie.`,
+  );
 };
 
 const EditListingWithToken = () => {
@@ -37,6 +131,7 @@ const EditListingWithToken = () => {
   const compressionLock = useRef(false);
   const previewUrls = useRef(new Set<string>());
   const mounted = useRef(true);
+  const listingLoadRequest = useRef(0);
 
   useEffect(() => {
     mounted.current = true;
@@ -75,75 +170,151 @@ const EditListingWithToken = () => {
   const { t } = useTranslation();
 
   async function fetchListing() {
-    const response = await getListing(parseInt(listingId as string));
+    if (!listingId) return;
 
-    const listing = response.data as TListTrans;
+    const requestId = ++listingLoadRequest.current;
 
-    const mediaObj: TFile[] = await Promise.all(
-      listing.media.map(async (item) => {
+    try {
+      setIsCompressing(true);
+      setError("");
+
+      const response = await getListing(parseInt(listingId, 10));
+
+      if (!response.data) {
+        throw new Error("Nie udało się pobrać ogłoszenia.");
+      }
+
+      const listing = response.data as TListTrans;
+
+      if (!Array.isArray(listing.media)) {
+        throw new Error("Nie udało się pobrać zdjęć ogłoszenia.");
+      }
+
+      if (listing.media.length > MAX_IMAGES) {
+        throw new Error("Ogłoszenie zawiera więcej niż 8 zdjęć.");
+      }
+
+      // Process sequentially to limit peak memory use on mobile devices.
+      const mediaObj: TFile[] = [];
+
+      for (const item of listing.media) {
         const res = await fetch(item.image);
-        if (!res.ok)
-          throw new Error(`Failed to download binary asset payload.`);
+
+        if (!res.ok) {
+          throw new Error("Nie udało się pobrać zdjęcia ogłoszenia.");
+        }
 
         const rawBlob = await res.blob();
-
-        // --- EXTRACT YOUR ACTUAL EXTRACTED FILENAME ---
         const extractedFileName =
-          new URL(item.image).pathname.split("/").pop() || "image.jpg";
+          new URL(item.image, window.location.href).pathname.split("/").pop() ||
+          "image.jpg";
 
-        // Instantiate the file object using its real system storage filename parameters
-        const nativeFile = new File([rawBlob], extractedFileName, {
-          type: rawBlob.type,
+        const originalFile = new File([rawBlob], extractedFileName, {
+          type: rawBlob.type || "image/jpeg",
+          lastModified: Date.now(),
         });
 
-        return {
-          file: nativeFile,
+        const optimizedFile = await compressListingImage(
+          originalFile,
+          MAX_IMAGE_BYTES,
+        );
+
+        if (
+          !mounted.current ||
+          requestId !== listingLoadRequest.current
+        ) {
+          return;
+        }
+
+        mediaObj.push({
+          file: optimizedFile,
+          // Preserve the remote preview URL; submit the optimized File.
           preview: item.image,
-        };
-      }),
-    );
+        });
+      }
 
-    setImages(mediaObj);
+      const totalBytes = mediaObj.reduce(
+        (total, image) => total + image.file.size,
+        0,
+      );
 
-    setFormData({
-      id: listing.listingId,
-      name: listing.productName,
-      category: {
-        name: listing?.category.name,
-        path: listing?.category.path,
-      },
-      description: listing.productDescription,
-      price: String(listing.newPrice),
-      condition: listing.productCondition,
-      brand: listing.brand,
-      minPrice: String(listing.minPrice),
-      sku: listing.sku || "EA",
-      shippingInfo: listing.shipping,
-      status: listing.inventoryStatus,
-      images: [],
-      imageSortOrder: [],
-      quantity: String(listing.quantity),
-      shippingMethod: listing.shippingMethod,
-      itemSize: listing.itemSize,
-      shippingCostPayer: listing.shippingCostPayer ?? "BUYER",
-      model: listing.model,
-      collectionCity: '',
-      itemNumber: listing.itemNumber,
-      width: String(listing.width),
-      height: String(listing.height),
-      depth: String(listing.depth),
-      yearMade: String(listing.productionYear),
-    });
+      if (totalBytes > MAX_TOTAL_IMAGE_BYTES) {
+        throw new Error("Łączny rozmiar zdjęć przekracza 5 MB.");
+      }
 
-    setIsCollectAvailable(Boolean(listing.personalCollectionAvailable))
-    setCollectionCity(listing.collectionCity ? listing.collectionCity : '')
-    setCategory(listing.category);
+      if (
+        !mounted.current ||
+        requestId !== listingLoadRequest.current
+      ) {
+        return;
+      }
+
+      setImages(mediaObj);
+
+      setFormData({
+        id: listing.listingId,
+        name: listing.productName,
+        category: {
+          name: listing?.category.name,
+          path: listing?.category.path,
+        },
+        description: listing.productDescription,
+        price: String(listing.newPrice),
+        condition: listing.productCondition,
+        brand: listing.brand,
+        minPrice: String(listing.minPrice),
+        sku: listing.sku || "EA",
+        shippingInfo: listing.shipping,
+        status: listing.inventoryStatus,
+        images: [],
+        imageSortOrder: [],
+        quantity: String(listing.quantity),
+        shippingMethod: listing.shippingMethod,
+        itemSize: listing.itemSize,
+        shippingCostPayer: listing.shippingCostPayer ?? "BUYER",
+        model: listing.model,
+        collectionCity: "",
+        itemNumber: listing.itemNumber,
+        width: String(listing.width),
+        height: String(listing.height),
+        depth: String(listing.depth),
+        yearMade: String(listing.productionYear),
+      });
+
+      setIsCollectAvailable(Boolean(listing.personalCollectionAvailable));
+      setCollectionCity(listing.collectionCity || "");
+      setCategory(listing.category);
+    } catch (loadError) {
+      console.error("Failed to load listing:", loadError);
+
+      if (
+        mounted.current &&
+        requestId === listingLoadRequest.current
+      ) {
+        setError(
+          loadError instanceof Error
+            ? loadError.message
+            : "Nie udało się pobrać ogłoszenia.",
+        );
+      }
+    } finally {
+      if (
+        mounted.current &&
+        requestId === listingLoadRequest.current
+      ) {
+        setIsCompressing(false);
+      }
+    }
   }
 
 
 
   useEffect(() => {
-    fetchListing();
+    void fetchListing();
+
+    return () => {
+      listingLoadRequest.current += 1;
+    };
   }, [listingId]);
   /**
    * * navigate hook
@@ -218,74 +389,108 @@ const EditListingWithToken = () => {
   };
 
   const handleImageUpload = async (e: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? []);
+    const selectedFiles = Array.from(e.target.files ?? []);
     e.target.value = "";
-    if (!files.length || compressionLock.current) return;
 
-    const available = MAX_IMAGES - images.length;
-    if (available <= 0) return;
+    if (!selectedFiles.length || compressionLock.current) return;
+
+    const availableSlots = MAX_IMAGES - images.length;
+
+    if (availableSlots <= 0) {
+      setError("Możesz dodać maksymalnie 8 zdjęć.");
+      return;
+    }
+
+    const filesToProcess = selectedFiles.slice(0, availableSlots);
+
+    if (selectedFiles.length > availableSlots) {
+      setError("Możesz dodać maksymalnie 8 zdjęć. Przetwarzam tylko dostępne miejsca.");
+    } else {
+      setError("");
+    }
+
+    const currentBytes = images.reduce(
+      (total, image) => total + image.file.size,
+      0,
+    );
+    const remainingBytes = MAX_TOTAL_IMAGE_BYTES - currentBytes;
+
+    if (remainingBytes <= 0) {
+      setError("Łączny rozmiar zdjęć osiągnął 5 MB. Usuń zdjęcie, aby dodać kolejne.");
+      return;
+    }
+
+    const targetBytes = Math.min(
+      MAX_IMAGE_BYTES,
+      Math.floor(remainingBytes / filesToProcess.length),
+    );
+
+    if (targetBytes <= 0) {
+      setError("Nie ma wystarczającego miejsca na kolejne zdjęcie.");
+      return;
+    }
 
     compressionLock.current = true;
     setIsCompressing(true);
-    setError("");
+
     const newImages: TFile[] = [];
-    const remainingBytes = MAX_TOTAL_IMAGE_BYTES - images.reduce((sum, image) => sum + image.file.size, 0);
-    const targetBytes = Math.min(600_000, Math.floor(remainingBytes / Math.min(files.length, available)));
 
     try {
-      if (targetBytes <= 0) throw new Error("Usuń zdjęcie, aby zwolnić miejsce.");
-      for (const file of files.slice(0, available)) {
-        if (!file.type.startsWith("image/")) {
-          throw new Error("Wybierz prawidłowy plik zdjęcia.");
-        }
-
-        const compressed = await imageCompression(file, {
-          maxSizeMB: targetBytes / (1024 * 1024),
-          maxWidthOrHeight: 1920,
-          initialQuality: 0.85,
-          useWebWorker: true,
-          fileType: "image/webp",
-          preserveExif: false,
-        });
-
-        // Use the actual encoder output type (some browsers fall back to PNG).
-        const extensions: Record<string, string> = {
-          "image/webp": "webp",
-          "image/jpeg": "jpg",
-          "image/png": "png",
-        };
-        const extension = extensions[compressed.type];
-        if (!extension || compressed.size > targetBytes || compressed.size === 0) {
-          throw new Error("Nie udało się zoptymalizować zdjęcia. Wybierz inne zdjęcie.");
-        }
-        const optimized = new File(
-          [compressed],
-          `${file.name.replace(/\.[^.]+$/, "")}.${extension}`,
-          { type: compressed.type, lastModified: file.lastModified }
+      for (const file of filesToProcess) {
+        const optimizedFile = await compressListingImage(
+          file,
+          targetBytes,
         );
+
         if (!mounted.current) return;
-        const preview = URL.createObjectURL(optimized);
+
+        const preview = URL.createObjectURL(optimizedFile);
         previewUrls.current.add(preview);
-        newImages.push({ file: optimized, preview });
+
+        newImages.push({
+          file: optimizedFile,
+          preview,
+        });
       }
 
       const combined = [...images, ...newImages];
-      if (combined.reduce((sum, image) => sum + image.file.size, 0) > MAX_TOTAL_IMAGE_BYTES) {
+      const combinedBytes = combined.reduce(
+        (total, image) => total + image.file.size,
+        0,
+      );
+
+      if (combined.length > MAX_IMAGES) {
+        throw new Error("Możesz dodać maksymalnie 8 zdjęć.");
+      }
+
+      if (combinedBytes > MAX_TOTAL_IMAGE_BYTES) {
         throw new Error("Łączny rozmiar zdjęć przekracza 5 MB.");
       }
-      if (mounted.current) setImages(combined);
+
+      if (mounted.current) {
+        setImages(combined);
+      }
     } catch (uploadError) {
       newImages.forEach(({ preview }) => {
         URL.revokeObjectURL(preview);
         previewUrls.current.delete(preview);
       });
-      console.error("Image compression failed", uploadError);
+
+      console.error("Image compression failed:", uploadError);
+
       if (mounted.current) {
-        setError(uploadError instanceof Error ? uploadError.message : "Nie udało się przetworzyć zdjęć.");
+        setError(
+          uploadError instanceof Error
+            ? uploadError.message
+            : "Nie udało się przetworzyć zdjęć.",
+        );
       }
     } finally {
       compressionLock.current = false;
-      if (mounted.current) setIsCompressing(false);
+
+      if (mounted.current) {
+        setIsCompressing(false);
+      }
     }
   };
 
@@ -312,8 +517,16 @@ const EditListingWithToken = () => {
     handleSubmit(action);
   };
   const handleSubmit = async (action: string) => {
-    if (compressionLock.current) return;
-    if (images.length > MAX_IMAGES || images.reduce((sum, image) => sum + image.file.size, 0) > MAX_TOTAL_IMAGE_BYTES) {
+    if (compressionLock.current || isCompressing) {
+      setError("Poczekaj, aż optymalizacja zdjęć zostanie zakończona.");
+      return;
+    }
+
+    if (
+      images.length > MAX_IMAGES ||
+      images.reduce((sum, image) => sum + image.file.size, 0) >
+      MAX_TOTAL_IMAGE_BYTES
+    ) {
       setError("Maksymalnie 8 zdjęć o łącznym rozmiarze do 5 MB. Usuń lub zastąp zbyt duże zdjęcia.");
       return;
     }
@@ -355,8 +568,12 @@ const EditListingWithToken = () => {
       collectionCity
     );
 
-    images.forEach((file, index) => {
-      dataToSend.append("images", file.file);
+    images.forEach((image, index) => {
+      dataToSend.append(
+        "images",
+        image.file,
+        image.file.name || `listing-image-${index + 1}.webp`,
+      );
       dataToSend.append("imageSortOrder", String(index));
     });
 
@@ -373,33 +590,36 @@ const EditListingWithToken = () => {
       if (response.error) {
         const errorResponse = response.error as {
           data?: {
-            message?: any;
-            error?: Record<string, unknown>;
+            message?: unknown;
           };
           status?: number;
           message?: string;
         };
 
-        const messages: string[] = [];
-        const responseMessage = errorResponse.data?.message as
-          | string
-          | Record<string, string>;
+        const responseMessage = errorResponse.data?.message;
 
         if (typeof responseMessage === "string") {
           setError(responseMessage);
+        } else if (
+          responseMessage &&
+          typeof responseMessage === "object"
+        ) {
+          setError(
+            Object.values(responseMessage as Record<string, unknown>)
+              .map((value) => String(value))
+              .join("\n"),
+          );
         } else {
-          const errors = Object.values(responseMessage);
-
-          if (messages.length === 0 && errorResponse.message) {
-            errors.map((error) => {
-              messages.push(error);
-            });
-          }
-
-          setError(errors.join("\n"));
+          setError(
+            errorResponse.message ||
+            "Nie udało się zaktualizować ogłoszenia.",
+          );
         }
       }
-    } catch (error: any) { }
+    } catch (submitError) {
+      console.error("Listing update failed:", submitError);
+      setError("Wystąpił błąd podczas aktualizacji ogłoszenia.");
+    }
   };
 
   const handleCategoryChange = (category: string, path: string) => {

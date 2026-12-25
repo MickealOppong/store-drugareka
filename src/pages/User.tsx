@@ -18,6 +18,7 @@ import '../css/Admin.css';
 import { useLogoutMutation } from "../features/api/authApi";
 import { userApi } from "../features/api/userApi";
 import { logoutUser } from "../features/slice/userSlice";
+import { unregisterPushNotifications } from "../service/pushNotificationService";
 
 interface UserSidebarProps {
   onNavigate: () => void;
@@ -32,13 +33,25 @@ const User: React.FC<UserSidebarProps> = ({ onNavigate }) => {
 
   const handleAccountLogout = async () => {
     try {
+      // 1. Unregister this device while authentication is valid.
+      await unregisterPushNotifications();
+
+      // 2. End the backend session.
       await logout(refreshToken).unwrap();
+
+      // 3. Clear local authentication.
       dispatch(logoutUser());
-         dispatch(userApi.util.resetApiState());
+
+      // 4. Reset API state.
+      dispatch(userApi.util.resetApiState());
+
       navigate("/");
     } catch (error) {
       console.error("Logout transaction lifecycle exception:", error);
+
       dispatch(logoutUser());
+      dispatch(userApi.util.resetApiState());
+
       navigate("/login");
     }
   };
@@ -81,15 +94,15 @@ const User: React.FC<UserSidebarProps> = ({ onNavigate }) => {
           <FiCreditCard className="al-nav-link__icon" />
           <span>{t("user_sidebar.menu.payouts")}</span>
         </NavLink>
-           <NavLink to="/account/me" className="al-nav-link" onClick={onNavigate}>
+        <NavLink to="/account/me" className="al-nav-link" onClick={onNavigate}>
           <FiUser className="al-nav-link__icon" />
           <span>{t("user_sidebar.menu.my_profile")}</span>
         </NavLink>
-            <NavLink to="/shop" className="al-nav-link" onClick={onNavigate}>
+        <NavLink to="/shop" className="al-nav-link" onClick={onNavigate}>
           <FiShoppingBag className="al-nav-link__icon" />
           <span>{t("user_sidebar.menu.shop")}</span>
         </NavLink>
-       
+
       </nav>
 
       <div className="al-sidebar-footer">

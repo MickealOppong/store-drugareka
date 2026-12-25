@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "826900824629",
+    "project_id": "kasoa-23ae6",
+    "storage_bucket": "kasoa-23ae6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:826900824629:android:334621face45dc3061e77c",
+        "android_client_info": {
+          "package_name": "pl.kasoa.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCeTClNCU8W7G0ayeOHO-kTU_aebddvLEI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

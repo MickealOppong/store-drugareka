@@ -59,6 +59,7 @@ const EVENT_MAP = {
     tiktok: "CompleteRegistration",
   },
 
+
   vip_clicked: {
     internal: "VIP_CLICKED",
     google: "vip_clicked",

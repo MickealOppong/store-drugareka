@@ -7,7 +7,7 @@ import plLocale from './locales/pl/pl.json';
 
 i18n
   .use(LanguageDetector) // 1. Automatically analyzes browser, headers, and device cookies
-  .use(initReactI18next) 
+  .use(initReactI18next)
   .init({
     resources: {
       en: { translation: enLocale },
@@ -17,11 +17,11 @@ i18n
     // THE SMART DETECT & FALLBACK CONFIGURATION
     // ============================================================
     // Only accept exact matches from this array group
-    supportedLngs: ['en', 'pl', 'fr','tw','de'], 
-    
+    supportedLngs: ['en', 'pl', 'fr', 'tw', 'de'],
+
     // If a user's device is set to an unsupported language (e.g., German 'de' or Spanish 'es'),
     // it skips guessing loops and gracefully snaps flush onto English.
-    fallbackLng: 'pl', 
+    fallbackLng: 'pl',
 
     // Forces regional variants (like 'pl-PL' or 'en-US') to simplify down to their 2-letter roots ('pl', 'en')
     nonExplicitSupportedLngs: true,
@@ -34,7 +34,7 @@ i18n
     },
 
     interpolation: {
-      escapeValue: false 
+      escapeValue: false
     }
   });
 

@@ -20,6 +20,7 @@ import "../css/Admin.css";
 import { useLogoutMutation } from "../features/api/authApi";
 import { userApi } from "../features/api/userApi";
 import { logoutUser } from "../features/slice/userSlice";
+import { unregisterPushNotifications } from "../service/pushNotificationService";
 
 interface AdminSidebarProps {
   onNavigate: () => void;
@@ -31,16 +32,28 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({ onNavigate }) => {
   const { t } = useTranslation();
   const refreshToken = localStorage.getItem("rtk") as string;
   const [logout, { isLoading }] = useLogoutMutation();
-
   const handleAccountLogout = async () => {
     try {
+      // 1. Unregister this device while authenticated.
+      await unregisterPushNotifications();
+
+      // 2. End backend session.
       await logout(refreshToken).unwrap();
+
+      // 3. Clear local authentication.
       dispatch(logoutUser());
+
+      // 4. Reset API state.
       dispatch(userApi.util.resetApiState());
+
+      // 5. Navigate.
       navigate("/");
     } catch (error) {
       console.error("Admin logout session interception error:", error);
+
       dispatch(logoutUser());
+      dispatch(userApi.util.resetApiState());
+
       navigate("/login");
     }
   };

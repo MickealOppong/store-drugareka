@@ -1,3 +1,4 @@
+
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { TListPagePayout } from "../../types/TListPagePayouts";
 import type { TListPageUsers } from "../../types/TListPageUsers";
@@ -8,24 +9,34 @@ import type { TVipMember } from "../../types/TVipMember";
 import { CookieService } from "../../util/util";
 import { baseUrl } from "./baseUrl";
 
+type TRegisterDeviceRequest = {
+  token: string;
+  platform: "ANDROID" | "IOS";
+  language: "pl" | "en";
+};
+
+type TUnregisterDeviceRequest = {
+  token: string;
+};
+
 export const userApi = createApi({
   reducerPath: "userApi",
   baseQuery: fetchBaseQuery({
     baseUrl,
     prepareHeaders: (headers) => {
-      // RTK Query runs this function EVERY time you make a request
       const token = CookieService.get("tk") ?? "";
 
       if (token) {
         headers.set("Authorization", `Bearer ${token}`);
       }
-      // user preferred langauge selected
+
       const currentLanguage = localStorage.getItem("i18nextLng") as string;
       headers.set("Accept-Language", currentLanguage);
+
       return headers;
     },
   }),
-  tagTypes: ["users", "user", "roles", 'vip'],
+  tagTypes: ["users", "user", "roles", "vip"],
   endpoints: (build) => ({
     getUser: build.query<TResponseDto, void>({
       query: () => ({
@@ -33,6 +44,7 @@ export const userApi = createApi({
       }),
       providesTags: ["user"],
     }),
+
     stripeConnect: build.mutation<{ url: string }, void>({
       query: () => ({
         url: `/api/seller/stripe/onboarding`,
@@ -40,12 +52,14 @@ export const userApi = createApi({
       }),
       invalidatesTags: ["user", "users"],
     }),
+
     getStripeUpdate: build.query<TUserDto, void>({
       query: () => ({
         url: `/api/users/stripe-update`,
       }),
       providesTags: ["user", "users"],
     }),
+
     changePassword: build.mutation<
       TResponseDto,
       { currentPassword: string; newPassword: string }
@@ -60,21 +74,25 @@ export const userApi = createApi({
       }),
       invalidatesTags: ["user"],
     }),
-    getAllUsers: build.query<TListPageUsers, { page: number, size: number }>({
+
+    getAllUsers: build.query<TListPageUsers, { page: number; size: number }>({
       query: ({ page, size }) => ({
         url: `/api/users/all`,
         params: {
-          page, size
-        }
+          page,
+          size,
+        },
       }),
       providesTags: ["users"],
     }),
+
     getVipMembers: build.query<TVipMember[], void>({
       query: () => ({
         url: `/api/users/vip`,
       }),
       providesTags: ["vip"],
     }),
+
     newUser: build.mutation<void, FormData>({
       query: (body) => ({
         url: `/api/users/new`,
@@ -83,6 +101,7 @@ export const userApi = createApi({
       }),
       invalidatesTags: ["user", "users"],
     }),
+
     editUser: build.mutation<TResponseDto, FormData>({
       query: (body) => ({
         url: `/api/users/edit`,
@@ -91,6 +110,7 @@ export const userApi = createApi({
       }),
       invalidatesTags: ["user", "users"],
     }),
+
     deleteUser: build.mutation<TResponseDto, number>({
       query: (userId) => ({
         url: `/api/users/delete`,
@@ -101,23 +121,30 @@ export const userApi = createApi({
       }),
       invalidatesTags: ["user", "users"],
     }),
+
     allRoles: build.query<string[], void>({
       query: () => ({
         url: `/api/users/roles`,
       }),
     }),
-    getMyPayouts: build.query<TListPagePayout, { page: number; size: number, query: string }>({
+
+    getMyPayouts: build.query<
+      TListPagePayout,
+      { page: number; size: number; query: string }
+    >({
       query: ({ page, size, query }) => ({
         url: "/api/users/payouts",
         params: {
           page,
-          size, query
+          size,
+          query,
         },
       }),
     }),
+
     getShipments: build.query<
       TListShipmentPage,
-      { page: number; size: number; type: string, query: string }
+      { page: number; size: number; type: string; query: string }
     >({
       query: ({ page, size, type, query }) => ({
         url: "/api/shipment/shipments",
@@ -125,10 +152,11 @@ export const userApi = createApi({
           page,
           size,
           type,
-          query
+          query,
         },
       }),
     }),
+
     getPayUPaymentStatus: build.query<String, string>({
       query: (orderNumber) => ({
         url: "/api/payment/payu/status",
@@ -137,23 +165,42 @@ export const userApi = createApi({
         },
       }),
     }),
+
     getPaymentStatus: build.query<String, string>({
       query: (orderNumber) => ({
         url: "/api/payment/stripe/status",
         params: {
-          orderNumber
-        }
+          orderNumber,
+        },
       }),
     }),
+
     stripeConnectDashboard: build.query<TResponseDto, void>({
       query: () => ({
         url: "/api/users/stripe/dashboard",
       }),
     }),
 
+    // Register or update a device for push notifications
+    registerDevice: build.mutation<void, TRegisterDeviceRequest>({
+      query: (body) => ({
+        url: "/api/notifications/devices",
+        method: "POST",
+        body,
+      }),
+    }),
 
+    // Unregister a device from push notifications
+    unregisterDevice: build.mutation<void, TUnregisterDeviceRequest>({
+      query: (body) => ({
+        url: "/api/notifications/devices",
+        method: "DELETE",
+        body,
+      }),
+    }),
   }),
 });
+
 export const {
   useNewUserMutation,
   useEditUserMutation,
@@ -168,6 +215,7 @@ export const {
   useStripeConnectMutation,
   useGetAllUsersQuery,
   useLazyStripeConnectDashboardQuery,
-  useGetVipMembersQuery
-
+  useGetVipMembersQuery,
+  useRegisterDeviceMutation,
+  useUnregisterDeviceMutation,
 } = userApi;

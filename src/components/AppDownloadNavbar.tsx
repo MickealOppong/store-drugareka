@@ -18,6 +18,8 @@ const AppDownloadNavbar = () => {
 
   return (
     <nav
+
+      style={{ display: 'none' }}
       className="app-download-navbar"
       aria-label={t("appDownload.installAndroid")}
     >

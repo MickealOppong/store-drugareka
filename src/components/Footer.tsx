@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import "../css/Footer.css";
@@ -12,23 +12,54 @@ import PaymentMethods from "./PaymentMethods";
 import SocialLinks from "./SocialLinks";
 import VipRegistration from "./VipRegistration";
 
+const VIP_SHOWN_KEY = "vip_dialog_shown";
+
 const Footer = () => {
   const { t } = useTranslation();
   const [vipOpen, setVipOpen] = useState(false);
+  const vipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const vipShown = sessionStorage.getItem("vip_dialog_shown");
+    // Do not automatically show VIP again if it was already displayed.
+    if (localStorage.getItem(VIP_SHOWN_KEY) === "true") {
+      return;
+    }
 
-    if (vipShown) return;
+    vipTimerRef.current = setTimeout(() => {
+      // Check again in case another Footer instance already displayed it.
+      if (localStorage.getItem(VIP_SHOWN_KEY) === "true") {
+        return;
+      }
 
-    const timer = window.setTimeout(() => {
+      // Save immediately so route changes and remounts cannot show it again.
+      localStorage.setItem(VIP_SHOWN_KEY, "true");
       setVipOpen(true);
-      sessionStorage.setItem("vip_dialog_shown", "true");
     }, 3000);
 
-    return () => window.clearTimeout(timer);
+    return () => {
+      if (vipTimerRef.current !== null) {
+        clearTimeout(vipTimerRef.current);
+        vipTimerRef.current = null;
+      }
+    };
   }, []);
 
+  const handleVipOpen = () => {
+    if (vipTimerRef.current !== null) {
+      clearTimeout(vipTimerRef.current);
+      vipTimerRef.current = null;
+    }
+
+    // Manual opening also counts as having shown the VIP dialog.
+    localStorage.setItem(VIP_SHOWN_KEY, "true");
+
+    trackEvent("vip_clicked");
+    setVipOpen(true);
+  };
+
+  const handleVipClose = () => {
+    setVipOpen(false);
+  };
 
   return (
     <footer className="landing-footer">
@@ -73,7 +104,7 @@ const Footer = () => {
             <button
               type="button"
               aria-haspopup="dialog"
-              onClick={() => { trackEvent("vip_clicked"); setVipOpen(true); }}
+              onClick={handleVipOpen}
             >
               {t("landing.footer.join_vip")}
             </button>
@@ -115,20 +146,16 @@ const Footer = () => {
 
       <div>
         <DeliveryMethods />
-
       </div>
 
-
       <div>
-
         <CopyRight />
         <LanguageSwitcher />
       </div>
 
-
       <VipRegistration
         open={vipOpen}
-        onClose={() => setVipOpen(false)}
+        onClose={handleVipClose}
       />
     </footer>
   );

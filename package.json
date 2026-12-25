@@ -7,9 +7,21 @@
     "dev": "vite",
     "build": "node scripts/write-version.mjs && tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "mobile:build": "npm run build && npx cap sync android",
+    "mobile:open": "npx cap open android",
+    "mobile:run": "npx cap run android"
   },
   "dependencies": {
+    "@capacitor-community/local-network": "^9.0.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/browser": "^9.0.3",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/push-notifications": "^9.0.3",
+    "@capawesome/capacitor-google-sign-in": "^9.1.0",
     "@react-oauth/google": "^0.13.5",
     "@reduxjs/toolkit": "^2.12.0",
     "@stomp/stompjs": "^7.3.0",
@@ -32,6 +44,7 @@
     "sockjs-client": "^1.6.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.12.3",
     "@types/react": "^19.2.14",
@@ -48,6 +61,6 @@
     "typescript-eslint": "^8.59.2",
     "vite": "^8.0.12",
     "vite-plugin-mkcert": "^1.17.12",
-    "vite-plugin-pwa": "^2.0.0"
+    "vite-plugin-pwa": "^1.1.0"
   }
 }

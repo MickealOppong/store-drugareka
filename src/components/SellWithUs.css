@@ -1,0 +1,294 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap");
+.sell-with-us-page {
+  overflow-x: clip;
+  color: #f2f4ee;
+  background: #000;
+  font: 400 16px/1.6 Outfit, system-ui, sans-serif;
+}
+.sell-with-us-page * {
+  box-sizing: border-box;
+}
+.sell-with-us-page h1,
+.sell-with-us-page h2,
+.sell-with-us-page h3 {
+  margin: 0 0 20px;
+  font-weight: 300;
+  line-height: 1.1;
+}
+.sell-with-us-page h1 {
+  font-size: clamp(52px, 9vw, 130px);
+}
+.sell-with-us-page h2 {
+  font-size: clamp(36px, 6vw, 84px);
+}
+.sell-with-us-page em {
+  font-style: normal;
+  color: #d5dfc2;
+}
+.sell-with-us-page p,
+.sell-with-us-page span {
+  color: inherit;
+}
+.sell-with-us-page ul {
+  padding: 0;
+  list-style: none;
+}
+.sell-with-us-page__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.sell-with-us-page section {
+  margin: 0;
+  padding: 120px 0;
+}
+.sell-with-us-page__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 10px 0 0;
+  padding: 13px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+  color: #f2f4ee;
+  text-decoration: none;
+}
+.sell-with-us-page__button--primary {
+  border-color: #f2f4ee;
+  color: #000;
+  background: #f2f4ee;
+}
+.sell-with-us-page section.sell-with-us-page__marketplace-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  width: 100vw;
+  min-height: 100svh;
+  margin-left: calc(50% - 50vw);
+  padding: 120px 6vw 8vh;
+}
+.sell-with-us-page__marketplace-hero__content {
+  max-width: 900px;
+}
+.sell-with-us-page__marketplace-hero__visual {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.sell-with-us-page__marketplace-hero__visual .sd-video {
+  height: 100%;
+}
+.sell-with-us-page__marketplace-hero__visual .sd-video video {
+  height: 100%;
+  aspect-ratio: auto;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.sell-with-us-page__marketplace-hero__visual .sd-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(rgba(0, 0, 0, 0.2666666667), rgba(0, 0, 0, 0.6666666667) 55%, #000);
+}
+.sell-with-us-page__marketplace-hero__visual .sd-video button {
+  z-index: 1;
+  top: 90px;
+  right: 24px;
+  bottom: auto;
+}
+.sell-with-us-page__hero-card--large {
+  height: 100%;
+}
+.sell-with-us-page__hero-card--small {
+  display: none;
+}
+.sell-with-us-page__trust-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.sell-with-us-page__trust-item {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.sell-with-us-page__trust-item strong,
+.sell-with-us-page__trust-item span {
+  display: block;
+}
+.sell-with-us-page__trust-item span {
+  color: #a3a99b;
+}
+.sell-with-us-page__category-grid {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+.sell-with-us-page__category-card {
+  position: sticky;
+  top: 0;
+  display: block;
+  height: 100svh;
+  color: #fff;
+  text-decoration: none;
+  background: #000;
+}
+.sell-with-us-page__category-card img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.sell-with-us-page__category-card__overlay {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 20vh 6vw 7vh;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.8666666667));
+}
+.sell-with-us-page__category-card__overlay h3 {
+  margin: 0;
+  font-size: clamp(44px, 9vw, 120px);
+}
+.sell-with-us-page__section-heading a {
+  color: #d5dfc2;
+}
+.sell-with-us-page__intro, .sell-with-us-page__benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.sell-with-us-page__intro-copy {
+  position: sticky;
+  top: 100px;
+}
+.sell-with-us-page__intro-step {
+  display: flex;
+  gap: 24px;
+  padding: 32px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.sell-with-us-page__intro-step strong {
+  font-size: 24px;
+  font-weight: 400;
+}
+.sell-with-us-page__intro-step p {
+  color: #a3a99b;
+}
+.sell-with-us-page__process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.sell-with-us-page__process-card {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.sell-with-us-page__process-card h3 {
+  font-size: 26px;
+}
+.sell-with-us-page__process-card p {
+  color: #a3a99b;
+}
+.sell-with-us-page__process-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  color: #d5dfc2;
+}
+.sell-with-us-page__benefit-list li {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+.sell-with-us-page__shield-card {
+  padding: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.sell-with-us-page__shield-card h3 {
+  font-size: 36px;
+}
+.sell-with-us-page__shield-card p {
+  color: #a3a99b;
+}
+.sell-with-us-page__pricing p {
+  color: #a3a99b;
+}
+.sell-with-us-page section.sell-with-us-page__final {
+  text-align: center;
+}
+.sell-with-us-page section.sell-with-us-page__final small {
+  display: block;
+  max-width: 640px;
+  margin: 40px auto 0;
+  color: #a3a99b;
+}
+
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .sell-with-us-page section.sell-with-us-page__marketplace-hero {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    min-height: 0;
+    padding: 0 24px 48px;
+  }
+  .sell-with-us-page__marketplace-hero__visual {
+    position: static;
+    margin: 0 -24px 28px;
+  }
+  .sell-with-us-page__marketplace-hero__visual .sd-video video {
+    height: auto;
+    aspect-ratio: 16/9;
+    -o-object-fit: contain;
+       object-fit: contain;
+  }
+  .sell-with-us-page__marketplace-hero__visual .sd-video::after {
+    display: none;
+  }
+  .sell-with-us-page__marketplace-hero__visual .sd-video button {
+    top: auto;
+    right: 8px;
+    bottom: 8px;
+  }
+}
+@media (max-width: 800px) {
+  .sell-with-us-page section {
+    padding: 64px 0;
+  }
+  .sell-with-us-page__trust-bar, .sell-with-us-page__process-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sell-with-us-page__intro, .sell-with-us-page__benefits {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .sell-with-us-page__intro-copy {
+    position: static;
+  }
+  .sell-with-us-page__category-card {
+    position: relative;
+    height: auto;
+    margin-bottom: 8px;
+  }
+  .sell-with-us-page__category-card img {
+    display: block;
+    height: auto;
+    aspect-ratio: 3/2;
+  }
+  .sell-with-us-page__category-card__overlay {
+    position: static;
+    padding: 16px 24px 24px;
+  }
+  .sell-with-us-page__category-card__overlay h3 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 480px) {
+  .sell-with-us-page__trust-bar, .sell-with-us-page__process-grid {
+    grid-template-columns: 1fr;
+  }
+}/*# sourceMappingURL=SellWithUs.css.map */

@@ -2,33 +2,34 @@
 @use "Variables.scss" as Variables;
 
 /* ==========================================================================
-   MASTER MARKETING DISPLAY HERO BANNER WRAPPER (.shop-banner)
+   SHOP BANNER
    ========================================================================== */
+
 .shop-banner {
   display: flex;
-  flex-direction: column-reverse; // Content text flows above the asset image on mobile viewports
+  flex-direction: column-reverse;
   width: 100%;
-  background-color: Variables.$background-3; // Gentle sage wash backdrop fill matrix
+  background-color: Variables.$background-3;
   border: 1px solid Variables.$color-border;
   border-radius: 20px;
   overflow: hidden;
   box-sizing: border-box;
   font-family: Variables.$font-sans;
-  margin: 1.5rem 0 2.5rem 0;
+  margin: 1.5rem 0 2.5rem;
+
 
   @include Variables.media-up(Variables.$breakpoint-lg) {
     display: grid;
- 
-    grid-template-columns: 1fr 1.5fr; 
-    align-items: center;
-    flex-direction: row;
-    margin: 2rem 0 3.5rem 0;
-    min-height: 380px; // Raised overall minimum height boundary parameters
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 0.85fr) minmax(0, 1.35fr);
+    align-items: stretch;
+    min-height: 380px;
+    margin: 2rem 0 3.5rem;
   }
 
   /* =========================================================
-     LEFT LAYOUT PANEL DESCRIPTIONAL DATA BLOCK (.shop-banner__content)
+     SELLING CONTENT
      ========================================================= */
+
   &__content {
     display: flex;
     flex-direction: column;
@@ -36,24 +37,25 @@
     text-align: left;
     padding: 2rem 1.5rem;
     box-sizing: border-box;
+    min-width: 0;
+    row-gap: 2rem;
 
     @include Variables.media-up(Variables.$breakpoint-sm) {
       padding: 2.5rem;
     }
 
     @include Variables.media-up(Variables.$breakpoint-lg) {
-      padding: 3rem 2.5rem 3rem 4rem; // Tailored padding rules to cushion dense layouts text columns
+      padding: 3rem 2rem 3rem 3rem;
+      justify-content: center;
     }
 
-    /* Core Category Badge Tag Eyebrows */
     .shop-banner__eyebrow {
       display: inline-flex;
-      align-items: center;
       gap: 6px;
       font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      color: Variables.$color-primary; // 🌿 Rich Earthy Olive Accent
+      color: Variables.$color-primary;
       letter-spacing: 0.08em;
       margin-bottom: 0.75rem;
 
@@ -63,9 +65,8 @@
       }
     }
 
-    /* Heading Layout Hierarchies Typography */
     h2 {
-      margin: 0 0 0.75rem 0;
+      margin: 0 0 0.75rem;
       font-size: 1.5rem;
       font-weight: 850;
       color: Variables.$color-text-main;
@@ -77,12 +78,12 @@
       }
 
       @include Variables.media-up(Variables.$breakpoint-lg) {
-        font-size: 2.2rem;
+        font-size: 1.9rem;
       }
     }
 
     p {
-      margin: 0 0 1.75rem 0;
+      margin: 0 0 1.75rem;
       font-size: 0.92rem;
       line-height: 1.6;
       color: Variables.$color-text-muted;
@@ -91,15 +92,16 @@
   }
 
   /* =========================================================
-     PRIMARY ESCAPE CALL-TO-ACTION ANCHOR (.shop-banner__cta)
+     CTA
      ========================================================= */
+
   &__cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: Variables.$touch-target-min; // Enforces standard minimum 48px mobile touch thresholds
-    padding: 0 1.75rem;
+    min-height: Variables.$touch-target-min;
+    padding: 0 1.5rem;
     background-color: Variables.$color-primary;
     color: Variables.$color-text-light;
     font-size: 0.9rem;
@@ -108,28 +110,31 @@
     border-radius: 12px;
     box-shadow: 0 4px 14px rgba(104, 118, 75, 0.16);
     box-sizing: border-box;
-    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      transform 0.1s ease,
+      box-shadow 0.2s ease;
 
     @media (max-width: Variables.$breakpoint-sm) {
-      width: 100%; // Spans full horizontal rows footprint on small mobile handset screens
+      width: 100%;
     }
 
     svg {
       font-size: 1.1rem;
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.2s ease;
     }
 
     &:hover {
-      background-color: Variables.$color-primary-hover; // Deep forest hover tone
+      background-color: Variables.$color-primary-hover;
       box-shadow: 0 6px 18px rgba(104, 118, 75, 0.24);
 
       svg {
-        transform: translateX(4px); // Forward glide arrow micro-interaction
+        transform: translateX(4px);
       }
     }
 
     &:active {
-      transform: scale(0.985); // Haptic press feel response scaling
+      transform: scale(0.985);
     }
 
     &:focus-visible {
@@ -138,7 +143,10 @@
     }
   }
 
-  /* Secondary Information Meta Guidelines Notes */
+  /* =========================================================
+     NOTE
+     ========================================================= */
+
   &__note {
     display: block;
     margin-top: 1rem;
@@ -154,15 +162,13 @@
   }
 
   /* =========================================================
-     RIGHT LAYOUT PANEL MARKETING VISUAL CANVAS (.shop-banner__visual)
+     ORIGINAL BANNER IMAGE
      ========================================================= */
+
   &__visual {
     position: relative;
     width: 100%;
-    
-    /* 🚀 THE FIXED HEIGHT FIX: Raised height bounds on small screens to expand asset visibility */
-    height: 240px; 
-    
+    height: 240px;
     background-color: rgba(Variables.$color-primary, 0.04);
     overflow: hidden;
     display: flex;
@@ -171,7 +177,7 @@
     flex-shrink: 0;
 
     @include Variables.media-up(Variables.$breakpoint-sm) {
-      height: 320px; // Expanded visual aspect ratio area footprint on tablets
+      height: 320px;
     }
 
     @include Variables.media-up(Variables.$breakpoint-lg) {
@@ -186,26 +192,302 @@
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover; // Fills layout frame space symmetrically without blurring pixels
+    object-fit: cover;
     object-position: center;
-    
+
     @include Variables.media-up(Variables.$breakpoint-lg) {
       position: absolute;
       inset: 0;
     }
   }
+
+  /* =========================================================
+     CATEGORY CAROUSEL PANEL
+     ========================================================= */
+
+  &__categories {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.5rem;
+    box-sizing: border-box;
+    justify-content: center;
+    overflow: hidden;
+
+    @include Variables.media-up(Variables.$breakpoint-lg) {
+      padding: 2rem 1.5rem;
+      border-left: 1px solid Variables.$color-border;
+    }
+  }
+
+  &__categories-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+
+    h3 {
+      margin: 0;
+      color: Variables.$color-text-main;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+
+      @include Variables.media-up(Variables.$breakpoint-lg) {
+        font-size: 1.3rem;
+      }
+    }
+  }
+
+  &__categories-eyebrow {
+    display: block;
+    color: Variables.$color-primary;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.35rem;
+  }
+
+  /* =========================================================
+     CAROUSEL NAVIGATION
+     ========================================================= */
+
+  &__carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid Variables.$color-border;
+      border-radius: 50%;
+      background: white;
+      color: Variables.$color-text-main;
+      cursor: pointer;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+      svg {
+        font-size: 1.15rem;
+      }
+
+      &:hover {
+        background-color: Variables.$color-primary;
+        border-color: Variables.$color-primary;
+        color: white;
+      }
+
+      &:active {
+        transform: scale(0.94);
+      }
+
+      &:focus-visible {
+        outline: 2px solid Variables.$color-primary;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  /* =========================================================
+     CATEGORY CAROUSEL TRACK
+     ========================================================= */
+
+  &__carousel {
+    display: flex;
+    gap: 0.85rem;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.15rem 0 0.85rem;
+    scrollbar-width: thin;
+    scrollbar-color:
+      Variables.$color-primary transparent;
+
+    &::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: Variables.$color-primary;
+      border-radius: 10px;
+    }
+  }
+
+  /* =========================================================
+     CATEGORY CARD
+     ========================================================= */
+
+  &__category-card {
+    position: relative;
+    display: block;
+    flex: 0 0 145px;
+    height: 185px;
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: rgba(Variables.$color-primary, 0.08);
+    text-decoration: none;
+    scroll-snap-align: start;
+    isolation: isolate;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+
+    @include Variables.media-up(Variables.$breakpoint-lg) {
+      flex-basis: 135px;
+      height: 180px;
+    }
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.13);
+
+      .shop-banner__category-image {
+        transform: scale(1.07);
+      }
+    }
+
+    &:focus-visible {
+      outline: 3px solid Variables.$color-primary;
+      outline-offset: 3px;
+    }
+  }
+
+  &__category-image-wrapper {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+  }
+
+  &__category-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.4s ease;
+  }
+
+  &__category-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+        rgba(0, 0, 0, 0.02) 25%,
+        rgba(0, 0, 0, 0.18) 55%,
+        rgba(0, 0, 0, 0.76) 100%);
+  }
+
+  &__category-name {
+    position: absolute;
+    left: 0.8rem;
+    right: 0.8rem;
+    bottom: 0.9rem;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: left;
+    overflow-wrap: anywhere;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+
+  /* =========================================================
+     LOADING / EMPTY STATES
+     ========================================================= */
+
+  &__categories-loading,
+  &__categories-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    padding: 1rem;
+    color: Variables.$color-text-muted;
+    font-size: 0.85rem;
+    text-align: center;
+  }
 }
 
 /* ==========================================================================
-   ACCESSIBILITY OVERRIDES: PREFERS REDUCED MOTION GATES
+   RESPONSIVE MOBILE ADJUSTMENTS
    ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  .shop-banner__cta {
-    transition: none !important;
-    &:active { transform: none !important; }
-    &:hover svg { transform: none !important; }
+
+@media (max-width: Variables.$breakpoint-sm) {
+  .shop-banner {
+    border-radius: 16px;
+
+    &__categories {
+      padding: 1.5rem 1rem;
+    }
+
+    &__category-card {
+      flex-basis: 125px;
+      height: 160px;
+    }
+
+    &__categories-header {
+      h3 {
+        font-size: 1.1rem;
+      }
+    }
+
+    &__carousel-controls {
+      button {
+        width: 32px;
+        height: 32px;
+      }
+    }
   }
 }
+
+/* ==========================================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-banner {
+
+    &__cta,
+    &__category-card,
+    &__category-image,
+    &__carousel-controls button {
+      transition: none !important;
+    }
+
+    &__cta:active,
+    &__category-card:hover {
+      transform: none !important;
+    }
+
+    &__cta:hover svg,
+    &__category-card:hover .shop-banner__category-image {
+      transform: none !important;
+    }
+
+    &__carousel {
+      scroll-behavior: auto;
+    }
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

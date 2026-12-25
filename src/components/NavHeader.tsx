@@ -13,6 +13,7 @@ import { userApi } from "../features/api/userApi";
 import { logoutUser } from "../features/slice/userSlice";
 import { useAppSelector } from "../store";
 
+import { unregisterPushNotifications } from "../service/pushNotificationService";
 import Loading from "./Loading";
 
 const NavHeader = () => {
@@ -44,22 +45,26 @@ const NavHeader = () => {
   const refreshToken = localStorage.getItem("rtk") as string;
 
   const [logout, { isLoading }] = useLogoutMutation();
-
   const handleAccountLogout = async () => {
     try {
+      // 1. Unregister this device while authentication is valid.
+      await unregisterPushNotifications();
+
+      // 2. End the backend session.
       await logout(refreshToken).unwrap();
 
+      // 3. Clear local authentication.
       dispatch(logoutUser());
+
+      // 4. Reset API state.
       dispatch(userApi.util.resetApiState());
 
       navigate("/");
     } catch (error) {
-      console.error(
-        "Logout transaction lifecycle exception:",
-        error
-      );
+      console.error("Logout transaction lifecycle exception:", error);
 
       dispatch(logoutUser());
+      dispatch(userApi.util.resetApiState());
 
       navigate("/login");
     }

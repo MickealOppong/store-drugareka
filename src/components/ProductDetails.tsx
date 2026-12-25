@@ -39,6 +39,8 @@ import { useAppSelector } from "../store";
 import type { TListTrans } from "../types/TListTrans";
 import { formatPrice, sanitizeBackendKey } from "../util/util";
 
+import { Browser } from "@capacitor/browser";
+import { Capacitor } from "@capacitor/core";
 import { useStripeBuyNowMutation } from "../features/api/checkoutApi";
 import EnquiryModal from "./EnquiryModal";
 import Footer from "./Footer";
@@ -204,9 +206,24 @@ const ProductDetails = () => {
         throw new Error("Checkout URL not returned");
       }
 
+      // Validate Stripe Checkout URL.
+      const parsedUrl = new URL(checkoutURL);
+
+      if (parsedUrl.protocol !== "https:") {
+        throw new Error("Invalid Stripe Checkout URL");
+      }
+
       trackEvent("checkout_started", { listingId });
-      window.location.assign(checkoutURL);
-      setIsCheckoutLoading(false);
+
+      if (Capacitor.isNativePlatform()) {
+        // Android: Open Stripe Checkout in Chrome Custom Tab.
+        await Browser.open({
+          url: checkoutURL,
+        });
+      } else {
+        // Web: Redirect normally.
+        window.location.assign(checkoutURL);
+      }
     } catch (err) {
       console.error("Failed to initiate checkout:", err);
 
@@ -215,7 +232,6 @@ const ProductDetails = () => {
           defaultValue: "Nie udało się rozpocząć płatności. Spróbuj ponownie.",
         }),
       );
-      setIsCheckoutLoading(false);
     } finally {
       setIsCheckoutLoading(false);
     }

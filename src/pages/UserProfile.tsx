@@ -56,7 +56,7 @@ const UserProfile = () => {
   const { t } = useTranslation();
 
   const roles = useAppSelector((state) => state.userSlice.roles);
-  const isSeller = roles.includes("ROLE_SELLER");
+  const isSeller = roles?.includes("ROLE_SELLER");
 
   const [fetchUser, { isLoading: isProfileLoading }] =
     useLazyGetUserQuery();
@@ -142,7 +142,7 @@ const UserProfile = () => {
       setId(profile.userId);
       setFirstName(profile.firstName ?? "");
       setLastName(profile.lastName ?? "");
-  
+
       setEmail(profile.email ?? "");
 
 
@@ -169,9 +169,9 @@ const UserProfile = () => {
       const hasAccount = Boolean(data?.stripeAccountId);
       const payoutsEnabled = Boolean(
         data?.canReceivePayouts ??
-          data?.stripePayoutsEnabled ??
-          data?.payoutsEnabled ??
-          false
+        data?.stripePayoutsEnabled ??
+        data?.payoutsEnabled ??
+        false
       );
 
       const requirements = data?.requirementsCurrentlyDue;
@@ -253,44 +253,44 @@ const UserProfile = () => {
 
       const response = await updateProfile(formData).unwrap();
       const { httpStatus, data } = response as TResponseDto;
-      
+
       if (httpStatus === 200 && data) {
-         CookieService.set('hasAddress',"true");
+        CookieService.set('hasAddress', "true");
         setProfileSuccess(t("user_profile.messages.success"));
         setIsEditing(false);
       }
     } catch (error: any) {
       console.error("Unable to update profile", error);
 
-  const responseData = error?.data;
-  const validationErrors =
-    responseData?.message &&
-    typeof responseData.message === "object"
-      ? responseData.message
-      : responseData?.error &&
-          typeof responseData.error === "object"
-        ? responseData.error
-        : null;
+      const responseData = error?.data;
+      const validationErrors =
+        responseData?.message &&
+          typeof responseData.message === "object"
+          ? responseData.message
+          : responseData?.error &&
+            typeof responseData.error === "object"
+            ? responseData.error
+            : null;
 
-  if (validationErrors) {
-    const messages = Object.values(validationErrors).filter(
-      (value): value is string => typeof value === "string"
-    );
+      if (validationErrors) {
+        const messages = Object.values(validationErrors).filter(
+          (value): value is string => typeof value === "string"
+        );
 
-    setProfileError(
-      messages.length > 0
-        ? messages.join("\n")
-        : t("user_profile.errors.check_details")
-    );
-  } else {
-    const message = responseData?.message;
+        setProfileError(
+          messages.length > 0
+            ? messages.join("\n")
+            : t("user_profile.errors.check_details")
+        );
+      } else {
+        const message = responseData?.message;
 
-    setProfileError(
-      typeof message === "string"
-        ? message
-        : t("user_profile.errors.update_failed")
-    );
-  }
+        setProfileError(
+          typeof message === "string"
+            ? message
+            : t("user_profile.errors.update_failed")
+        );
+      }
     }
   };
 
@@ -299,7 +299,7 @@ const UserProfile = () => {
 
     try {
       const response: any = await createMerchant().unwrap();
-      
+
       const url = response?.data?.url ?? response?.url;
 
       if (!url) {
@@ -375,7 +375,7 @@ const UserProfile = () => {
         clearPasswordFields();
         setPasswordSuccess(
           t("user_profile.password.messages") ||
-            t("user_profile.password.messages")
+          t("user_profile.password.messages")
         );
       } else if (httpStatus === 400) {
         setPasswordError(message);
@@ -398,7 +398,7 @@ const UserProfile = () => {
   };
 
 
-  
+
 
   if (isProfileLoading) {
     return <Loading />;
@@ -424,130 +424,130 @@ const UserProfile = () => {
       <div className="usr-profile__layout-container">
         {/* LEFT COLUMN */}
         <div className="usr-profile__column">
-      
 
-  <section className="usr-profile__card usr-profile__verification">
-    {/* Header */}
-    <header className="usr-profile__verification-header">
-      <div className="usr-profile__card-heading">
-        <FiShield />
-        <div>
-          <h2>{t("user_profile.stripe.title")}</h2>
-          <p className="usr-profile__description">
-            {t("user_profile.stripe.subtitle")}
-          </p>
-        </div>
-      </div>
 
-      <div
-        className={`usr-profile__verification-status usr-profile__verification-status--${stripeStatus}`}
-      >
-        {stripeStatus === "ready" ? (
-          <FiCheckCircle />
-        ) : stripeStatus === "error" ? (
-          <FiAlertCircle />
-        ) : (
-          <FiShield />
-        )}
+          <section className="usr-profile__card usr-profile__verification">
+            {/* Header */}
+            <header className="usr-profile__verification-header">
+              <div className="usr-profile__card-heading">
+                <FiShield />
+                <div>
+                  <h2>{t("user_profile.stripe.title")}</h2>
+                  <p className="usr-profile__description">
+                    {t("user_profile.stripe.subtitle")}
+                  </p>
+                </div>
+              </div>
 
-        <span>{stripeStatusLabel[stripeStatus]}</span>
-      </div>
-    </header>
+              <div
+                className={`usr-profile__verification-status usr-profile__verification-status--${stripeStatus}`}
+              >
+                {stripeStatus === "ready" ? (
+                  <FiCheckCircle />
+                ) : stripeStatus === "error" ? (
+                  <FiAlertCircle />
+                ) : (
+                  <FiShield />
+                )}
 
-    {/* Information */}
-    <div className="usr-profile__verification-content">
-      <p className="usr-profile__verification-description">
-        {t("user_profile.stripe.description")}
-      </p>
+                <span>{stripeStatusLabel[stripeStatus]}</span>
+              </div>
+            </header>
 
-      {stripeStatus === "ready" && (
-        <div className="usr-profile__verification-message usr-profile__verification-message--success">
-          <FiCheckCircle />
-          <span>{t("user_profile.stripe.messages.ready")}</span>
-        </div>
-      )}
+            {/* Information */}
+            <div className="usr-profile__verification-content">
+              <p className="usr-profile__verification-description">
+                {t("user_profile.stripe.description")}
+              </p>
 
-      {stripeStatus === "pending" && (
-        <div className="usr-profile__verification-message usr-profile__verification-message--notice">
-          {t("user_profile.stripe.messages.pending")}
+              {stripeStatus === "ready" && (
+                <div className="usr-profile__verification-message usr-profile__verification-message--success">
+                  <FiCheckCircle />
+                  <span>{t("user_profile.stripe.messages.ready")}</span>
+                </div>
+              )}
 
-        </div>
-      )}
+              {stripeStatus === "pending" && (
+                <div className="usr-profile__verification-message usr-profile__verification-message--notice">
+                  {t("user_profile.stripe.messages.pending")}
 
-      {stripeStatus === "action_required" && (
-        <div className="usr-profile__verification-message usr-profile__verification-message--notice">
-          {t("user_profile.stripe.messages.action_required")}
+                </div>
+              )}
 
-        </div>
-      )}
+              {stripeStatus === "action_required" && (
+                <div className="usr-profile__verification-message usr-profile__verification-message--notice">
+                  {t("user_profile.stripe.messages.action_required")}
 
-      {stripeStatus === "error" && (
-        <div
-          className="usr-profile__verification-message usr-profile__verification-message--error"
-          role="alert"
-        >
-          {t("user_profile.stripe.messages.status_error")}
+                </div>
+              )}
 
-        </div>
-      )}
+              {stripeStatus === "error" && (
+                <div
+                  className="usr-profile__verification-message usr-profile__verification-message--error"
+                  role="alert"
+                >
+                  {t("user_profile.stripe.messages.status_error")}
 
-      {stripeError && (
-        <div
-          className="usr-profile__verification-message usr-profile__verification-message--error"
-          role="alert"
-        >
-          {stripeError}
-        </div>
-      )}
-    </div>
+                </div>
+              )}
 
-    {/* Actions */}
-    <footer className="usr-profile__verification-actions">
-      {stripeStatus !== "ready" && (
-        <button
-          type="button"
-          className="usr-profile__btn usr-profile__btn--verify"
-          onClick={handleStartStripeVerification}
-          disabled={
-            isStripeStarting ||
-            isStripeChecking ||
-            stripeStatus === "loading"
-          }
-        >
-          {isStripeStarting
-            ? t("user_profile.stripe.buttons.connecting")
-            : stripeStatus === "pending" ||
-                stripeStatus === "action_required"
-              ? t("user_profile.stripe.buttons.continue")
-              : t("user_profile.stripe.buttons.verify")}
+              {stripeError && (
+                <div
+                  className="usr-profile__verification-message usr-profile__verification-message--error"
+                  role="alert"
+                >
+                  {stripeError}
+                </div>
+              )}
+            </div>
 
-          <FiArrowRight />
-        </button>
-      )}
+            {/* Actions */}
+            <footer className="usr-profile__verification-actions">
+              {stripeStatus !== "ready" && (
+                <button
+                  type="button"
+                  className="usr-profile__btn usr-profile__btn--verify"
+                  onClick={handleStartStripeVerification}
+                  disabled={
+                    isStripeStarting ||
+                    isStripeChecking ||
+                    stripeStatus === "loading"
+                  }
+                >
+                  {isStripeStarting
+                    ? t("user_profile.stripe.buttons.connecting")
+                    : stripeStatus === "pending" ||
+                      stripeStatus === "action_required"
+                      ? t("user_profile.stripe.buttons.continue")
+                      : t("user_profile.stripe.buttons.verify")}
 
-      <button
-        type="button"
-        className="usr-profile__verification-refresh"
-        onClick={() => void refreshStripeStatus()}
-        disabled={isStripeChecking}
-      >
-        <FiRefreshCw />
-        {isStripeChecking ? t("user_profile.stripe.buttons.checking") : t("user_profile.stripe.buttons.refresh")}
-      </button>
+                  <FiArrowRight />
+                </button>
+              )}
 
-      {stripeStatus !== "not_started" && stripeStatus !== "loading" && (
-        <button
-          type="button"
-          className="usr-profile__verification-refresh"
-          onClick={() => void openStripeDashboard()}
-          disabled={isDashboardLoading}
-        >
-          <FiArrowRight />
-          {isDashboardLoading ? t("user_profile.stripe.buttons.opening_dashboard") : t("user_profile.stripe.buttons.open_dashboard")}
-        </button>
-      )}
-    </footer>
-  </section>
+              <button
+                type="button"
+                className="usr-profile__verification-refresh"
+                onClick={() => void refreshStripeStatus()}
+                disabled={isStripeChecking}
+              >
+                <FiRefreshCw />
+                {isStripeChecking ? t("user_profile.stripe.buttons.checking") : t("user_profile.stripe.buttons.refresh")}
+              </button>
+
+              {stripeStatus !== "not_started" && stripeStatus !== "loading" && (
+                <button
+                  type="button"
+                  className="usr-profile__verification-refresh"
+                  onClick={() => void openStripeDashboard()}
+                  disabled={isDashboardLoading}
+                >
+                  <FiArrowRight />
+                  {isDashboardLoading ? t("user_profile.stripe.buttons.opening_dashboard") : t("user_profile.stripe.buttons.open_dashboard")}
+                </button>
+              )}
+            </footer>
+          </section>
 
           {/* PROFILE FORM */}
           <section className="usr-profile__card">
@@ -562,20 +562,20 @@ const UserProfile = () => {
                   <span>{t("user_profile.fields.first_name")}</span>
                   {isEditing ? (
                     <>
-                    <input
-                      type="text"
-                      className={`usr-profile__input ${profileFieldErrors.firstName ? "usr-profile__input--error" : ""}`}
-                      aria-invalid={Boolean(profileFieldErrors.firstName)}
-                      aria-describedby={profileFieldErrors.firstName ? "profile-error-firstName" : undefined}
-                      value={firstName}
-                      onChange={(event) =>
-                        setFirstName(event.target.value)
-                      }
-                      disabled={isProfileUpdating}
-                      autoComplete="given-name"
-                    />
-                    {profileFieldErrors.firstName && <small id="profile-error-firstName" className="usr-profile__field-error" role="alert">{profileFieldErrors.firstName}</small>}
-                                      </>
+                      <input
+                        type="text"
+                        className={`usr-profile__input ${profileFieldErrors.firstName ? "usr-profile__input--error" : ""}`}
+                        aria-invalid={Boolean(profileFieldErrors.firstName)}
+                        aria-describedby={profileFieldErrors.firstName ? "profile-error-firstName" : undefined}
+                        value={firstName}
+                        onChange={(event) =>
+                          setFirstName(event.target.value)
+                        }
+                        disabled={isProfileUpdating}
+                        autoComplete="given-name"
+                      />
+                      {profileFieldErrors.firstName && <small id="profile-error-firstName" className="usr-profile__field-error" role="alert">{profileFieldErrors.firstName}</small>}
+                    </>
                   ) : (
                     <span className="usr-profile__value">
                       {firstName || "—"}
@@ -587,20 +587,20 @@ const UserProfile = () => {
                   <span>{t("user_profile.fields.last_name")}</span>
                   {isEditing ? (
                     <>
-                    <input
-                      type="text"
-                      className={`usr-profile__input ${profileFieldErrors.lastName ? "usr-profile__input--error" : ""}`}
-                      aria-invalid={Boolean(profileFieldErrors.lastName)}
-                      aria-describedby={profileFieldErrors.lastName ? "profile-error-lastName" : undefined}
-                      value={lastName}
-                      onChange={(event) =>
-                        setLastName(event.target.value)
-                      }
-                      disabled={isProfileUpdating}
-                      autoComplete="family-name"
-                    />
-                    {profileFieldErrors.lastName && <small id="profile-error-lastName" className="usr-profile__field-error" role="alert">{profileFieldErrors.lastName}</small>}
-                                      </>
+                      <input
+                        type="text"
+                        className={`usr-profile__input ${profileFieldErrors.lastName ? "usr-profile__input--error" : ""}`}
+                        aria-invalid={Boolean(profileFieldErrors.lastName)}
+                        aria-describedby={profileFieldErrors.lastName ? "profile-error-lastName" : undefined}
+                        value={lastName}
+                        onChange={(event) =>
+                          setLastName(event.target.value)
+                        }
+                        disabled={isProfileUpdating}
+                        autoComplete="family-name"
+                      />
+                      {profileFieldErrors.lastName && <small id="profile-error-lastName" className="usr-profile__field-error" role="alert">{profileFieldErrors.lastName}</small>}
+                    </>
                   ) : (
                     <span className="usr-profile__value">
                       {lastName || "—"}
@@ -615,7 +615,7 @@ const UserProfile = () => {
                   </span>
                 </label>
 
-                          
+
               </div>
 
               <div className="usr-profile__section-divider" />
@@ -627,20 +627,20 @@ const UserProfile = () => {
                   <span>{t("user_profile.fields.street")}</span>
                   {isEditing ? (
                     <>
-                    <input
-                      type="text"
-                      className={`usr-profile__input ${profileFieldErrors.street ? "usr-profile__input--error" : ""}`}
-                      aria-invalid={Boolean(profileFieldErrors.street)}
-                      aria-describedby={profileFieldErrors.street ? "profile-error-street" : undefined}
-                      value={street}
-                      onChange={(event) =>
-                        setStreet(event.target.value)
-                      }
-                      disabled={isProfileUpdating}
-                      autoComplete="street-address"
-                    />
-                    {profileFieldErrors.street && <small id="profile-error-street" className="usr-profile__field-error" role="alert">{profileFieldErrors.street}</small>}
-                                      </>
+                      <input
+                        type="text"
+                        className={`usr-profile__input ${profileFieldErrors.street ? "usr-profile__input--error" : ""}`}
+                        aria-invalid={Boolean(profileFieldErrors.street)}
+                        aria-describedby={profileFieldErrors.street ? "profile-error-street" : undefined}
+                        value={street}
+                        onChange={(event) =>
+                          setStreet(event.target.value)
+                        }
+                        disabled={isProfileUpdating}
+                        autoComplete="street-address"
+                      />
+                      {profileFieldErrors.street && <small id="profile-error-street" className="usr-profile__field-error" role="alert">{profileFieldErrors.street}</small>}
+                    </>
                   ) : (
                     <span className="usr-profile__value">
                       {street || "—"}
@@ -652,20 +652,20 @@ const UserProfile = () => {
                   <span>{t("user_profile.fields.postal_code")}</span>
                   {isEditing ? (
                     <>
-                    <input
-                      type="text"
-                      className={`usr-profile__input ${profileFieldErrors.postalCode ? "usr-profile__input--error" : ""}`}
-                      aria-invalid={Boolean(profileFieldErrors.postalCode)}
-                      aria-describedby={profileFieldErrors.postalCode ? "profile-error-postalCode" : undefined}
-                      value={postalCode}
-                      onChange={(event) =>
-                        setPostalCode(event.target.value)
-                      }
-                      disabled={isProfileUpdating}
-                      autoComplete="postal-code"
-                    />
-                    {profileFieldErrors.postalCode && <small id="profile-error-postalCode" className="usr-profile__field-error" role="alert">{profileFieldErrors.postalCode}</small>}
-                                      </>
+                      <input
+                        type="text"
+                        className={`usr-profile__input ${profileFieldErrors.postalCode ? "usr-profile__input--error" : ""}`}
+                        aria-invalid={Boolean(profileFieldErrors.postalCode)}
+                        aria-describedby={profileFieldErrors.postalCode ? "profile-error-postalCode" : undefined}
+                        value={postalCode}
+                        onChange={(event) =>
+                          setPostalCode(event.target.value)
+                        }
+                        disabled={isProfileUpdating}
+                        autoComplete="postal-code"
+                      />
+                      {profileFieldErrors.postalCode && <small id="profile-error-postalCode" className="usr-profile__field-error" role="alert">{profileFieldErrors.postalCode}</small>}
+                    </>
                   ) : (
                     <span className="usr-profile__value">
                       {postalCode || "—"}
@@ -677,20 +677,20 @@ const UserProfile = () => {
                   <span>{t("user_profile.fields.city")}</span>
                   {isEditing ? (
                     <>
-                    <input
-                      type="text"
-                      className={`usr-profile__input ${profileFieldErrors.city ? "usr-profile__input--error" : ""}`}
-                      aria-invalid={Boolean(profileFieldErrors.city)}
-                      aria-describedby={profileFieldErrors.city ? "profile-error-city" : undefined}
-                      value={city}
-                      onChange={(event) =>
-                        setCity(event.target.value)
-                      }
-                      disabled={isProfileUpdating}
-                      autoComplete="address-level2"
-                    />
-                    {profileFieldErrors.city && <small id="profile-error-city" className="usr-profile__field-error" role="alert">{profileFieldErrors.city}</small>}
-                                      </>
+                      <input
+                        type="text"
+                        className={`usr-profile__input ${profileFieldErrors.city ? "usr-profile__input--error" : ""}`}
+                        aria-invalid={Boolean(profileFieldErrors.city)}
+                        aria-describedby={profileFieldErrors.city ? "profile-error-city" : undefined}
+                        value={city}
+                        onChange={(event) =>
+                          setCity(event.target.value)
+                        }
+                        disabled={isProfileUpdating}
+                        autoComplete="address-level2"
+                      />
+                      {profileFieldErrors.city && <small id="profile-error-city" className="usr-profile__field-error" role="alert">{profileFieldErrors.city}</small>}
+                    </>
                   ) : (
                     <span className="usr-profile__value">
                       {city || "—"}
@@ -702,20 +702,20 @@ const UserProfile = () => {
                   <span>{t("user_profile.fields.contact")}</span>
                   {isEditing ? (
                     <>
-                    <input
-                      type="tel"
-                      className={`usr-profile__input ${profileFieldErrors.telephone ? "usr-profile__input--error" : ""}`}
-                      aria-invalid={Boolean(profileFieldErrors.telephone)}
-                      aria-describedby={profileFieldErrors.telephone ? "profile-error-telephone" : undefined}
-                      value={telephone}
-                      onChange={(event) =>
-                        setTelephone(event.target.value)
-                      }
-                      disabled={isProfileUpdating}
-                      autoComplete="tel"
-                    />
-                    {profileFieldErrors.telephone && <small id="profile-error-telephone" className="usr-profile__field-error" role="alert">{profileFieldErrors.telephone}</small>}
-                                      </>
+                      <input
+                        type="tel"
+                        className={`usr-profile__input ${profileFieldErrors.telephone ? "usr-profile__input--error" : ""}`}
+                        aria-invalid={Boolean(profileFieldErrors.telephone)}
+                        aria-describedby={profileFieldErrors.telephone ? "profile-error-telephone" : undefined}
+                        value={telephone}
+                        onChange={(event) =>
+                          setTelephone(event.target.value)
+                        }
+                        disabled={isProfileUpdating}
+                        autoComplete="tel"
+                      />
+                      {profileFieldErrors.telephone && <small id="profile-error-telephone" className="usr-profile__field-error" role="alert">{profileFieldErrors.telephone}</small>}
+                    </>
                   ) : (
                     <span className="usr-profile__value">
                       {telephone || "—"}
@@ -727,20 +727,20 @@ const UserProfile = () => {
                   <span>{t("user_profile.fields.country")}</span>
                   {isEditing ? (
                     <>
-                    <input
-                      type="text"
-                      className={`usr-profile__input ${profileFieldErrors.country ? "usr-profile__input--error" : ""}`}
-                      aria-invalid={Boolean(profileFieldErrors.country)}
-                      aria-describedby={profileFieldErrors.country ? "profile-error-country" : undefined}
-                      value={country}
-                      onChange={(event) =>
-                        setCountry(event.target.value)
-                      }
-                      disabled={isProfileUpdating}
-                      autoComplete="country-name"
-                    />
-                    {profileFieldErrors.country && <small id="profile-error-country" className="usr-profile__field-error" role="alert">{profileFieldErrors.country}</small>}
-                                      </>
+                      <input
+                        type="text"
+                        className={`usr-profile__input ${profileFieldErrors.country ? "usr-profile__input--error" : ""}`}
+                        aria-invalid={Boolean(profileFieldErrors.country)}
+                        aria-describedby={profileFieldErrors.country ? "profile-error-country" : undefined}
+                        value={country}
+                        onChange={(event) =>
+                          setCountry(event.target.value)
+                        }
+                        disabled={isProfileUpdating}
+                        autoComplete="country-name"
+                      />
+                      {profileFieldErrors.country && <small id="profile-error-country" className="usr-profile__field-error" role="alert">{profileFieldErrors.country}</small>}
+                    </>
                   ) : (
                     <span className="usr-profile__value">
                       {country || "—"}
@@ -833,11 +833,10 @@ const UserProfile = () => {
             <div className="usr-profile__payment-options">
               <button
                 type="button"
-                className={`usr-profile__payment-option ${
-                  paymentProvider === "STRIPE"
+                className={`usr-profile__payment-option ${paymentProvider === "STRIPE"
                     ? "usr-profile__payment-option--selected"
                     : ""
-                }`}
+                  }`}
                 onClick={() => setPaymentProvider("STRIPE")}
                 aria-pressed={paymentProvider === "STRIPE"}
               >
@@ -852,13 +851,12 @@ const UserProfile = () => {
               </button>
 
               <button
-        
+
                 type="button"
-                className={`usr-profile__payment-option payu${
-                  paymentProvider === "PAYU"
+                className={`usr-profile__payment-option payu${paymentProvider === "PAYU"
                     ? "usr-profile__payment-option--selected"
                     : ""
-                }`}
+                  }`}
                 onClick={() => setPaymentProvider("PAYU")}
                 aria-pressed={paymentProvider === "PAYU"}
               >
