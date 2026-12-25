@@ -38,7 +38,7 @@
     padding: 2rem 1.5rem;
     box-sizing: border-box;
     min-width: 0;
-    row-gap: 2rem;
+
 
     @include Variables.media-up(Variables.$breakpoint-sm) {
       padding: 2.5rem;
