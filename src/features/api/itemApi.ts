@@ -252,10 +252,10 @@ export const itemApi = createApi({
       }),
       invalidatesTags: ['complaints']
     }),
-    updateShipmentStatus: build.mutation<void, ShipmentRequest>({
-      query: ({ shipmentId, trackingNumber, comment, status, createdAt }) => ({
+    updateShipmentStatus: build.mutation<TResponseDto, ShipmentRequest>({
+      query: (body) => ({
         url: "/api/shipment/shipment-status",
-        params: { shipmentId, trackingNumber, comment, status, createdAt },
+        body,
         method: 'PUT'
       }),
       invalidatesTags: ['shipment']

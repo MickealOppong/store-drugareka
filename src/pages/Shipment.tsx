@@ -283,6 +283,14 @@ const Shipment = () => {
 
                   <th>
                     {activeTab === "ACTUAL"
+                      ? t("shipments.table.headers.collection_address")
+                      : t(
+                        "shipments.table.headers.return_address"
+                      )}
+                  </th>
+
+                  <th>
+                    {activeTab === "ACTUAL"
                       ? t("shipments.table.headers.address")
                       : t(
                         "shipments.table.headers.return_address"
@@ -409,12 +417,20 @@ const Shipment = () => {
                       </td>
 
                       {/* ADDRESS */}
-
                       <td>
                         <span className="data-table__text data-table__text--wrap">
-                          {item.deliveryAddress || "-"}
+                          {item.collectionAddress || "-"}
                         </span>
                       </td>
+                      {
+                        !isPersonalPickup && <td>
+                          <span className="data-table__text data-table__text--wrap">
+                            {item.deliveryAddress || "-"}
+                          </span>
+                        </td>
+                      }
+
+
 
                       {/* SHIPPING COST PAYER */}
 
@@ -559,19 +575,21 @@ const Shipment = () => {
           SHIPMENT STATUS MODAL
       ================================================== */}
 
-      {modalOpen && selectedShipment && (
-        <ShipmentStatusModal
-          shipment={selectedShipment}
-          onClose={closeStatusModal}
-          onSaveSuccess={() => {
-            closeStatusModal();
-            refetch();
-          }}
-          type={activeTab}
-        />
-      )}
+      {
+        modalOpen && selectedShipment && (
+          <ShipmentStatusModal
+            shipment={selectedShipment}
+            onClose={closeStatusModal}
+            onSaveSuccess={() => {
+              closeStatusModal();
+              refetch();
+            }}
+            type={activeTab}
+          />
+        )
+      }
 
-    </main>
+    </main >
   );
 };
 

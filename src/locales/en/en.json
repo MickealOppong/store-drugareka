@@ -449,12 +449,12 @@
   "sell_page": {
     "hero": {
       "eyebrow": "A new way to shop second-hand",
-      "title_line1": "Second-hand.",
+      "title_line1": "Pre-loved finds.",
       "title_line2": "Buy now, pay later.",
-      "description": "Second-hand shopping does not have to be complicated. Quality products, attractive prices, flexible payments and personal collection. Deferred payments are subject to provider approval.",
+      "description": "Second-hand shopping doesn't have to be complicated. Discover great products at attractive prices, enjoy flexible payment options and choose personal collection. Deferred payments are subject to provider approval.",
       "cta_shop": "Browse products",
       "cta_sell": "List for free",
-      "image_alt": "New and used second-hand products",
+      "image_alt": "New and pre-owned second-hand products",
       "floating_badge": "Buyer protection",
       "floating_sub": "Shop from private sellers"
     },
@@ -463,85 +463,115 @@
       "verified_sub": "Buy now, pay later",
       "delivery_title": "Convenient collection",
       "delivery_sub": "Courier or personal collection",
-      "prices_title": "Attractive prices",
-      "prices_sub": "New and used products",
+      "prices_title": "Great prices",
+      "prices_sub": "New and pre-owned products",
       "protection_title": "Buyer protection",
       "protection_sub": "Shop from private sellers"
     },
+    "buying": {
+      "title": "A better way to shop on kasoa.pl",
+      "description": "Discover great second-hand products and choose the payment and collection method that works best for you.",
+      "step1_title": "Find what you need",
+      "step1_desc": "Browse new and pre-owned products, compare listings and find something you love.",
+      "step2_title": "Choose how to pay",
+      "step2_desc": "Pay upfront or choose an available deferred payment option, subject to provider approval.",
+      "step3_title": "Receive your order",
+      "step3_desc": "Choose courier delivery or personal collection and follow your order updates.",
+      "bnpl_title": "Buy now, pay later",
+      "bnpl_desc": "Choose an available deferred payment option and spread the cost according to the provider's terms.",
+      "bnpl_disclaimer": "Deferred payment is provided by an external payment provider and is subject to eligibility and approval. Available options and terms are shown at checkout."
+    },
     "categories": {
-      "title": "Find what you need second-hand",
-      "view_all": "All categories"
+      "title": "Find what you need, second-hand",
+      "view_all": "View all categories"
     },
     "seller_cta": {
       "eyebrow": "Sell on kasoa.pl",
       "title_line1": "More than a lower price.",
       "title_line2": "More ways to buy.",
-      "description": "A price reduction does not always solve the problem. Flexible payments and personal collection can make it easier for buyers to purchase your item.",
+      "description": "Lowering the price isn't always the answer. Flexible payments and personal collection can make it easier for buyers to purchase your item.",
       "cta": "List for free",
-      "step1_title": "List your item",
-      "step1_desc": "Add photos, a description and set your price.",
+      "step1_title": "Add your item",
+      "step1_desc": "Upload photos, write a description and set your price.",
       "step2_title": "Wait for an order",
-      "step2_desc": "The buyer chooses an available payment and delivery method.",
-      "step3_title": "Receive the full price",
-      "step3_desc": "Receive the sale price without commission after the transaction is completed."
+      "step2_desc": "The buyer chooses an available payment and collection method.",
+      "step3_title": "Receive your sale proceeds",
+      "step3_desc": "Once the transaction is completed, you receive your payout with no sales commission. Only eligible chargeback recovery related to cancelled orders may be deducted."
     },
     "process": {
-      "eyebrow": "Simple selling",
+      "eyebrow": "Selling made simple",
       "title": "From listing to payout",
-      "description": "You set the price. Kasoa handles payment and the buyer chooses an available delivery method.",
+      "description": "You set the price. Kasoa handles the payment, while the buyer chooses an available collection method.",
       "step1_title": "List your item",
-      "step1_desc": "Add photos and an accurate description of your new or used item.",
+      "step1_desc": "Add photos and an accurate description of your new or pre-owned item.",
       "step2_title": "Set your price",
-      "step2_desc": "Wait for an order. Buyers can use deferred payment subject to provider approval.",
+      "step2_desc": "Wait for an order. The buyer may choose deferred payment, subject to provider approval.",
       "step3_title": "Hand over the item",
-      "step3_desc": "Ship the item or hand it over during personal collection.",
+      "step3_desc": "Ship the item or hand it over to the buyer in person.",
       "step4_title": "Receive your payout",
-      "step4_desc": "Receive the sale price without commission after transaction completion."
+      "step4_desc": "Once the transaction is completed, you receive your payout with no sales commission. Only eligible chargeback recovery related to cancelled orders may be deducted."
     },
     "benefits": {
-      "eyebrow": "Seller benefits",
-      "title": "Flexible payments. More selling opportunities.",
-      "description": "Buyers do not have to choose between second-hand shopping and flexible payments. On kasoa.pl they can combine both.",
+      "eyebrow": "Benefits for sellers",
+      "title": "Flexible payments. More opportunities to sell.",
+      "description": "Buyers don't have to choose between second-hand shopping and flexible payments. On kasoa.pl, they can enjoy both.",
       "sub_title-1": "Sell on your terms",
-      "sub_title-2": "Set your price and choose available ways to hand over the item.",
+      "sub_title-2": "Set your price and choose how your item can be handed over.",
       "bullet1": "Free listings",
       "bullet2": "Zero sales commission",
-      "bullet3": "Deferred payments for buyers",
-      "bullet4": "Full sale price after transaction completion",
+      "bullet3": "Deferred payment options for buyers",
+      "bullet4": "Sale proceeds paid after transaction completion",
       "bullet5": "No direct messages or manual negotiations",
-      "bullet6": "Courier or personal collection",
+      "bullet6": "Courier delivery or personal collection",
       "cta": "List an item",
       "shield_title": "Buyer protection",
-      "shield_bold": "Payment through kasoa.pl",
-      "shield_desc": "Payment is handled through the platform and payout follows the transaction completion rules."
+      "shield_bold": "Payments through kasoa.pl",
+      "shield_desc": "Payments are handled through the platform, and payouts follow the transaction completion rules."
     },
     "pricing": {
-      "eyebrow": "Transparent pricing",
-      "title": "Buyers can pay later. You sell without commission.",
-      "description": "Set your own product price. The buyer’s deferred payment does not change the sale price. Buyer fees are shown before purchase.",
+      "eyebrow": "Transparent terms",
+      "title": "Buyers can pay later. You sell with zero commission.",
+      "description": "You set the price of your item. The buyer's deferred payment does not change your sale price. Any buyer fees are shown before purchase.",
       "seller_card_tag": "Your sale price",
-      "seller_card_desc": "Price set by the seller",
+      "seller_card_desc": "Set your selling price and the minimum offer you're willing to accept. Offers that meet your minimum will be accepted automatically. If you don't want to negotiate, simply set the minimum price equal to your selling price.",
       "store_card_tag": "Sales commission",
-      "store_card_price": "PLN 0",
-      "store_card_desc": "Payout after transaction completion, subject to any outstanding amounts."
+      "store_card_price": "0 zł",
+      "store_card_desc": "No sales commission. Payout follows transaction completion. Only eligible chargeback recovery related to cancelled orders may be deducted."
     },
     "final_cta": {
       "eyebrow": "kasoa.pl",
-      "title": "Second-hand. Buy now, pay later.",
-      "description": "Have something to sell? List for free and reach buyers who value quality products, attractive prices, flexible payments and personal collection.",
-      "cta": "List today"
+      "title": "Pre-loved finds. Buy now, pay later.",
+      "description": "Have something to sell? List it for free and reach buyers who value great products, attractive prices, flexible payments and personal collection.",
+      "cta": "List your item today"
     },
     "seller_hero": {
       "eyebrow": "More ways to sell",
       "title_line1": "Buyers can pay later.",
-      "title_line2": "You receive the full price.",
-      "lead": "Have new or used items to sell? Reach buyers who value flexible payments and personal collection. You do not have to wait for the buyer to repay their deferred payment.",
+      "title_line2": "You receive your sale price.",
+      "lead": "Have new or pre-owned items to sell? Reach buyers who value flexible payments and personal collection. You don't have to wait for buyers to repay their deferred payments. Deferred payment availability is subject to provider approval.",
       "cta_primary": "List for free",
-      "cta_secondary": "How does it work?",
+      "cta_secondary": "How it works",
       "composition_label": "Your price",
       "composition_text": "Zero commission",
-      "badge_title": "Full sale price",
+      "badge_title": "Sale proceeds",
       "badge_sub": "After transaction completion"
+    },
+    "journey": {
+      "assets": {
+        "furniture": "Furniture",
+        "agd": "Home appliances",
+        "fashion": "Fashion",
+        "bags": "Bags & accessories",
+        "car-parts": "Car parts"
+      },
+      "stops": {
+        "seller": "Seller",
+        "listing": "Listed on Kasoa.pl",
+        "order": "Order placed",
+        "new_owner": "New owner"
+      },
+      "pause": "Pause",
+      "play": "Play"
     }
   },
   "user_sidebar": {
@@ -797,6 +827,7 @@
         "seller": "Seller",
         "buyer_returning": "Returning buyer",
         "address": "Delivery address",
+        "collection_address": "Collection address",
         "return_address": "Return collection address",
         "shipping_cost_payer": "Shipping paid by",
         "shipping_method": "Delivery method",
@@ -1782,6 +1813,10 @@
       "title": "Update Shipment #{{id}}",
       "private_person": "Private person"
     },
+    "methods": {
+      "personal_pickup": "Personal collection",
+      "courier": "Courier delivery"
+    },
     "fields": {
       "status_label": "Package Logistics Status",
       "select_placeholder": "Select status",
@@ -1789,7 +1824,9 @@
       "tracking_label": "Shipment tracking number",
       "tracking_placeholder": "e.g., 612345678901234567890123 (InPost Waybill)",
       "comment_label": "Seller's log notes / commentary",
-      "comment_placeholder": "Add an internal note or courier processing status update..."
+      "comment_placeholder": "Add an internal note or courier processing status update...",
+      "collection_code_label": "Collection confirmation PIN",
+      "collection_code_placeholder": "Enter 6-digit PIN"
     },
     "statuses": {
       "awaiting_shipment": "Awaiting Shipment",
@@ -1801,11 +1838,12 @@
       "confirmed": "Confirmed"
     },
     "validation": {
-      "tracking_required": "A shipment tracking number (e.g., InPost) is strictly mandatory before marking a parcel as shipped.",
       "date_required": "Please provide a valid calendar date associated with the chosen shipment status.",
       "server_error": "Failed to update shipment tracking status on the database.",
       "network_error": "An unexpected server network error occurred.",
-      "saving": "Saving..."
+      "saving": "Saving...",
+      "collection_code_required": "Please enter the 6-digit collection PIN.",
+      "tracking_required": "Please enter the tracking number."
     },
     "actions": {
       "cancel": "Cancel",

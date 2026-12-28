@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { AiOutlineSafetyCertificate } from "react-icons/ai";
 import {
   FiArrowRight,
   FiCheck,
@@ -9,21 +10,20 @@ import {
   FiTruck,
 } from "react-icons/fi";
 import { Link } from "react-router-dom";
-
+import watches from '../assets/images/kasoa-watches.jpg';
+import auto from '../assets/product_categories_mvp/machine-parts.jpeg';
+import video from '../assets/video/kasoa-montage.mp4';
+import Footer from "../components/Footer";
+import { Journey } from "../components/Journey";
+import SEO from "../components/SEO";
 import "../css/SellWithUs.scss";
 import { useGetTop6ProductCategoriesQuery } from "../features/api/storeApi";
 import { useAppSelector } from "../store";
-import { sanitizeCategoryKey } from "../util/util";
-
-import hero from "../assets/hero-large.png";
-import heroSmall from "../assets/hero-small.png";
-import Footer from "../components/Footer";
-import SEO from "../components/SEO";
 import { trackEvent } from "../util/analytics";
-
+import { sanitizeCategoryKey } from "../util/util";
 const SellWithUs = () => {
   const { t } = useTranslation();
-  const roles = useAppSelector((state) => state.userSlice.roles) || [];
+  const { roles } = useAppSelector((state) => state.userSlice) || [];
   const { data: topCategories = [] } = useGetTop6ProductCategoriesQuery();
 
   const accountPath = roles.includes("ROLE_ADMIN")
@@ -65,26 +65,7 @@ const SellWithUs = () => {
           </div>
 
           <div className="sell-with-us-page__marketplace-hero__visual">
-            <div className="sell-with-us-page__hero-card sell-with-us-page__hero-card--large">
-              <img
-                src={hero}
-                alt={t("sell_page.hero.image_alt", {
-                  defaultValue: "Różnorodne produkty z drugiej ręki",
-                })}
-              />
-            </div>
-
-            <div className="sell-with-us-page__hero-card sell-with-us-page__hero-card--small">
-              <img src={heroSmall} alt="" />
-            </div>
-
-            <div className="sell-with-us-page__hero-floating-card">
-              <FiShield />
-              <div>
-                <strong>{t("sell_page.hero.floating_badge")}</strong>
-                <span>{t("sell_page.hero.floating_sub")}</span>
-              </div>
-            </div>
+            <Journey />
           </div>
         </section>
 
@@ -121,6 +102,20 @@ const SellWithUs = () => {
               <span>{t("sell_page.trust_bar.protection_sub")}</span>
             </div>
           </div>
+        </section>
+
+        {/* VIDEO */}
+        <section className="sell-with-us-page__film">
+          <video
+            src={video}
+            poster="/video/kasoa-montage-poster.jpg"
+            aria-label={t("sell_page.hero.image_alt", { defaultValue: "Różnorodne produkty z drugiej ręki" })}
+            autoPlay={!window.matchMedia("(prefers-reduced-motion: reduce)").matches}
+            controls
+            muted
+            loop
+            playsInline
+          />
         </section>
 
         {/* DESKTOP LANDING: CATEGORIES */}
@@ -163,6 +158,32 @@ const SellWithUs = () => {
           </section>
         )}
 
+        {/* BUYING ON KASOA */}
+        <section className="sell-with-us-page__section" id="how-to-buy">
+          <header className="sell-with-us-page__section-heading">
+            <h2>{t("sell_page.buying.title")}</h2>
+            <p>{t("sell_page.buying.description")}</p>
+          </header>
+
+          <div className="sell-with-us-page__buying-grid">
+            {[1, 2, 3].map((step) => (
+              <article className="sell-with-us-page__process-card" key={step}>
+                <div className="sell-with-us-page__process-meta">
+                  <span>{String(step).padStart(2, "0")}</span>
+                </div>
+                <h3>{t(`sell_page.buying.step${step}_title`)}</h3>
+                <p>{t(`sell_page.buying.step${step}_desc`)}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="sell-with-us-page__bnpl">
+            <h3>{t("sell_page.buying.bnpl_title")}</h3>
+            <p>{t("sell_page.buying.bnpl_desc")}</p>
+            <small>{t("sell_page.buying.bnpl_disclaimer")}</small>
+          </div>
+        </section>
+
         {/* SELL PAGE: SELLER HERO */}
         <section className="sell-with-us-page__hero" id="sell-with-us-details">
           <div className="sell-with-us-page__hero-content">
@@ -198,6 +219,7 @@ const SellWithUs = () => {
           </div>
 
           <div className="sell-with-us-page__hero-visual" aria-hidden="true">
+            <img src={auto} alt="" loading="lazy" />
             <div className="sell-with-us-page__visual-card">
               <span className="sell-with-us-page__visual-icon">
                 <FiPackage />
@@ -345,7 +367,8 @@ const SellWithUs = () => {
           </div>
 
           <div className="sell-with-us-page__shield-card">
-            <FiShield />
+            <img src={watches} alt="" loading="lazy" />
+            <AiOutlineSafetyCertificate />
             <h3>{t("sell_page.benefits.shield_title")}</h3>
             <strong>{t("sell_page.benefits.shield_bold")}</strong>
             <p>{t("sell_page.benefits.shield_desc")}</p>

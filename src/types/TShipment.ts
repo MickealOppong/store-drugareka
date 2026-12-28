@@ -2,6 +2,7 @@ export type TShipment = {
     listingOrderId: number,
     seller: string,
     deliveryAddress: string,
+    collectionAddress: string
     orderNumber: string
     status: string,
     shippedAt: Date,

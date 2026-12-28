@@ -468,6 +468,19 @@
       "protection_title": "Ochrona kupującego",
       "protection_sub": "Zakupy od osób prywatnych"
     },
+    "buying": {
+      "title": "Kupuj wygodnie na kasoa.pl",
+      "description": "Znajduj atrakcyjne produkty z drugiej ręki i wybieraj sposób płatności oraz odbioru, który najbardziej Ci odpowiada.",
+      "step1_title": "Znajdź produkt",
+      "step1_desc": "Przeglądaj nowe i używane produkty, porównuj oferty i wybierz to, czego potrzebujesz.",
+      "step2_title": "Wybierz płatność",
+      "step2_desc": "Zapłać od razu lub skorzystaj z dostępnej opcji płatności odroczonej, jeśli uzyskasz akceptację dostawcy.",
+      "step3_title": "Odbierz zamówienie",
+      "step3_desc": "Wybierz dostawę kurierską lub odbiór osobisty i śledź informacje dotyczące zamówienia.",
+      "bnpl_title": "Kup teraz, zapłać później",
+      "bnpl_desc": "Skorzystaj z dostępnej opcji płatności odroczonej i rozłóż płatność zgodnie z warunkami dostawcy.",
+      "bnpl_disclaimer": "Płatność odroczona jest oferowana przez zewnętrznego dostawcę, podlega ocenie i akceptacji. Dostępne opcje oraz ich warunki są przedstawiane podczas zakupu."
+    },
     "categories": {
       "title": "Znajdź to, czego potrzebujesz z drugiej ręki",
       "view_all": "Wszystkie kategorie"
@@ -482,8 +495,8 @@
       "step1_desc": "Dodaj zdjęcia, opis i ustal cenę.",
       "step2_title": "Poczekaj na zamówienie",
       "step2_desc": "Kupujący wybiera dostępną metodę płatności i odbioru.",
-      "step3_title": "Otrzymaj pełną cenę",
-      "step3_desc": "Po zakończeniu transakcji otrzymujesz cenę sprzedaży bez prowizji."
+      "step3_title": "Otrzymaj cenę sprzedaży",
+      "step3_desc": "Po zakończeniu transakcji otrzymujesz wypłatę bez prowizji od sprzedaży. Wyłącznie kwalifikujące się należności z tytułu chargebacków związanych z anulowanymi zamówieniami mogą zostać potrącone."
     },
     "process": {
       "eyebrow": "Prosta sprzedaż",
@@ -496,7 +509,7 @@
       "step3_title": "Przekaż produkt",
       "step3_desc": "Wyślij produkt lub przekaż go kupującemu przy odbiorze osobistym.",
       "step4_title": "Otrzymaj wypłatę",
-      "step4_desc": "Po zakończeniu transakcji otrzymujesz cenę sprzedaży bez prowizji."
+      "step4_desc": "Po zakończeniu transakcji otrzymujesz wypłatę bez prowizji od sprzedaży. Wyłącznie kwalifikujące się należności z tytułu chargebacków związanych z anulowanymi zamówieniami mogą zostać potrącone."
     },
     "benefits": {
       "eyebrow": "Korzyści dla sprzedających",
@@ -507,7 +520,7 @@
       "bullet1": "Wystawianie za 0 zł",
       "bullet2": "Zero prowizji od sprzedaży",
       "bullet3": "Odroczone płatności dla kupujących",
-      "bullet4": "Pełna cena sprzedaży po zakończeniu transakcji",
+      "bullet4": "Wypłata ceny sprzedaży po zakończeniu transakcji",
       "bullet5": "Bez bezpośrednich wiadomości i ręcznych negocjacji",
       "bullet6": "Kurier lub odbiór osobisty",
       "cta": "Wystaw produkt",
@@ -520,10 +533,10 @@
       "title": "Kupujący może zapłacić później. Ty sprzedajesz bez prowizji.",
       "description": "Samodzielnie ustalasz cenę produktu. Odroczona płatność kupującego nie zmienia ceny sprzedaży. Opłaty kupującego są przedstawiane przed zakupem.",
       "seller_card_tag": "Twoja cena sprzedaży",
-      "seller_card_desc": "Cena ustalona przez sprzedającego",
+      "seller_card_desc": "Ustal cenę sprzedaży oraz minimalną kwotę oferty, którą jesteś gotów zaakceptować. Oferty spełniające twoje minimum będą akceptowane automatycznie. Jeśli nie chcesz negocjować, ustaw cenę minimalną taką samą jak cena sprzedaży.",
       "store_card_tag": "Prowizja od sprzedaży",
       "store_card_price": "0 zł",
-      "store_card_desc": "Wypłata po zakończeniu transakcji, z uwzględnieniem ewentualnych należności."
+      "store_card_desc": "Brak prowizji od sprzedaży. Wypłata następuje po zakończeniu transakcji. Potrąceniu mogą podlegać wyłącznie kwalifikujące się należności z tytułu chargebacków związanych z anulowanymi zamówieniami."
     },
     "final_cta": {
       "eyebrow": "kasoa.pl",
@@ -534,14 +547,31 @@
     "seller_hero": {
       "eyebrow": "Więcej możliwości sprzedaży",
       "title_line1": "Kupujący może zapłacić później.",
-      "title_line2": "Ty otrzymujesz pełną cenę.",
-      "lead": "Masz nowe lub używane produkty na sprzedaż? Dotrzyj do kupujących, którzy cenią elastyczne płatności i możliwość odbioru osobistego. Nie musisz czekać na spłatę odroczonej płatności przez kupującego.",
+      "title_line2": "Ty otrzymujesz cenę sprzedaży.",
+      "lead": "Masz nowe lub używane produkty na sprzedaż? Dotrzyj do kupujących, którzy cenią elastyczne płatności i możliwość odbioru osobistego. Nie musisz czekać na spłatę odroczonej płatności przez kupującego. Dostępność płatności odroczonej zależy od akceptacji dostawcy.",
       "cta_primary": "Wystaw za 0 zł",
       "cta_secondary": "Jak to działa?",
       "composition_label": "Twoja cena",
       "composition_text": "Zero prowizji",
-      "badge_title": "Pełna cena sprzedaży",
+      "badge_title": "Cena sprzedaży",
       "badge_sub": "Po zakończeniu transakcji"
+    },
+    "journey": {
+      "assets": {
+        "furniture": "Meble",
+        "agd": "AGD",
+        "fashion": "Moda",
+        "bags": "Torby i akcesoria",
+        "car-parts": "Części samochodowe"
+      },
+      "stops": {
+        "seller": "Sprzedający",
+        "listing": "Oferta na Kasoa.pl",
+        "order": "Zamówienie",
+        "new_owner": "Nowy właściciel"
+      },
+      "pause": "Pauza",
+      "play": "Odtwórz"
     }
   },
   "user_sidebar": {
@@ -789,6 +819,7 @@
         "seller": "Sprzedawca",
         "buyer_returning": "Kupujący (zwracający)",
         "address": "Adres dostawy",
+        "collection_address": "adress odbioru",
         "return_address": "Adres odbioru zwrotu",
         "shipping_cost_payer": "Koszt dostawy pokrywa",
         "shipping_method": "Sposób dostawy",
@@ -1736,6 +1767,10 @@
       "title": "Aktualizacja Przesyłki #{{id}}",
       "private_person": "Osoba prywatnośc"
     },
+    "methods": {
+      "personal_pickup": "Odbiór osobisty",
+      "courier": "Dostawa kurierem"
+    },
     "fields": {
       "status_label": "Status logistyczny paczki",
       "select_placeholder": "Wybierz status",
@@ -1743,7 +1778,9 @@
       "tracking_label": "Numer śledzenia przesyłki",
       "tracking_placeholder": "np. 612345678901234567890123 (InPost Waybill)",
       "comment_label": "Komentarz logistyczny sprzedawcy",
-      "comment_placeholder": "Dodaj wewnętrzną notatkę lub status kurierski..."
+      "comment_placeholder": "Dodaj wewnętrzną notatkę lub status kurierski...",
+      "collection_code_label": "Kod potwierdzający odbiór osobisty",
+      "collection_code_placeholder": "Wpisz 6-cyfrowy kod PIN"
     },
     "statuses": {
       "awaiting_shipment": "Oczekiwanie na wysyłkę",
@@ -1755,11 +1792,12 @@
       "confirmed": "Potwiedzone"
     },
     "validation": {
-      "tracking_required": "Wymagane jest podanie numeru śledzenia przesyłki (np. InPost) przed oznaczeniem paczki jako wysłana.",
       "date_required": "Proszę wskazać prawidłową datę powiązaną z wybranym statusem przesyłki.",
       "server_error": "Nie udało się zaktualizować statusu przesyłki.",
       "network_error": "Wystąpił nieoczekiwany błąd sieciowy po stronie serwera.",
-      "saving": "Zapisywanie..."
+      "saving": "Zapisywanie...",
+      "collection_code_required": "Wpisz 6-cyfrowy kod PIN potwierdzający odbiór.",
+      "tracking_required": "Wpisz numer przesyłki."
     },
     "actions": {
       "cancel": "Anuluj",
