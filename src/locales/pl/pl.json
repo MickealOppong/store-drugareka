@@ -2130,5 +2130,53 @@
     "downloadAndroid": "Zainstaluj",
     "installAndroid": "Zainstaluj aplikację Kasoa na Androida",
     "freeApp": "Bezpłatna aplikacja"
+  },
+  "seo": {
+    "home": {
+      "title": "Kupuj i sprzedawaj z drugiej ręki – Kup teraz, zapłać później",
+      "description": "Kupuj i sprzedawaj używane oraz nowe przedmioty w dobrym stanie na kasoa.pl. Odkrywaj odzież, elektronikę, części samochodowe, meble, produkty dla dzieci oraz artykuły do domu i ogrodu. Kup teraz, zapłać później – 0% odsetek."
+    },
+    "shop": {
+      "title": "Sklep internetowy z produktami z drugiej ręki",
+      "description": "Odkrywaj używane i nowe produkty w dobrym stanie na kasoa.pl. Znajdź atrakcyjne oferty odzieży, elektroniki, mebli, sprzętu AGD, części samochodowych i wielu innych produktów. Kup teraz, zapłać później – 0% odsetek."
+    },
+    "categories": {
+      "parentTitle": "{{category}} na sprzedaż",
+      "allTitle": "Przeglądaj wszystkie kategorie produktów",
+      "parentDescription": "Przeglądaj oferty z kategorii {{category}} na kasoa.pl. Odkrywaj dostępne produkty, porównuj ceny i znajdź atrakcyjne okazje. Kup teraz, zapłać później – 0% odsetek.",
+      "allDescription": "Odkrywaj wszystkie kategorie produktów na kasoa.pl. Znajdź odzież, elektronikę, meble, części samochodowe, sprzęt AGD i wiele więcej. Kupuj teraz i zapłać później – 0% odsetek."
+    },
+    "product": {
+      "title": "{{product}} – kup online",
+      "description": "Odkryj produkt {{product}} na kasoa.pl. Sprawdź szczegóły oferty, porównaj ceny i kupuj od sprzedających. Wybierz wygodną dostawę kurierem lub odbiór osobisty. Kup teraz, zapłać później – 0% odsetek."
+    },
+    "sell": {
+      "title": "Sprzedawaj swoje przedmioty online",
+      "description": "Sprzedawaj używane i nowe przedmioty w dobrym stanie na kasoa.pl. Wystawiaj odzież, meble, elektronikę, sprzęt AGD i wiele więcej. Docieraj do kupujących, którzy mogą korzystać z wygodnych zakupów Kup teraz, zapłać później – 0% odsetek."
+    },
+    "help": {
+      "title": "Centrum pomocy – najczęściej zadawane pytania",
+      "description": "Znajdź odpowiedzi na pytania dotyczące kupowania, sprzedawania, płatności, zakupów Kup teraz, zapłać później z oprocentowaniem 0%, dostawy, zwrotów, refundacji i obsługi konta kasoa.pl."
+    },
+    "contact": {
+      "title": "Kontakt – skontaktuj się z nami",
+      "description": "Potrzebujesz pomocy przy zakupach, sprzedaży, płatnościach Kup teraz, zapłać później, dostawie lub obsłudze konta kasoa.pl? Skontaktuj się z naszym zespołem."
+    },
+    "terms": {
+      "title": "Regulamin",
+      "description": "Zapoznaj się z regulaminem korzystania z kasoa.pl, w tym z zasadami działania marketplace, obowiązkami kupujących i sprzedających, płatnościami oraz usługami platformy. Usługi Kup teraz, zapłać później są świadczone i obsługiwane przez odpowiedniego zewnętrznego dostawcę usług płatniczych, który samodzielnie określa obowiązujące warunki i zasady kwalifikacji."
+    },
+    "privacy": {
+      "title": "Polityka prywatności",
+      "description": "Dowiedz się, jak kasoa.pl gromadzi, wykorzystuje, przechowuje i chroni Twoje dane osobowe. Poznaj swoje prawa dotyczące prywatności oraz zasady przetwarzania danych podczas korzystania z marketplace i zewnętrznych usług płatniczych Kup teraz, zapłać później."
+    },
+    "login": {
+      "title": "Zaloguj się na swoje konto",
+      "description": "Zaloguj się na konto kasoa.pl, aby zarządzać zakupami, sprzedażą, zamówieniami i swoimi danymi. Odkrywaj atrakcyjne oferty i korzystaj z zakupów Kup teraz, zapłać później – 0% odsetek."
+    },
+    "register": {
+      "title": "Utwórz konto",
+      "description": "Dołącz do kasoa.pl i kupuj oraz sprzedawaj używane i nowe produkty. Utwórz konto, odkrywaj atrakcyjne oferty i korzystaj z wygodnych zakupów Kup teraz, zapłać później – 0% odsetek."
+    }
   }
 }

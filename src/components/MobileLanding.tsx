@@ -20,6 +20,7 @@ import Footer from "./Footer";
 import Loading from "./Loading";
 
 import defImage from '../assets/default.jpeg';
+import { frontendUrl } from "../features/api/baseUrl";
 import SEO from "./SEO";
 
 const MobileLanding = () => {
@@ -49,11 +50,10 @@ const MobileLanding = () => {
   return (
     <main className="mobile-landing">
 
-
       <SEO
-        title="Kasoa.pl – Kupuj i sprzedawaj z drugiej ręki. Kup teraz, zapłać później."
-        description="Odkrywaj wyjątkowe produkty na Kasoa.pl. Wystawiaj przedmioty na sprzedaż bez negocjacji i bez bezpośredniego kontaktu z kupującymi."
-        canonical="https://kasoa.pl/"
+        title={t('seo.home.title')}
+        description={t('seo.home.description')}
+        canonical={`${frontendUrl}/`}
       />
 
       <section className="mobile-hero">

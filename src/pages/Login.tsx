@@ -25,6 +25,7 @@ import { loginUser } from "../features/slice/userSlice";
 
 import type { TUserDto } from "../types/TUserDto";
 
+import { frontendUrl } from "../features/api/baseUrl";
 import type { TGoogleAuthResponse } from "../types/TGoogleAuths";
 import logoKasoa from "./../assets/logo-kasoa.webp";
 
@@ -304,9 +305,10 @@ const Login = () => {
   return (
     <>
       <SEO
-        title="Kasoa.pl – Kupuj i sprzedawaj z drugiej ręki. Kup teraz, zapłać później."
-        description="Masz przedmioty, których już nie potrzebujesz — używane lub nowe, pozostające w dobrym stanie? Kupuj i sprzedawaj odzież damską i męską, elektronikę, części samochodowe,meble, produkty dla dzieci, dom i ogród oraz wiele więcej."
-        canonical="https://kasoa.pl/"
+        title={t('seo.login.title')}
+        description={t('seo.login.description')}
+        canonical={`${frontendUrl}/login`}
+        noIndex
       />
 
       {fetchError && (

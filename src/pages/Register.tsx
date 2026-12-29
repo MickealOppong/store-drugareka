@@ -14,6 +14,7 @@ import logoKasoa from "./../assets/logo-kasoa.webp";
 import { useTranslation } from "react-i18next";
 import SEO from "../components/SEO";
 import { useAddUserMutation } from "../features/api/authApi";
+import { frontendUrl } from "../features/api/baseUrl";
 import type { TValidationErrors } from "../types/TVallidationErrors";
 import { trackEvent } from "../util/analytics";
 
@@ -180,9 +181,10 @@ const Register = () => {
   return (
     <>
       <SEO
-        title="Kasoa.pl – Kupuj i sprzedawaj z drugiej ręki. Kup teraz, zapłać później."
-        description="Masz przedmioty, których już nie potrzebujesz — używane lub nowe, pozostające w dobrym stanie? Kupuj i sprzedawaj odzież damską i męską, elektronikę, części samochodowe,meble, produkty dla dzieci, dom i ogród oraz wiele więcej."
-        canonical="https://kasoa.pl/"
+        title={t('seo.register.title')}
+        description={t('seo.register.description')}
+        canonical={`${frontendUrl}/register`}
+        noIndex
       />
       {fetchError && (
         <div className="fetch_error">

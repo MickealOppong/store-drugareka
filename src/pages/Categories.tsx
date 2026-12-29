@@ -10,6 +10,7 @@ import Footer from "../components/Footer";
 import ProductListing from "../components/ProductListing";
 import SEO from "../components/SEO";
 import "../css/Categories.css";
+import { frontendUrl } from "../features/api/baseUrl";
 import {
   useAddWishListMutation,
   useGetWishListsQuery,
@@ -284,25 +285,31 @@ const default_region = localStorage.getItem('default-region')||""
 
   return (
     <main>
+
+
       <SEO
         title={
           parent
-            ? `${t(`categories.${parent}.name`)} na sprzedaż | Kasoa.pl Zakupy z drugiej ręki. Kup teraz, zapłać później`
-            : "Wszystkie produkty na sprzedaż | Kasoa.pl"
+            ? t('seo.categories.parentTitle', {
+              category: t(`categories.${parent}.name`),
+            })
+            : t('seo.categories.allTitle')
         }
         description={
           parent
-            ? `Przeglądaj ${t(
-              `categories.${parent}.name`,
-            )} na Kasoa.pl. Odkrywaj oferty, porównuj ceny i znajdź produkty dopasowane do swoich potrzeb.`
-            : "Przeglądaj produkty na Kasoa.pl. Odkrywaj oferty z różnych kategorii i znajdź produkty dopasowane do swoich potrzeb."
+            ? t('seo.categories.parentDescription', {
+              category: t(`categories.${parent}.name`),
+            })
+            : t('seo.categories.allDescription')
         }
         canonical={
           category
-            ? `https://kasoa.pl/shop/categories?category=${encodeURIComponent(selectedCategory)}`
-            : "https://kasoa.pl/shop/categories"
+            ? `${frontendUrl}/shop/categories?category=${encodeURIComponent(selectedCategory)}`
+            : `${frontendUrl}/shop/categories`
         }
       />
+
+
       <section className="catalog-page">
         <div className="catalog-browser">
           {/* SIDEBAR NAVIGATION */}

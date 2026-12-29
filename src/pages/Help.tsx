@@ -11,6 +11,8 @@ import {
 } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
+import SEO from "../components/SEO";
+import { frontendUrl } from "../features/api/baseUrl";
 import "./../css/Help.css";
 
 interface FAQItem {
@@ -157,128 +159,129 @@ const Help = () => {
 
   return (
     <>
-    <main className="help-center">
+      <main className="help-center">
+        <SEO
+          title={t('seo.help.title')}
+          description={t('seo.help.description')}
+          canonical={`${frontendUrl}/help`}
+        />
+        {/* ================= HEADER ================= */}
+        <header className="help-center__header">
+          <div className="help-center__icon-wrap">
+            <FiHelpCircle />
+          </div>
 
-      {/* ================= HEADER ================= */}
-      <header className="help-center__header">
-        <div className="help-center__icon-wrap">
-          <FiHelpCircle />
+          <span className="help-center__eyebrow">
+            {t("help.header.eyebrow")}
+          </span>
+
+          <h1 className="help-center__title">
+            {t("help.header.title")}
+          </h1>
+
+          <p className="help-center__description">
+            {t("help.header.description")}
+          </p>
+        </header>
+
+        {/* ================= ROLE TABS ================= */}
+        <div className="help-center__tabs">
+          <button
+            type="button"
+            className={`help-center__tab-btn ${activeRoleTab === "buyer" ? "is-active" : ""
+              }`}
+            onClick={() => changeRoleTab("buyer")}
+          >
+            <FiShoppingBag />
+            <span>{t("help.tabs.buyer")}</span>
+          </button>
+
+          <button
+            type="button"
+            className={`help-center__tab-btn ${activeRoleTab === "seller" ? "is-active" : ""
+              }`}
+            onClick={() => changeRoleTab("seller")}
+          >
+            <FiTag />
+            <span>{t("help.tabs.seller")}</span>
+          </button>
         </div>
 
-        <span className="help-center__eyebrow">
-          {t("help.header.eyebrow")}
-        </span>
+        {/* ================= FAQ ACCORDION ================= */}
+        <section className="help-center__content-card">
+          <div className="help-center__accordion">
+            {filteredFaqs.map((faq) => {
+              const isOpen = activeFaqId === faq.id;
 
-        <h1 className="help-center__title">
-          {t("help.header.title")}
-        </h1>
-
-        <p className="help-center__description">
-          {t("help.header.description")}
-        </p>
-      </header>
-
-      {/* ================= ROLE TABS ================= */}
-      <div className="help-center__tabs">
-        <button
-          type="button"
-          className={`help-center__tab-btn ${
-            activeRoleTab === "buyer" ? "is-active" : ""
-          }`}
-          onClick={() => changeRoleTab("buyer")}
-        >
-          <FiShoppingBag />
-          <span>{t("help.tabs.buyer")}</span>
-        </button>
-
-        <button
-          type="button"
-          className={`help-center__tab-btn ${
-            activeRoleTab === "seller" ? "is-active" : ""
-          }`}
-          onClick={() => changeRoleTab("seller")}
-        >
-          <FiTag />
-          <span>{t("help.tabs.seller")}</span>
-        </button>
-      </div>
-
-      {/* ================= FAQ ACCORDION ================= */}
-      <section className="help-center__content-card">
-        <div className="help-center__accordion">
-          {filteredFaqs.map((faq) => {
-            const isOpen = activeFaqId === faq.id;
-
-            return (
-              <div
-                key={faq.id}
-                className={`help-center__item ${
-                  isOpen ? "help-center__item--open" : ""
-                }`}
-              >
-                <button
-                  type="button"
-                  className="help-center__trigger"
-                  onClick={() => toggleAccordion(faq.id)}
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-panel-${faq.id}`}
-                >
-                  <span className="help-center__question">
-                    {t(faq.questionKey)}
-                  </span>
-
-                  <span className="help-center__chevron">
-                    {isOpen ? <FiChevronUp /> : <FiChevronDown />}
-                  </span>
-                </button>
-
+              return (
                 <div
-                  id={`faq-panel-${faq.id}`}
-                  className="help-center__panel"
-                  hidden={!isOpen}
+                  key={faq.id}
+                  className={`help-center__item ${isOpen ? "help-center__item--open" : ""
+                    }`}
                 >
-                  <p className="help-center__answer">
-                    {t(faq.answerKey)}
-                  </p>
+                  <button
+                    type="button"
+                    className="help-center__trigger"
+                    onClick={() => toggleAccordion(faq.id)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${faq.id}`}
+                  >
+                    <span className="help-center__question">
+                      {t(faq.questionKey)}
+                    </span>
+
+                    <span className="help-center__chevron">
+                      {isOpen ? <FiChevronUp /> : <FiChevronDown />}
+                    </span>
+                  </button>
+
+                  <div
+                    id={`faq-panel-${faq.id}`}
+                    className="help-center__panel"
+                    hidden={!isOpen}
+                  >
+                    <p className="help-center__answer">
+                      {t(faq.answerKey)}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+              );
+            })}
+          </div>
+        </section>
 
-      {/* ================= CTA FOOTER ================= */}
-      <section className="help-center__cta-banner">
-        <h2 className="help-center__cta-title">
-          {activeRoleTab === "buyer"
-            ? t("help.cta.buyer_title")
-            : t("help.cta.seller_title")}
-        </h2>
+        {/* ================= CTA FOOTER ================= */}
+        <section className="help-center__cta-banner">
+          <h2 className="help-center__cta-title">
+            {activeRoleTab === "buyer"
+              ? t("help.cta.buyer_title")
+              : t("help.cta.seller_title")}
+          </h2>
 
-        <p className="help-center__cta-desc">
-          {activeRoleTab === "buyer"
-            ? t("help.cta.buyer_desc")
-            : t("help.cta.seller_desc")}
-        </p>
+          <p className="help-center__cta-desc">
+            {activeRoleTab === "buyer"
+              ? t("help.cta.buyer_desc")
+              : t("help.cta.seller_desc")}
+          </p>
 
-        <Link
-          to={
-            activeRoleTab === "buyer"
-              ? "/shop"
-              : `${buttonRedirectPath}/listings/new`
-          }
-          className="sl-btn sl-btn--primary help-center__cta-btn"
-        >
-          {activeRoleTab === "buyer"
-            ? t("help.cta.buyer_btn")
-            : t("help.cta.seller_btn")}
+          <Link
+            to={
+              activeRoleTab === "buyer"
+                ? "/shop"
+                : `${buttonRedirectPath}/listings/new`
+            }
+            className="sl-btn sl-btn--primary help-center__cta-btn"
+          >
+            {activeRoleTab === "buyer"
+              ? t("help.cta.buyer_btn")
+              : t("help.cta.seller_btn")}
 
-          <FiArrowRight />
-        </Link>
-      </section>
+            <FiArrowRight />
+          </Link>
+        </section>
 
-    </main>
-    <Footer/>
+      </main>
+      <Footer />
     </>
   );
 };

@@ -41,6 +41,7 @@ import { formatPrice, sanitizeBackendKey } from "../util/util";
 
 import { Browser } from "@capacitor/browser";
 import { Capacitor } from "@capacitor/core";
+import { frontendUrl } from "../features/api/baseUrl";
 import { useStripeBuyNowMutation } from "../features/api/checkoutApi";
 import EnquiryModal from "./EnquiryModal";
 import Footer from "./Footer";
@@ -276,9 +277,14 @@ const ProductDetails = () => {
   return (
     <section className="product-details">
       <SEO
-        title={`${product.productName} – kup online`}
-        description={product.productDescription?.slice(0, 155) ?? ""}
-        canonical={`https://kasoa.pl/shop/listing/${product.productSlug}`}
+        title={t('seo.product.title', {
+          product: product.productName,
+        })}
+        description={t('seo.product.description', {
+          product: product.productName,
+          description: product.productDescription?.slice(0, 155) ?? '',
+        })}
+        canonical={`${frontendUrl}/shop/listing/${product.productSlug}`}
       />
 
       {error && <span className="product-details__error">{error}</span>}

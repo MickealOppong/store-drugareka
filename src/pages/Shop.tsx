@@ -12,6 +12,7 @@ import ProductListing from "../components/ProductListing";
 import SEO from "../components/SEO";
 import ShopBanner from "../components/ShopBanner";
 import "../css/Shop.css";
+import { frontendUrl } from "../features/api/baseUrl";
 import {
   useAddWishListMutation,
   useGetWishListsQuery,
@@ -254,9 +255,9 @@ const Shop = () => {
     <>
       <main className="shop-page">
         <SEO
-          title="Kasoa.pl – Kupuj i sprzedawaj z drugiej ręki. Kup teraz, zapłać później."
-          description="Masz przedmioty, których już nie potrzebujesz — używane lub nowe, pozostające w dobrym stanie? Kupuj i sprzedawaj odzież damską i męską, elektronikę, części samochodowe,meble, produkty dla dzieci, dom i ogród oraz wiele więcej."
-          canonical="https://kasoa.pl/"
+          title={t('seo.shop.title')}
+          description={t('seo.shop.description')}
+          canonical={`${frontendUrl}/shop`}
         />
         {/* =====================================================
                 SHOP HEADER

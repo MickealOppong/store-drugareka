@@ -13,15 +13,24 @@ import {
   FiUser,
 } from 'react-icons/fi';
 
+import { useTranslation } from 'react-i18next';
+import SEO from '../components/SEO';
 import '../css/TermsAndConditions.scss';
+import { frontendUrl } from '../features/api/baseUrl';
 
 const TermsAndConditions: React.FC = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+  const { t } = useTranslation();
 
   return (
     <main className="terms-page">
+      <SEO
+        title={t('seo.terms.title')}
+        description={t('seo.terms.description')}
+        canonical={`${frontendUrl}/terms`}
+      />
       <header className="terms-page__header">
         <span className="terms-page__badge">
           <FiFileText />

@@ -9,6 +9,7 @@ import {
 import { Link } from "react-router-dom";
 
 import "../css/DesktopLanding.css";
+import { frontendUrl } from "../features/api/baseUrl";
 import { useGetTop6ProductCategoriesQuery } from "../features/api/storeApi";
 import { sanitizeCategoryKey } from "../util/util";
 import hero from "./../assets/hero-large.png";
@@ -25,12 +26,12 @@ export default function DesktopLanding() {
 
   return (
     <main className="landing-page">
-      <SEO
-        title="Kasoa.pl – Kupuj i sprzedawaj z drugiej ręki. Kup teraz, zapłać później."
-        description="Odkrywaj produkty z drugiej ręki na Kasoa.pl. Przeglądaj oferty, proponuj własną cenę i korzystaj z wygodnej obsługi transakcji."
-        canonical="https://kasoa.pl/"
-      />
 
+      <SEO
+        title={t('seo.home.title')}
+        description={t('seo.home.description')}
+        canonical={`${frontendUrl}/`}
+      />
       <div className="landing-center">
         {/* HERO */}
         <section className="hero">
