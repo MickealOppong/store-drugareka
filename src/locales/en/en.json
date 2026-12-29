@@ -2136,55 +2136,55 @@
   },
   "appDownload": {
     "downloadAndroid": "Install",
-    "installAndroid": "Install the Kasoa Android app",
+    "installAndroid": "Install the kasoa Android app",
     "freeApp": "Free app"
   },
   "seo": {
     "home": {
-      "title": "Buy and Sell Second-Hand – Buy Now, Pay Later",
-      "description": "Buy and sell second-hand and new items in good condition on kasoa.pl. Discover clothing, electronics, car parts, furniture, children's products, home and garden items. Buy now and pay later with 0% interest."
+      "title": "Buy & Sell Second-Hand – Buy Now, Pay Later - courier delivery or personal collection.",
+      "description": "Buy and sell new and used items. Discover electronics, furniture, car parts, and clothing. Buy now, pay later, list for free, and choose courier delivery or personal collection."
     },
     "shop": {
-      "title": "Shop Second-Hand Products Online",
-      "description": "Explore second-hand and new products in good condition on kasoa.pl. Discover great deals on clothing, electronics, furniture, home appliances, car parts and more. Buy now and pay later with 0% interest."
+      "title": "Browse Listings – New & Used Deals – Buy Now, Pay Later",
+      "description": "Discover listings on kasoa.pl. Compare prices on clothing, electronics, furniture, home appliances, and car parts. Choose courier delivery or personal collection."
     },
     "categories": {
-      "parentTitle": "{{category}} for Sale",
-      "allTitle": "Browse All Product Categories",
-      "parentDescription": "Browse {{category}} for sale on kasoa.pl. Discover available listings, compare prices and find great deals. Buy now and pay later with 0% interest.",
-      "allDescription": "Explore all product categories on kasoa.pl. Find clothing, electronics, furniture, car parts, home appliances and much more. Enjoy shopping with Buy Now, Pay Later at 0% interest."
+      "parentTitle": "{{category}} – Buy & Sell New & Used – Buy Now, Pay Later",
+      "allTitle": "All Product Categories",
+      "parentDescription": "Browse listings in the {{category}} category on kasoa.pl. Buy new and used items with courier delivery, personal collection, or deferred payment.",
+      "allDescription": "Check all categories on kasoa.pl: clothing, electronics, furniture, car parts, home appliances, and home & garden. Shop conveniently or list for free."
     },
     "product": {
-      "title": "{{product}} – Buy Online",
-      "description": "Discover {{product}} on kasoa.pl. Explore product details, compare prices and buy from sellers. Choose convenient delivery or personal collection. Buy now and pay later with 0% interest."
+      "title": "{{product}} – Buy Now, Pay Later – Choose Courier Delivery or Personal Collection",
+      "description": "Check out {{product}} on kasoa.pl. View item condition, compare the offer, and order with courier delivery, personal collection, or Buy Now, Pay Later."
     },
     "sell": {
-      "title": "Sell Your Items Online",
-      "description": "Sell second-hand and new items in good condition on kasoa.pl. List clothing, furniture, electronics, home appliances and more. Reach buyers who can enjoy convenient Buy Now, Pay Later shopping at 0% interest."
+      "title": "Sell for Free – 0% Commission",
+      "description": "List furniture, electronics, clothing, or car parts for 0 PLN, with no sales commission. Set your price and choose courier delivery or personal collection."
     },
     "help": {
-      "title": "Help Centre – Frequently Asked Questions",
-      "description": "Find answers about buying, selling, payments, Buy Now, Pay Later at 0% interest, delivery, returns, refunds and managing your kasoa.pl account."
+      "title": "Help Centre – Buying & Selling – Buy Now, Pay Later",
+      "description": "Find answers to questions about shopping, free listings, deferred payments, courier delivery, returns, and account management on kasoa.pl."
     },
     "contact": {
-      "title": "Contact Us – Get in Touch",
-      "description": "Need help with buying, selling, payments, Buy Now, Pay Later, delivery or your kasoa.pl account? Contact our team and get assistance with your questions."
+      "title": "Contact & Customer Support – Buy Now, Pay Later",
+      "description": "Have a question about an order, listing, or payment on kasoa.pl? Contact our support team – we’re happy to help."
     },
     "terms": {
-      "title": "Terms and Conditions",
-      "description": "Read the terms and conditions governing kasoa.pl, including marketplace rules, buyer and seller responsibilities, payments and platform services. Buy Now, Pay Later services are provided and administered by the relevant third-party payment provider, which independently determines applicable terms and eligibility."
+      "title": "Terms of Service – Buy & Sell – Buy Now, Pay Later",
+      "description": "Read the kasoa.pl Terms of Service. Check the rules for listing items, buyer and seller rights and responsibilities, as well as payment terms."
     },
     "privacy": {
       "title": "Privacy Policy",
-      "description": "Learn how kasoa.pl collects, uses, stores and protects your personal data. Understand your privacy rights and how information is handled when using our marketplace and third-party Buy Now, Pay Later payment services."
+      "description": "Learn how kasoa.pl collects, processes, and protects your personal data when using the website, fulfilling orders, and processing payment services."
     },
     "login": {
-      "title": "Log In to Your Account",
-      "description": "Log in to your kasoa.pl account to manage purchases, sales, orders and personal details. Discover marketplace deals and enjoy Buy Now, Pay Later shopping at 0% interest."
+      "title": "Log In to Your Account – Buy & Sell – Buy Now, Pay Later",
+      "description": "Log in to your kasoa.pl account to manage listings, track orders, reply to messages, and update your profile details."
     },
     "register": {
-      "title": "Create Your Account",
-      "description": "Join kasoa.pl to buy and sell second-hand and new products. Create your account, discover great deals and enjoy convenient Buy Now, Pay Later shopping at 0% interest."
+      "title": "Create a Free Account – Buy & Sell – Buy Now, Pay Later",
+      "description": "Join kasoa.pl for free. Buy new and used items with convenient payment or list your own items with no sales commission."
     }
   }
 }

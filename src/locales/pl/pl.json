@@ -2133,50 +2133,50 @@
   },
   "seo": {
     "home": {
-      "title": "Kupuj i sprzedawaj z drugiej ręki – Kup teraz, zapłać później",
-      "description": "Kupuj i sprzedawaj używane oraz nowe przedmioty w dobrym stanie na kasoa.pl. Odkrywaj odzież, elektronikę, części samochodowe, meble, produkty dla dzieci oraz artykuły do domu i ogrodu. Kup teraz, zapłać później – 0% odsetek."
+      "title": "Kupuj-Sprzedawaj z drugiej ręki – Kup teraz, zapłać później - Kurier lub odbiór osobisty",
+      "description": "Kupuj i sprzedawaj nowe oraz używane rzeczy. Odkrywaj elektronikę, meble, części samochodowe i odzież. Kup teraz, zapłać później, wystawiaj za darmo i wybieraj dostawę kurierem lub odbiór osobisty."
     },
     "shop": {
-      "title": "Sklep internetowy z produktami z drugiej ręki",
-      "description": "Odkrywaj używane i nowe produkty w dobrym stanie na kasoa.pl. Znajdź atrakcyjne oferty odzieży, elektroniki, mebli, sprzętu AGD, części samochodowych i wielu innych produktów. Kup teraz, zapłać później – 0% odsetek."
+      "title": "Przeglądaj ogłoszenia –nowe i używane okazje - Kup teraz, zapłać później",
+      "description": "Odkrywaj oferty na kasoa.pl. Porównuj ceny odzieży, elektroniki, mebli, AGD i części samochodowych. Wybierz dostawę kurierem lub odbiór osobisty."
     },
     "categories": {
-      "parentTitle": "{{category}} na sprzedaż",
-      "allTitle": "Przeglądaj wszystkie kategorie produktów",
-      "parentDescription": "Przeglądaj oferty z kategorii {{category}} na kasoa.pl. Odkrywaj dostępne produkty, porównuj ceny i znajdź atrakcyjne okazje. Kup teraz, zapłać później – 0% odsetek.",
-      "allDescription": "Odkrywaj wszystkie kategorie produktów na kasoa.pl. Znajdź odzież, elektronikę, meble, części samochodowe, sprzęt AGD i wiele więcej. Kupuj teraz i zapłać później – 0% odsetek."
+      "parentTitle": "{{category}} – Kupuj-sprzedawaj nowe i używane - Kup teraz, zapłać później",
+      "allTitle": "Wszystkie kategorie produktów",
+      "parentDescription": "Przeglądaj oferty w kategorii {{category}} na kasoa.pl. Kupuj nowe i używane przedmioty z dostawą kurierem, odbiorem osobistym lub płatnością odroczoną.",
+      "allDescription": "Sprawdź wszystkie kategorie na kasoa.pl: odzież, elektronika, meble, części samochodowe, AGD oraz dom i ogród. Kupuj wygodnie lub wystawiaj za darmo."
     },
     "product": {
-      "title": "{{product}} – kup online",
-      "description": "Odkryj produkt {{product}} na kasoa.pl. Sprawdź szczegóły oferty, porównaj ceny i kupuj od sprzedających. Wybierz wygodną dostawę kurierem lub odbiór osobisty. Kup teraz, zapłać później – 0% odsetek."
+      "title": "{{product}} – Kup teraz zapłać później- wybierz dostawę kurierem lub odbiór osobisty",
+      "description": "Sprawdź {{product}} na kasoa.pl. Zobacz stan przedmiotu, porównaj ofertę i zamów z dostawą kurierem, odbiorem osobistym lub opcją Kup teraz, zapłać później."
     },
     "sell": {
-      "title": "Sprzedawaj swoje przedmioty online",
-      "description": "Sprzedawaj używane i nowe przedmioty w dobrym stanie na kasoa.pl. Wystawiaj odzież, meble, elektronikę, sprzęt AGD i wiele więcej. Docieraj do kupujących, którzy mogą korzystać z wygodnych zakupów Kup teraz, zapłać później – 0% odsetek."
+      "title": "Sprzedawaj za darmo – 0% prowizji",
+      "description": "Wystaw meble, elektronikę, ubrania lub części samochodowe za 0 zł, bez prowizji od sprzedaży. Ustal cenę i wybierz kuriera lub odbiór osobisty."
     },
     "help": {
-      "title": "Centrum pomocy – najczęściej zadawane pytania",
-      "description": "Znajdź odpowiedzi na pytania dotyczące kupowania, sprzedawania, płatności, zakupów Kup teraz, zapłać później z oprocentowaniem 0%, dostawy, zwrotów, refundacji i obsługi konta kasoa.pl."
+      "title": "Centrum pomocy – Kupowanie i sprzedawanie - Kup teraz zapłać później",
+      "description": "Znajdź odpowiedzi na pytania o zakupy, darmowe wystawianie ogłoszeń, płatności odroczone, dostawę kurierską, zwroty oraz obsługę konta na kasoa.pl."
     },
     "contact": {
-      "title": "Kontakt – skontaktuj się z nami",
-      "description": "Potrzebujesz pomocy przy zakupach, sprzedaży, płatnościach Kup teraz, zapłać później, dostawie lub obsłudze konta kasoa.pl? Skontaktuj się z naszym zespołem."
+      "title": "Kontakt i wsparcie klienta - Kup teraz zapłać później",
+      "description": "Masz pytanie dotyczące zamówienia, ogłoszenia lub płatności na kasoa.pl? Skontaktuj się z naszym zespołem wsparcia – chętnie pomożemy."
     },
     "terms": {
-      "title": "Regulamin",
-      "description": "Zapoznaj się z regulaminem korzystania z kasoa.pl, w tym z zasadami działania marketplace, obowiązkami kupujących i sprzedających, płatnościami oraz usługami platformy. Usługi Kup teraz, zapłać później są świadczone i obsługiwane przez odpowiedniego zewnętrznego dostawcę usług płatniczych, który samodzielnie określa obowiązujące warunki i zasady kwalifikacji."
+      "title": "Regulamin serwisu - Kupuj-sprzedawaj - Kup teraz zapłać później",
+      "description": "Zapoznaj się z regulaminem serwisu kasoa.pl. Sprawdź zasady wystawiania ogłoszeń, prawa i obowiązki kupujących oraz sprzedających, a także warunki płatności."
     },
     "privacy": {
       "title": "Polityka prywatności",
-      "description": "Dowiedz się, jak kasoa.pl gromadzi, wykorzystuje, przechowuje i chroni Twoje dane osobowe. Poznaj swoje prawa dotyczące prywatności oraz zasady przetwarzania danych podczas korzystania z marketplace i zewnętrznych usług płatniczych Kup teraz, zapłać później."
+      "description": "Dowiedz się, jak kasoa.pl gromadzi, przetwarza i chroni twoje dane osobowe podczas korzystania z serwisu, realizacji zamówień i usług płatniczych."
     },
     "login": {
-      "title": "Zaloguj się na swoje konto",
-      "description": "Zaloguj się na konto kasoa.pl, aby zarządzać zakupami, sprzedażą, zamówieniami i swoimi danymi. Odkrywaj atrakcyjne oferty i korzystaj z zakupów Kup teraz, zapłać później – 0% odsetek."
+      "title": "Zaloguj się do konta - Kupuj-sprzedawaj - Kup teraz zapłać później",
+      "description": "Zaloguj się na swoje konto kasoa.pl, aby zarządzać ogłoszeniami, śledzić zamówienia, odpowiadać na wiadomości i aktualizować dane profilu."
     },
     "register": {
-      "title": "Utwórz konto",
-      "description": "Dołącz do kasoa.pl i kupuj oraz sprzedawaj używane i nowe produkty. Utwórz konto, odkrywaj atrakcyjne oferty i korzystaj z wygodnych zakupów Kup teraz, zapłać później – 0% odsetek."
+      "title": "Załóż darmowe konto - Kupuj-sprzedawaj - Kup teraz zapłać później",
+      "description": "Dołącz do kasoa.pl za darmo. Kupuj nowe i używane rzeczy z wygodną płatnością lub wystawiaj własne przedmioty bez prowizji od sprzedaży."
     }
   }
 }
