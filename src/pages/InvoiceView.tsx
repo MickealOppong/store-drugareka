@@ -751,6 +751,7 @@ const InvoiceView = () => {
                   </th>
 
                   <th>{t("invoiceAdmin.table.invoiceNumber")}</th>
+                  <th>{t("invoiceAdmin.table.order_number")}</th>
                   <th>{t("invoiceAdmin.table.issueDate")}</th>
                   <th>{t("invoiceAdmin.table.customer")}</th>
                   <th>{t("invoiceAdmin.table.netAmount")}</th>
@@ -799,7 +800,21 @@ const InvoiceView = () => {
                         </strong>
                       </div>
                     </td>
+                    <td>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "0.5rem",
+                        }}
+                      >
 
+
+                        <strong>
+                          {invoice.orderNumber}
+                        </strong>
+                      </div>
+                    </td>
                     <td>
                       {formatDate(invoice.issueDate)}
                     </td>

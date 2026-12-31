@@ -543,6 +543,7 @@ const UserInvoiceView = () => {
               <thead>
                 <tr>
                   <th>{t("invoiceView.table.invoiceNumber")}</th>
+                  <th>{t("invoiceView.table.order_number")}</th>
                   <th>{t("invoiceView.table.issueDate")}</th>
                   <th>{t("invoiceView.table.serviceDate")}</th>
                   <th>{t("invoiceView.table.description")}</th>
@@ -576,7 +577,9 @@ const UserInvoiceView = () => {
                         </strong>
                       </div>
                     </td>
-
+                    <td>
+                      {invoice.orderNumber}
+                    </td>
                     <td>
                       {formatDate(invoice.issueDate)}
                     </td>

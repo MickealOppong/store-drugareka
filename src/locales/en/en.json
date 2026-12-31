@@ -2229,6 +2229,7 @@
       "description": "Description",
       "netAmount": "Net amount",
       "vat": "VAT",
+      "order_number": "Order number",
       "grossAmount": "Gross amount",
       "currency": "Currency",
       "status": "Status",
@@ -2288,6 +2289,7 @@
       "vat": "VAT",
       "grossAmount": "Gross amount",
       "currency": "Currency",
+      "order_number": "Order number",
       "status": "Status",
       "actions": "Actions"
     }

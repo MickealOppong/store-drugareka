@@ -24,6 +24,7 @@ export type TServiceInvoiceDto = {
 
   status?: string;
   accountingStatus?: string;
+  orderNumber: string
 }
 
 export type TInvoicePageResponse = {
