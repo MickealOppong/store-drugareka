@@ -13,6 +13,7 @@ import {
 import { useDispatch } from "react-redux";
 import { NavLink, useNavigate } from "react-router-dom";
 
+import { FaFileInvoice } from "react-icons/fa";
 import { Loading } from "../components";
 import '../css/Admin.css';
 import { useLogoutMutation } from "../features/api/authApi";
@@ -98,6 +99,11 @@ const User: React.FC<UserSidebarProps> = ({ onNavigate }) => {
         <NavLink to="/shop" className="al-nav-link" onClick={onNavigate}>
           <FiShoppingBag className="al-nav-link__icon" />
           <span>{t("user_sidebar.menu.shop")}</span>
+        </NavLink>
+
+        <NavLink to="/account/invoice" className="al-nav-link" onClick={onNavigate}>
+          <FaFileInvoice className="al-nav-link__icon" />
+          <span>{t("user_sidebar.menu.invoices")}</span>
         </NavLink>
 
       </nav>

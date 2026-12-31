@@ -584,7 +584,8 @@
       "wishlist": "My favorites",
       "payouts": "Payouts",
       "my_profile": "My profile",
-      "shop": "Shop"
+      "shop": "Shop",
+      "invoices": "Invoices"
     },
     "footer": {
       "add_product": "Add product",
@@ -1497,7 +1498,8 @@
       "analytics": "Analytics",
       "payouts": "Payouts",
       "courier": "Courier charges",
-      "sellers": "Sellers"
+      "sellers": "Sellers",
+      "invoice": "Invoices"
     }
   },
   "error_page": {
@@ -2185,6 +2187,109 @@
     "register": {
       "title": "Create a Free Account – Buy & Sell – Buy Now, Pay Later",
       "description": "Join kasoa.pl for free. Buy new and used items with convenient payment or list your own items with no sales commission."
+    }
+  },
+  "invoiceView": {
+    "account": "Account",
+    "title": "Invoices",
+    "subtitle": "View and download your marketplace service invoices.",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing...",
+    "period": "Invoice period",
+    "periodDescription": "Filter invoices by their issue date.",
+    "from": "From",
+    "to": "To",
+    "searchPlaceholder": "Search invoice number or description...",
+    "invoiceCount_one": "{{count}} invoice",
+    "invoiceCount_other": "{{count}} invoices",
+    "updating": "Updating invoices...",
+    "preview": "Preview invoice PDF",
+    "download": "Download invoice PDF",
+    "previewAria": "Preview {{invoiceNumber}} PDF",
+    "downloadAria": "Download {{invoiceNumber}} PDF",
+    "previewDialog": "Invoice preview {{invoiceNumber}}",
+    "closePreview": "Close PDF preview",
+    "messages": {
+      "downloadSuccess": "Invoice {{invoiceNumber}} downloaded successfully."
+    },
+    "errors": {
+      "preview": "Unable to preview invoice PDF.",
+      "download": "Unable to download invoice PDF."
+    },
+    "empty": {
+      "title": "No invoices found",
+      "search": "No invoices match your search.",
+      "invalidDateRange": "Select a valid invoice date range.",
+      "period": "There are no invoices for the selected period."
+    },
+    "table": {
+      "invoiceNumber": "Invoice number",
+      "issueDate": "Issue date",
+      "serviceDate": "Service date",
+      "description": "Description",
+      "netAmount": "Net amount",
+      "vat": "VAT",
+      "grossAmount": "Gross amount",
+      "currency": "Currency",
+      "status": "Status",
+      "actions": "Actions"
+    }
+  },
+  "invoiceAdmin": {
+    "accounting": "Accounting",
+    "title": "Invoices",
+    "subtitle": "View, download and export marketplace service invoices.",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing...",
+    "period": "Invoice period",
+    "periodDescription": "Filter invoices by their issue date.",
+    "from": "From",
+    "to": "To",
+    "searchPlaceholder": "Search invoice number, customer or NIP...",
+    "invoiceCount_one": "{{count}} invoice",
+    "invoiceCount_other": "{{count}} invoices",
+    "selected_one": "{{count}} selected",
+    "selected_other": "{{count}} selected",
+    "selectionDescription": "Select invoices from the table to download or export.",
+    "exporting": "Exporting...",
+    "exportCsv": "Export CSV",
+    "exportExcel": "Export Excel",
+    "clearSelection": "Clear selection",
+    "updating": "Updating invoices...",
+    "selectAllVisible": "Select all visible invoices",
+    "selectInvoice": "Select invoice {{invoiceNumber}}",
+    "preview": "Preview invoice PDF",
+    "download": "Download invoice PDF",
+    "previewAria": "Preview {{invoiceNumber}} PDF",
+    "downloadAria": "Download {{invoiceNumber}} PDF",
+    "previewDialog": "Invoice preview {{invoiceNumber}}",
+    "closePreview": "Close PDF preview",
+    "messages": {
+      "downloadSuccess": "Invoice {{invoiceNumber}} downloaded successfully.",
+      "exportSuccess": "{{count}} invoice(s) exported successfully to {{format}}."
+    },
+    "errors": {
+      "preview": "Unable to preview invoice PDF.",
+      "download": "Unable to download invoice PDF.",
+      "selectInvoices": "Select at least one invoice to export.",
+      "export": "Invoice export failed."
+    },
+    "empty": {
+      "title": "No invoices found",
+      "search": "No invoices match your search.",
+      "invalidDateRange": "Select a valid invoice date range.",
+      "period": "There are no invoices for the selected period."
+    },
+    "table": {
+      "invoiceNumber": "Invoice number",
+      "issueDate": "Issue date",
+      "customer": "Customer",
+      "netAmount": "Net amount",
+      "vat": "VAT",
+      "grossAmount": "Gross amount",
+      "currency": "Currency",
+      "status": "Status",
+      "actions": "Actions"
     }
   }
 }

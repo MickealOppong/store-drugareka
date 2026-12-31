@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { FaFileInvoice } from "react-icons/fa";
 import {
   FiArrowLeft,
   FiBarChart2,
@@ -179,6 +180,14 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({ onNavigate }) => {
         >
           <FiCreditCard className="al-nav-link__icon" />
           <span>{t("admin_sidebar.menu.courier")}</span>
+        </NavLink>
+        <NavLink
+          to="/account/admin/invoice"
+          className="al-nav-link"
+          onClick={onNavigate}
+        >
+          <FaFileInvoice className="al-nav-link__icon" />
+          <span>{t("admin_sidebar.menu.invoice")}</span>
         </NavLink>
       </nav>
 

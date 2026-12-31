@@ -584,7 +584,8 @@
       "wishlist": "Moje ulubione",
       "payouts": "Wypłaty",
       "my_profile": "Mój profil",
-      "shop": "Sklep"
+      "shop": "Sklep",
+      "invoices": "Fakury"
     },
     "footer": {
       "add_product": "Dodaj produkt",
@@ -1451,7 +1452,8 @@
       "analytics": "Analityka",
       "payouts": "Wypłaty",
       "courier": "Opłaty kurierskie",
-      "sellers": "Sprzedawcy"
+      "sellers": "Sprzedawcy",
+      "invoice": "Fakury"
     }
   },
   "error_page": {
@@ -2177,6 +2179,115 @@
     "register": {
       "title": "Załóż darmowe konto - Kupuj-sprzedawaj - Kup teraz zapłać później",
       "description": "Dołącz do kasoa.pl za darmo. Kupuj nowe i używane rzeczy z wygodną płatnością lub wystawiaj własne przedmioty bez prowizji od sprzedaży."
+    }
+  },
+  "invoiceView": {
+    "account": "Konto",
+    "title": "Faktury",
+    "subtitle": "Przeglądaj i pobieraj faktury za usługi marketplace.",
+    "refresh": "Odśwież",
+    "refreshing": "Odświeżanie...",
+    "period": "Okres fakturowania",
+    "periodDescription": "Filtruj faktury według daty wystawienia.",
+    "from": "Od",
+    "to": "Do",
+    "searchPlaceholder": "Szukaj po numerze faktury lub opisie...",
+    "invoiceCount_one": "{{count}} faktura",
+    "invoiceCount_few": "{{count}} faktury",
+    "invoiceCount_many": "{{count}} faktur",
+    "invoiceCount_other": "{{count}} faktury",
+    "updating": "Aktualizowanie faktur...",
+    "preview": "Podgląd faktury PDF",
+    "download": "Pobierz fakturę PDF",
+    "previewAria": "Podgląd pliku PDF faktury {{invoiceNumber}}",
+    "downloadAria": "Pobierz plik PDF faktury {{invoiceNumber}}",
+    "previewDialog": "Podgląd faktury {{invoiceNumber}}",
+    "closePreview": "Zamknij podgląd PDF",
+    "messages": {
+      "downloadSuccess": "Faktura {{invoiceNumber}} została pobrana."
+    },
+    "errors": {
+      "preview": "Nie udało się wyświetlić faktury PDF.",
+      "download": "Nie udało się pobrać faktury PDF."
+    },
+    "empty": {
+      "title": "Nie znaleziono faktur",
+      "search": "Brak faktur pasujących do wyszukiwania.",
+      "invalidDateRange": "Wybierz prawidłowy zakres dat.",
+      "period": "Brak faktur w wybranym okresie."
+    },
+    "table": {
+      "invoiceNumber": "Numer faktury",
+      "issueDate": "Data wystawienia",
+      "serviceDate": "Data wykonania usługi",
+      "description": "Opis",
+      "netAmount": "Wartość netto",
+      "vat": "VAT",
+      "grossAmount": "Wartość brutto",
+      "currency": "Waluta",
+      "status": "Status",
+      "actions": "Akcje"
+    }
+  },
+  "invoiceAdmin": {
+    "accounting": "Księgowość",
+    "title": "Faktury",
+    "subtitle": "Przeglądaj, pobieraj i eksportuj faktury za usługi marketplace.",
+    "refresh": "Odśwież",
+    "refreshing": "Odświeżanie...",
+    "period": "Okres fakturowania",
+    "periodDescription": "Filtruj faktury według daty wystawienia.",
+    "from": "Od",
+    "to": "Do",
+    "searchPlaceholder": "Szukaj po numerze faktury, kliencie lub NIP...",
+    "invoiceCount_one": "{{count}} faktura",
+    "invoiceCount_few": "{{count}} faktury",
+    "invoiceCount_many": "{{count}} faktur",
+    "invoiceCount_other": "{{count}} faktury",
+    "selected_one": "Wybrano {{count}} fakturę",
+    "selected_few": "Wybrano {{count}} faktury",
+    "selected_many": "Wybrano {{count}} faktur",
+    "selected_other": "Wybrano {{count}} faktury",
+    "selectionDescription": "Zaznacz faktury w tabeli, aby je pobrać lub wyeksportować.",
+    "exporting": "Eksportowanie...",
+    "exportCsv": "Eksportuj CSV",
+    "exportExcel": "Eksportuj Excel",
+    "clearSelection": "Wyczyść zaznaczenie",
+    "updating": "Aktualizowanie faktur...",
+    "selectAllVisible": "Zaznacz wszystkie widoczne faktury",
+    "selectInvoice": "Zaznacz fakturę {{invoiceNumber}}",
+    "preview": "Podgląd faktury PDF",
+    "download": "Pobierz fakturę PDF",
+    "previewAria": "Podgląd pliku PDF faktury {{invoiceNumber}}",
+    "downloadAria": "Pobierz plik PDF faktury {{invoiceNumber}}",
+    "previewDialog": "Podgląd faktury {{invoiceNumber}}",
+    "closePreview": "Zamknij podgląd PDF",
+    "messages": {
+      "downloadSuccess": "Faktura {{invoiceNumber}} została pobrana.",
+      "exportSuccess": "Pomyślnie wyeksportowano {{count}} faktur do formatu {{format}}."
+    },
+    "errors": {
+      "preview": "Nie udało się wyświetlić faktury PDF.",
+      "download": "Nie udało się pobrać faktury PDF.",
+      "selectInvoices": "Wybierz co najmniej jedną fakturę do eksportu.",
+      "export": "Eksport faktur nie powiódł się."
+    },
+    "empty": {
+      "title": "Nie znaleziono faktur",
+      "search": "Brak faktur pasujących do wyszukiwania.",
+      "invalidDateRange": "Wybierz prawidłowy zakres dat.",
+      "period": "Brak faktur w wybranym okresie."
+    },
+    "table": {
+      "invoiceNumber": "Numer faktury",
+      "issueDate": "Data wystawienia",
+      "customer": "Nabywca",
+      "netAmount": "Wartość netto",
+      "vat": "VAT",
+      "grossAmount": "Wartość brutto",
+      "currency": "Waluta",
+      "status": "Status",
+      "actions": "Akcje"
     }
   }
 }

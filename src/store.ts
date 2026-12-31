@@ -9,6 +9,7 @@ import { adminApi } from "./features/api/adminApi";
 import { analyticsApi } from "./features/api/analyticsApi";
 import { cartApi } from "./features/api/cartApi";
 import { checkoutApi } from "./features/api/checkoutApi";
+import { invoiceApi } from "./features/api/InvoiceApi";
 import { itemApi } from "./features/api/itemApi";
 import { sellerApi } from "./features/api/sellerApi";
 import { storeApi } from "./features/api/storeApi";
@@ -32,6 +33,7 @@ export const store = configureStore({
     [storeApi.reducerPath]: storeApi.reducer,
     [transApi.reducerPath]: transApi.reducer,
     [userApi.reducerPath]: userApi.reducer,
+    [invoiceApi.reducerPath]: invoiceApi.reducer,
     [analyticsApi.reducerPath]: analyticsApi.reducer,
   },
   middleware: (getDefaultMiddleware) => {
@@ -48,6 +50,7 @@ export const store = configureStore({
       cartApi.middleware,
       sellerApi.middleware,
       adminApi.middleware,
+      invoiceApi.middleware,
       analyticsApi.middleware
     ]);
   },

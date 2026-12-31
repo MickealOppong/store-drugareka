@@ -23,6 +23,7 @@ import {
   Shop,
   StripeOnboardingRefresh,
   TermsAndConditions,
+  UserInvoiceView,
   UserProfile,
   WishList
 } from "./pages/index";
@@ -71,6 +72,7 @@ import EditListingWithToken from "./components/EditListingWithToken";
 import EditShipmentPrice from "./components/EditShipmentPrice";
 import AdminShipments from "./pages/AdminShipments";
 import Complaints from "./pages/Complaints";
+import InvoiceView from "./pages/InvoiceView";
 import ListingConfirmation from "./pages/LisntingConfirmation";
 import MarkAsSoldConfirmation from "./pages/MarkAsSoldConfirmation";
 import Sellers from "./pages/Sellers";
@@ -206,6 +208,10 @@ function App() {
           element: <PayUAmlOnboarding />,
         },
         {
+          path: "/account/invoice",
+          element: <UserInvoiceView />,
+        },
+        {
           path: "wishlist",
           element: <WishList />,
         },
@@ -319,6 +325,10 @@ function App() {
         {
           path: "admin/courier/new",
           element: <ShipmentPriceManager />,
+        },
+        {
+          path: "admin/invoice",
+          element: <InvoiceView />,
         },
         {
           path: "admin/condition/new",
