@@ -1,3 +1,4 @@
+
 import imageCompression from "browser-image-compression";
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -32,7 +33,10 @@ export type TFile = {
 };
 
 /**
- * Compress an image progressively until it meets its target size.
+ * Compress newly selected images only.
+ *
+ * Images already stored in the database must never pass through
+ * this function because changing their bytes changes their SHA-256 hash.
  */
 const compressListingImage = async (
   file: File,
@@ -103,6 +107,57 @@ const compressListingImage = async (
   throw new Error(
     `Nie udało się zmniejszyć zdjęcia "${file.name}" do wymaganego rozmiaru. Wybierz inne zdjęcie.`,
   );
+};
+
+/**
+ * Extract the original filename from a media URL.
+ * The filename is retained when the existing image is submitted again.
+ */
+const getFilenameFromUrl = (imageUrl: string): string => {
+  try {
+    const pathname = new URL(imageUrl, window.location.origin).pathname;
+    const filename = pathname.split("/").pop();
+
+    return filename ? decodeURIComponent(filename) : "image.webp";
+  } catch {
+    return "image.webp";
+  }
+};
+
+/**
+ * Load an existing database image without modifying its bytes.
+ */
+const loadExistingImage = async (
+  imageUrl: string,
+): Promise<TFile> => {
+  const response = await fetch(imageUrl);
+
+  if (!response.ok) {
+    throw new Error(
+      `Nie udało się pobrać zdjęcia: ${response.status} ${response.statusText}`,
+    );
+  }
+
+  const blob = await response.blob();
+
+  if (blob.size === 0) {
+    throw new Error("Pobrane zdjęcie jest puste.");
+  }
+
+  const filename = getFilenameFromUrl(imageUrl);
+
+  // Important:
+  // Do not call compressListingImage() here.
+  // Keep the exact original bytes so the backend SHA-256 hash matches.
+  const originalFile = new File([blob], filename, {
+    type: blob.type || "application/octet-stream",
+    lastModified: Date.now(),
+  });
+
+  return {
+    file: originalFile,
+    preview: imageUrl,
+  };
 };
 
 const EditListing = () => {
@@ -190,7 +245,10 @@ const EditListing = () => {
   }, []);
 
   /**
-   * Load listing and compress its existing images.
+   * Load listing and its existing images.
+   *
+   * Existing images are downloaded as-is.
+   * They are NOT compressed, resized, converted or recompressed.
    */
   async function fetchListing() {
     if (!listingId) return;
@@ -203,48 +261,23 @@ const EditListing = () => {
         parseInt(listingId, 10),
       );
 
-
-      console.log(response);
-
       if (!response.data) {
         throw new Error("Nie udało się pobrać ogłoszenia.");
       }
 
       const listing = response.data as TListTrans;
 
+      if (!listing.media || listing.media.length === 0) {
+        throw new Error(
+          "Ogłoszenie nie zawiera zdjęć. Nie można zapisać go bez zdjęć.",
+        );
+      }
+
+      // Load original image bytes. Do not compress these files.
       const mediaObj: TFile[] = await Promise.all(
-        listing.media.map(async (item) => {
-          const res = await fetch(item.image);
-
-          if (!res.ok) {
-            throw new Error("Nie udało się pobrać zdjęcia.");
-          }
-
-          const rawBlob = await res.blob();
-
-          const extractedFileName =
-            new URL(item.image).pathname.split("/").pop() ||
-            "image.jpg";
-
-          const originalFile = new File(
-            [rawBlob],
-            extractedFileName,
-            {
-              type: rawBlob.type || "image/jpeg",
-              lastModified: Date.now(),
-            },
-          );
-
-          const optimizedFile = await compressListingImage(
-            originalFile,
-            IMAGE_TARGET_BYTES,
-          );
-
-          return {
-            file: optimizedFile,
-            preview: item.image,
-          };
-        }),
+        listing.media.map((item) =>
+          loadExistingImage(item.image),
+        ),
       );
 
       if (!mounted.current) return;
@@ -255,17 +288,8 @@ const EditListing = () => {
         );
       }
 
-      const totalBytes = mediaObj.reduce(
-        (sum, image) => sum + image.file.size,
-        0,
-      );
-
-      if (totalBytes > MAX_TOTAL_IMAGE_BYTES) {
-        throw new Error(
-          "Łączny rozmiar zdjęć przekracza 5 MB.",
-        );
-      }
-
+      // Do not reject existing database images because their total
+      // size exceeds the limit. They are already stored and unchanged.
       setImages(mediaObj);
 
       setFormData({
@@ -323,7 +347,7 @@ const EditListing = () => {
   }
 
   useEffect(() => {
-    fetchListing();
+    void fetchListing();
   }, [listingId]);
 
   /**
@@ -369,7 +393,10 @@ const EditListing = () => {
   };
 
   /**
-   * Compress and add selected images.
+   * Compress and add newly selected images.
+   *
+   * This is the only place where image compression is performed.
+   * Existing database images are not processed here.
    */
   const handleImageUpload = async (
     e: ChangeEvent<HTMLInputElement>,
@@ -399,7 +426,7 @@ const EditListing = () => {
 
     if (remainingBytes <= 0) {
       setError(
-        "Łączny rozmiar zdjęć przekracza 5 MB. Usuń zdjęcie, aby dodać kolejne.",
+        "Łączny rozmiar zdjęć przekracza 5 MB. Usuń istniejące zdjęcie, aby dodać kolejne.",
       );
       return;
     }
@@ -430,6 +457,7 @@ const EditListing = () => {
           );
         }
 
+        // Compression applies only to newly selected files.
         const optimizedFile = await compressListingImage(
           file,
           targetBytes,
@@ -547,26 +575,14 @@ const EditListing = () => {
   const handleSubmit = async (action: string) => {
     if (compressionLock.current || isCompressing) {
       setError(
-        "Poczekaj, aż optymalizacja zdjęć zostanie zakończona.",
+        "Poczekaj, aż przetwarzanie zdjęć zostanie zakończone.",
       );
       return;
     }
-
-    const totalBytes = images.reduce(
-      (sum, image) => sum + image.file.size,
-      0,
-    );
 
     if (images.length > MAX_IMAGES) {
       setError(
         "Maksymalnie 8 zdjęć. Usuń nadmiarowe zdjęcia.",
-      );
-      return;
-    }
-
-    if (totalBytes > MAX_TOTAL_IMAGE_BYTES) {
-      setError(
-        "Łączny rozmiar zdjęć przekracza 5 MB. Usuń lub zastąp zbyt duże zdjęcia.",
       );
       return;
     }
@@ -652,6 +668,9 @@ const EditListing = () => {
     images.forEach((image, index) => {
       const file = image.file;
 
+      // Existing images are submitted with their original filename
+      // and original bytes. Newly uploaded images are submitted as
+      // the compressed File produced by compressListingImage().
       if (file instanceof File) {
         dataToSend.append("images", file, file.name);
       } else {
@@ -800,7 +819,7 @@ const EditListing = () => {
 
                 {isCompressing && (
                   <span role="status">
-                    Optymalizowanie zdjęć...
+                    Przetwarzanie zdjęć...
                   </span>
                 )}
               </div>
