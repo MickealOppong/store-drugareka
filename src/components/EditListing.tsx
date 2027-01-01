@@ -203,6 +203,9 @@ const EditListing = () => {
         parseInt(listingId, 10),
       );
 
+
+      console.log(response);
+
       if (!response.data) {
         throw new Error("Nie udało się pobrać ogłoszenia.");
       }
